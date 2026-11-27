@@ -1,0 +1,93 @@
+name: Dossier Presidencia RENFE
+
+# El workflow se lanza cada 15 minutos y el script decide si toca generar
+# el informe según "scheduled_time" de config/settings.json (hora Europe/Madrid).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:   # Informe MANUAL (botón del dashboard o "Run workflow")
+
+permissions:
+  contents: write      # Para publicar en la rama gh-pages
+
+concurrency:
+  group: dossier-pages
+  cancel-in-progress: false
+
+jobs:
+  dossier:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      SITE_DIR: ${{ github.workspace }}/site
+      REPO_URL: https://github.com/${{ github.repository }}
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dependencias del sistema (WeasyPrint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \
+            libopenjp2-7 libjpeg-turbo8 || \
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangoft2-1.0-0
+
+      - name: Dependencias Python
+        run: pip install -r requirements.txt
+
+      - name: Preparar sitio (rama gh-pages)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages \
+              "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+          else
+            mkdir -p site
+            cd site
+            git init -b gh-pages
+            git remote add origin \
+              "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+
+      - name: Sincronizar assets del dashboard
+        run: cp -r web/. site/
+
+      - name: Diagnóstico de configuración (sin mostrar valores)
+        run: |
+          for v in GEMINI_API_KEY SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASSWORD EMAIL_FROM EMAIL_TO; do
+            if [ -n "${!v}" ]; then echo "$v: OK (definida)"; else echo "$v: NO DEFINIDA"; fi
+          done
+
+      - name: Generar dossier
+        run: |
+          MODE="scheduled"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODE="manual"; fi
+          python scripts/main.py --mode "$MODE"
+
+      - name: Publicar en gh-pages
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git commit -m "Dossier $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push origin gh-pages
