@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel Administrativo · Dossier Presidencia RENFE</title>
-<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/dashboard.css?v=5">
 </head>
 <body>
 
@@ -149,6 +149,19 @@
       <input type="text" id="fuente-query" placeholder="o búsqueda Google News (p. ej. site:renfe.com)">
       <button class="btn-secondary" id="fuente-add" type="button">+ Añadir fuente</button>
     </div>
+    <div class="filters">
+      <input type="text" id="fuentes-buscar" placeholder="Filtrar por nombre u origen…">
+      <select id="fuentes-filtro-cat">
+        <option value="">Todas las categorías</option>
+        <option value="GENERALISTA">Generalista</option>
+        <option value="ECONOMICO">Económico</option>
+        <option value="AGENCIA">Agencia</option>
+        <option value="REGIONAL">Regional</option>
+        <option value="FERROVIARIO">Ferroviario</option>
+        <option value="INSTITUCIONAL">Institucional</option>
+      </select>
+      <button class="btn-secondary" id="fuentes-limpiar" type="button">Limpiar</button>
+    </div>
     <table class="table" id="tabla-fuentes">
       <thead>
         <tr><th style="width:60px;">Activa</th><th>Nombre</th><th style="width:140px;">Categoría</th><th>Origen</th><th style="width:50px;"></th></tr>
@@ -176,6 +189,6 @@
   <span id="footer-updated"></span>
 </footer>
 
-<script src="js/dashboard.js"></script>
+<script src="js/dashboard.js?v=5"></script>
 </body>
 </html>

@@ -371,10 +371,22 @@ function isEnabled(nombre) {
 }
 
 function renderFuentes() {
+  const texto = (($("#fuentes-buscar") || {}).value || "").toLowerCase().trim();
+  const cat = (($("#fuentes-filtro-cat") || {}).value || "");
+  const visibles = SOURCES.filter((s) => {
+    if (cat && s.categoria !== cat) return false;
+    if (texto) {
+      const hay = `${s.nombre} ${s.url || ""} ${s.google_query || ""}`.toLowerCase();
+      if (!hay.includes(texto)) return false;
+    }
+    return true;
+  });
   const tbody = $("#tabla-fuentes tbody");
-  $("#fuentes-count").textContent = `(${SOURCES.length})`;
+  $("#fuentes-count").textContent =
+    `(${visibles.length} de ${SOURCES.length})`;
   tbody.innerHTML =
-    SOURCES.map((s, i) => {
+    visibles.map((s) => {
+      const i = SOURCES.indexOf(s);
       const origen = s.url
         ? esc(s.url)
         : s.google_query
@@ -388,8 +400,22 @@ function renderFuentes() {
         <td><button class="btn-link fuente-del" data-i="${i}" type="button" title="Eliminar">✕</button></td>
       </tr>`;
     }).join("") ||
-    `<tr><td colspan="5" class="empty">No se pudo cargar el listado de fuentes.</td></tr>`;
+    `<tr><td colspan="5" class="empty">Sin fuentes que coincidan con el filtro.</td></tr>`;
 }
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "fuentes-buscar" || e.target.id === "fuentes-filtro-cat") {
+    renderFuentes();
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (e.target.id === "fuentes-limpiar") {
+    $("#fuentes-buscar").value = "";
+    $("#fuentes-filtro-cat").value = "";
+    renderFuentes();
+  }
+});
 
 document.addEventListener("change", (e) => {
   if (!e.target.classList.contains("fuente-activa")) return;

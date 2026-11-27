@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Ejecutivo de Medios · Presidencia RENFE · 2026-11-27 13:38</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
+    --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
+    --rojo:#8f2d2d; --rojo-bg:#f7ecec;
+    --amarillo:#8a6d1f; --amarillo-bg:#f8f3e4;
+    --verde:#2f6b3f; --verde-bg:#edf5ef;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
+       font-size:15px; line-height:1.55;}
+  .page{max-width:920px; margin:0 auto; padding:48px 40px 64px;}
+
+  /* ---------- Portada ---------- */
+  .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
+  .marca{font-size:30px; letter-spacing:8px; font-weight:bold; color:var(--navy);}
+  .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
+             color:var(--muted); text-transform:uppercase; margin-top:6px;}
+  .titulo-doc{margin-top:34px;}
+  .titulo-doc h1{font-size:26px; color:var(--navy); font-weight:normal; letter-spacing:1px;}
+  .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
+                 font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
+  .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
+  .meta-line strong{color:var(--ink);}
+  .badge-tipo{display:inline-block; font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px;
+              letter-spacing:2px; padding:3px 10px; border:1px solid var(--navy);
+              color:var(--navy); text-transform:uppercase; margin-left:8px;}
+  .disclaimer{margin-top:30px; background:var(--bg-soft); border-left:3px solid var(--navy);
+              padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .disclaimer p{margin-bottom:6px;}
+
+  /* ---------- Resumen ejecutivo ---------- */
+  .seccion{margin-top:42px;}
+  .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                padding-bottom:8px; margin-bottom:18px;}
+  .resumen-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:150px; border:1px solid var(--line); padding:16px 18px; background:#fff;}
+  .kpi .num{font-size:30px; font-family:'Segoe UI',Arial,sans-serif; font-weight:600;}
+  .kpi .lbl{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; color:var(--muted); margin-top:4px;}
+  .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
+  .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
+
+  /* ---------- Índice ---------- */
+  table.indice{width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  table.indice th{text-align:left; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+                  color:var(--muted); border-bottom:2px solid var(--navy); padding:8px 10px;}
+  table.indice td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top;}
+  table.indice a{color:var(--navy-soft); text-decoration:none;}
+  table.indice a:hover{text-decoration:underline;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%;}
+  .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
+
+  /* ---------- Fichas ---------- */
+  .ficha{border:1px solid var(--line); margin-bottom:22px; page-break-inside:avoid;}
+  .ficha-head{padding:14px 20px; border-bottom:1px solid var(--line);}
+  .ficha-head.ROJO{background:var(--rojo-bg); border-left:4px solid var(--rojo);}
+  .ficha-head.AMARILLO{background:var(--amarillo-bg); border-left:4px solid var(--amarillo);}
+  .ficha-head.VERDE{background:var(--verde-bg); border-left:4px solid var(--verde);}
+  .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
+  .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
+  .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .ficha-body{padding:16px 20px;}
+  .ficha-body h5{font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px; letter-spacing:2px;
+                 text-transform:uppercase; color:var(--muted); margin:12px 0 4px;}
+  .ficha-body h5:first-child{margin-top:0;}
+  .ficha-body p{font-size:14px;}
+  .impactos{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .impacto{flex:1; min-width:200px; background:var(--bg-soft); padding:10px 14px; font-size:13px;}
+  .impacto b{display:block; font-family:'Segoe UI',Arial,sans-serif; font-size:10px;
+             letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .enlace a{color:var(--navy-soft); word-break:break-all;}
+
+  /* ---------- Anexo ---------- */
+  .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .anexo-lista div{break-inside:avoid; padding:3px 0; border-bottom:1px dotted var(--line);}
+  .anexo-cat{color:var(--muted); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+         font-family:'Segoe UI',Arial,sans-serif; font-size:11px; color:var(--muted);
+         display:flex; justify-content:space-between;}
+
+  @media print{
+    .page{padding:0; max-width:none;}
+    .ficha{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="marca">RENFE</div>
+    <div class="marca-sub">Presidencia</div>
+    <div class="titulo-doc">
+      <h1>Dossier Ejecutivo de Medios<span class="badge-tipo">MANUAL</span></h1>
+      <h2>Presidencia · Gabinete de Comunicación</h2>
+    </div>
+    <div class="meta-line">
+      Fecha: <strong>2026-11-27</strong> &nbsp;·&nbsp;
+      Hora: <strong>13:38</strong> &nbsp;·&nbsp;
+      Periodo analizado: <strong>2026-11-27 07:05</strong> — <strong>2026-11-27 13:38</strong>
+    </div>
+    <div class="disclaimer">
+      <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
+      a partir de fuentes públicas disponibles en Internet.</p>
+      <p>La clasificación, priorización y resúmenes tienen carácter asistencial y no sustituyen
+      la revisión de las fuentes originales.</p>
+      <p>Documento de uso interno.</p>
+    </div>
+  </header>
+
+  <!-- ===================== RESUMEN EJECUTIVO ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo</h3>
+    <div class="resumen-grid">
+      <div class="kpi rojo"><div class="num">2</div><div class="lbl">Críticas</div></div>
+      <div class="kpi amarillo"><div class="num">9</div><div class="lbl">Relevantes</div></div>
+      <div class="kpi verde"><div class="num">9</div><div class="lbl">Positivas</div></div>
+      <div class="kpi total"><div class="num">20</div><div class="lbl">Total noticias</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÍNDICE ===================== -->
+  <section class="seccion">
+    <h3>Índice</h3>
+    <table class="indice">
+      <thead>
+        <tr><th style="width:36px;">Color</th><th>Titular</th><th style="width:170px;">Medio</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot ROJO" title="ROJO"></span></td>
+          <td><a href="#noticia-1">Un AVE de Madrid a Castellón se avería en Cuenca y causa retrasos en la línea de alta velocidad con la Comunitat - Las Provincias</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot ROJO" title="ROJO"></span></td>
+          <td><a href="#noticia-2">Almeida denuncia el retroceso a 1991 por la crisis del AVE - La Tribuna de Ciudad Real</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-3">El Partido Popular denuncia desde Antequera el "desmantelamiento" de la Alta Velocidad y apela al voto útil para Feijóo - Las 4 Esquinas</a></td>
+          <td>Google News · Alta Velocidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-4">AVE Barcelona-Madrid hoy: retrasos del 27 nov. - La Vanguardia</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-5">'Movilidad ciclista segura' reclama carriles bici que conecten Alcalá de Henares con el resto del Corredor - Dream Alcalá</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-6">España: Puerto de Tenerife registra actividades de reparación naval, movimiento de mercancías y suministro de combustible - PortalPortuario</a></td>
+          <td>Google News · Mercancías</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-7">Última hora de las elecciones generales, en directo: hasta qué hora se puede votar el domingo 29 de noviembre 2026 y en qué colegio electoral - El Economista</a></td>
+          <td>El Economista</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-8">La cónsul en Frankfurt afirma que siempre tuvo las papeletas de todos los partidos disponibles - Vozpopuli</a></td>
+          <td>Vozpópuli</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-9">Vïdeo | Palma amanece sin las banderolas electorales del PP en Avenidas tras acatar Cort la orden de la Junta Electoral - Diario de Mallorca</a></td>
+          <td>Diario de Mallorca</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-10">Alberto, carnicero: "Para que carne de las costillas se desprenda del hueso, pide en la carnicería que te quiten esta telilla" - El Economista</a></td>
+          <td>El Economista</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-11">Blanca Romero desvela cómo se encuentra tras su ruptura con Quique Sánchez Flores: "Hay que enfadarse en esta vida por cosas serias" - La Nueva España</a></td>
+          <td>La Nueva España</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-12">Transportes adjudica el contrato del estudio para llevar el Cercanías hasta el Hospital Infanta Sofía - MadridPress</a></td>
+          <td>Google News · Cercanias</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-13">La Junta da el visto bueno ambiental al vial que unirá Cuenca con la estación de alta velocidad - ENCLM</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-14">Sandfire Matsa y sindicatos acuerdan plan de movilidad sostenible al trabajo - Andalucía Información</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-15">Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad - ABC</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-16">Este viernes, cuatro nuevos episodios de 'El Ambulatorio' - Canarias7</a></td>
+          <td>Canarias7</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-17">Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja - Canarias7</a></td>
+          <td>Canarias7</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-18">Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad - Canarias7</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-19">Comienza el Plan de movilidad durante la Navidad en Sevilla que durará hasta las rebajas de enero - El Español</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-20">Adelante apela a votar "con corazón y conciencia" para "frenar a las derechas" - El Diario Vasco</a></td>
+          <td>Diario Vasco</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== FICHAS ===================== -->
+  <section class="seccion">
+    <h3>Análisis de Noticias</h3>
+    <article class="ficha" id="noticia-1">
+      <div class="ficha-head ROJO">
+        <h4><span class="dot ROJO"></span> 1. Un AVE de Madrid a Castellón se avería en Cuenca y causa retrasos en la línea de alta velocidad con la Comunitat - Las Provincias</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:23 ·
+          Prioridad <span class="prio">95/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Un tren AVE de la relación Madrid-Castellón ha sufrido una avería a la altura de Cuenca, deteniendo la circulación y generando demoras en la línea de alta velocidad hacia la Comunitat Valenciana. Los servicios técnicos trabajan en la resolución del incidente y la atención a los viajeros afectados. La incidencia afecta directamente al cumplimiento de horarios de la compañía.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Impacto reputacional grave por fallos de fiabilidad en el servicio AVE y afectación directa a clientes.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Afección operativa severa con demoras en cadena, gestión de transbordos y reordenación de mallas horarias.</div>
+          <div class="impacto"><b>Impacto Político</b>Elevada tensión política con posibles reclamaciones de autoridades autonómicas valencianas y de grupos de usuarios.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxQd0NPaWZTNmJMa2JWTG9TYVRxMWZuNGhkakd3OUdSOWRyQTcxbzVmRDlqZjlKd09YbWdCOHRhdWV4Qy00QmgyeXQwVlVIYlpfWmxyVFpqS3BNYVZGeGNHbWdQRTI2UmY4bVc1ZkdQcXhTZFRBVW9IS3Bremd3dDh6NjZGZXI0NVY5anFKRTlMc0RteWhWX3dPNmZMSGVyeFh0SVlBOWM3MDBiYzRHMDA5VNIBtgFBVV95cUxPaGV0djdwNFY2R1Zmd3ZRLWZfSTY1MTg4RWxwS0c3ZkZLc0Y2bk1YYlczMVpfQk8wWnQyeTlRQXB4dDBFaUdSWlp0ei1tWWRFYTBXTVlaNVVfTW9NZUNmTU1sR2YzVmVtNVh1SHlYWUIzY3MwSFNVT3lUSGZUZ3FROUp2M2hVWXRSX19QUl9CRDFUVURXc2xEemxjRnNlTElubDE2XzdFeTBvUUpLRmw0S0dsOVdoUQ?oc=5">https://news.google.com/rss/articles/CBMisAFBVV95cUxQd0NPaWZTNmJMa2JWTG9TYVRxMWZuNGhkakd3OUdSOWRyQTcxbzVmRDlqZjlKd09YbWdCOHRhdWV4Qy00QmgyeXQwVlVIYlpfWmxyVFpqS3BNYVZGeGNHbWdQRTI2UmY4bVc1ZkdQcXhTZFRBVW9IS3Bremd3dDh6NjZGZXI0NVY5anFKRTlMc0RteWhWX3dPNmZMSGVyeFh0SVlBOWM3MDBiYzRHMDA5VNIBtgFBVV95cUxPaGV0djdwNFY2R1Zmd3ZRLWZfSTY1MTg4RWxwS0c3ZkZLc0Y2bk1YYlczMVpfQk8wWnQyeTlRQXB4dDBFaUdSWlp0ei1tWWRFYTBXTVlaNVVfTW9NZUNmTU1sR2YzVmVtNVh1SHlYWUIzY3MwSFNVT3lUSGZUZ3FROUp2M2hVWXRSX19QUl9CRDFUVURXc2xEemxjRnNlTElubDE2XzdFeTBvUUpLRmw0S0dsOVdoUQ?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-2">
+      <div class="ficha-head ROJO">
+        <h4><span class="dot ROJO"></span> 2. Almeida denuncia el retroceso a 1991 por la crisis del AVE - La Tribuna de Ciudad Real</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:14 ·
+          Prioridad <span class="prio">75/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Almeida denuncia el retroceso a 1991 por la crisis del AVE La Tribuna de Ciudad Real</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQzdrV0QxQkZJVW5SbVBSZUhiUGF1eDFXcVdWUmdwUmgxRFplcE5WOEktMFlOT3lsQ2ZUT3hMUVNpRmpyLXNIV3VtRXJXdm03Q0ViNXBkYjg3Yms2M1M4TDBKbmczMmZ2SlhKNEFLQU9mR2V3aVM2SFJBc09kTC1vWFRBRlZuREZhWTdJUXVTMlJQSFhJVGRfRlNtZnk3MUJlWFFIb0lhVnUybUhwS2FaNVF1eGZSY3ZycFl0QVZncEhXeXRJVkxoTDh0OWlTZHM3V3FLV2Y4RXV0ZVZwTFZoYg?oc=5">https://news.google.com/rss/articles/CBMi4AFBVV95cUxOQzdrV0QxQkZJVW5SbVBSZUhiUGF1eDFXcVdWUmdwUmgxRFplcE5WOEktMFlOT3lsQ2ZUT3hMUVNpRmpyLXNIV3VtRXJXdm03Q0ViNXBkYjg3Yms2M1M4TDBKbmczMmZ2SlhKNEFLQU9mR2V3aVM2SFJBc09kTC1vWFRBRlZuREZhWTdJUXVTMlJQSFhJVGRfRlNtZnk3MUJlWFFIb0lhVnUybUhwS2FaNVF1eGZSY3ZycFl0QVZncEhXeXRJVkxoTDh0OWlTZHM3V3FLV2Y4RXV0ZVZwTFZoYg?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-3">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 3. El Partido Popular denuncia desde Antequera el "desmantelamiento" de la Alta Velocidad y apela al voto útil para Feijóo - Las 4 Esquinas</h4>
+        <div class="ficha-meta">
+          Google News · Alta Velocidad · 2026-11-27 13:27 ·
+          Prioridad <span class="prio">85/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Partido Popular ha denunciado desde Antequera un supuesto desmantelamiento de la Alta Velocidad ferroviaria por parte del Gobierno central. La formación utiliza el estado del servicio como argumento electoral para reclamar el voto. Las declaraciones ponen el foco crítico en las frecuencias y la gestión comercial de Renfe en Andalucía.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Impacto reputacional negativo al atacar la calidad de la Alta Velocidad, el producto estrella del operador.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto operativo inmediato en las circulaciones de la zona.</div>
+          <div class="impacto"><b>Impacto Político</b>Alto impacto político que expone al Ministerio y a Renfe a la crítica de la oposición en plena campaña.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMXdKaHA5bWVJeUN3enJVcnJjUGRFbW91SDFOZG9sOGhSWkEyN2JhbkdLcUx3d1JXci1oOVdZZFVrei1FUURqR0Zva1ZOZFg5SElSejJ1S1J3a2xKYVpXU28ySkdvOGFpRU5hVjVPNnZpVnJhQmlGUEpsZi1ieEp2Tl84N2I2YmlwMGdOMHVDY3BpSzFWYmRWblpqbTM0WVBBSTE3YWFiUDlOWG5BYk4zY21HWkhwVHpXczVWeXNzb2dZeVJyRnN1b3YybTkxR3JDMHIyaFh3MDJkeWc?oc=5">https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMXdKaHA5bWVJeUN3enJVcnJjUGRFbW91SDFOZG9sOGhSWkEyN2JhbkdLcUx3d1JXci1oOVdZZFVrei1FUURqR0Zva1ZOZFg5SElSejJ1S1J3a2xKYVpXU28ySkdvOGFpRU5hVjVPNnZpVnJhQmlGUEpsZi1ieEp2Tl84N2I2YmlwMGdOMHVDY3BpSzFWYmRWblpqbTM0WVBBSTE3YWFiUDlOWG5BYk4zY21HWkhwVHpXczVWeXNzb2dZeVJyRnN1b3YybTkxR3JDMHIyaFh3MDJkeWc?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-4">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 4. AVE Barcelona-Madrid hoy: retrasos del 27 nov. - La Vanguardia</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:02 ·
+          Prioridad <span class="prio">45/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>AVE Barcelona-Madrid hoy: retrasos del 27 nov. La Vanguardia</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxOb0Yyd29KWGszcXc0czEzSWxPMmZ1VGEtamdRUUloeVdxYkFSNHkyMjZYdktMMlpkQjE0anhkU3l3d1ZQYnpZMURYaV82UW5CM254M25TbkR1VTlJVVBfcEFjcmVKYlZtRFFqa3RHaGxCa1l4VXVQa18zaEpSdEVteU8xRXpTdw?oc=5">https://news.google.com/rss/articles/CBMihgFBVV95cUxOb0Yyd29KWGszcXc0czEzSWxPMmZ1VGEtamdRUUloeVdxYkFSNHkyMjZYdktMMlpkQjE0anhkU3l3d1ZQYnpZMURYaV82UW5CM254M25TbkR1VTlJVVBfcEFjcmVKYlZtRFFqa3RHaGxCa1l4VXVQa18zaEpSdEVteU8xRXpTdw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-5">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 5. 'Movilidad ciclista segura' reclama carriles bici que conecten Alcalá de Henares con el resto del Corredor - Dream Alcalá</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-27 13:35 ·
+          Prioridad <span class="prio">20/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La plataforma 'Movilidad ciclista segura' exige la creación de vías ciclistas interurbanas entre Alcalá de Henares y otros municipios del Corredor del Henares. La demanda busca estructurar una red de transporte sostenible en la comarca. El proyecto incide de forma indirecta en el esquema de accesibilidad e intermodalidad en el área.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Impacto reputacional neutro para Renfe al ser una reivindicación centrada en la infraestructura ciclista local.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto operativo sobre las líneas de Cercanías de la zona.</div>
+          <div class="impacto"><b>Impacto Político</b>Presión moderada sobre el Gobierno regional y consistorios del Corredor para articular la movilidad sostenible.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPQzVJeWYtQmRuLXVpMXVaUFBRMTlYazY2cWRmRGRZdTcxSnpxNkEtSlVhMWlMSDhkb0tvalh0U09DdENXNkRCSGc3eU4xV2dqT0xwdERyVGs4RVBmYTNLZU9RSlFCclJkNFVPTmdFempSbXZDclRVLXIzVzMydnFvSHNrNS1fQjNqZUhVUVJ6N1J1cGVJak1SUzlrc0sxM0x6V1pZMkI5U1h3Ym9rRUlCQkhQR2JSRVFWWkpOVHNtM2NucEE0Y2lScFRxb0ppQnM?oc=5">https://news.google.com/rss/articles/CBMizwFBVV95cUxPQzVJeWYtQmRuLXVpMXVaUFBRMTlYazY2cWRmRGRZdTcxSnpxNkEtSlVhMWlMSDhkb0tvalh0U09DdENXNkRCSGc3eU4xV2dqT0xwdERyVGs4RVBmYTNLZU9RSlFCclJkNFVPTmdFempSbXZDclRVLXIzVzMydnFvSHNrNS1fQjNqZUhVUVJ6N1J1cGVJak1SUzlrc0sxM0x6V1pZMkI5U1h3Ym9rRUlCQkhQR2JSRVFWWkpOVHNtM2NucEE0Y2lScFRxb0ppQnM?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-6">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 6. España: Puerto de Tenerife registra actividades de reparación naval, movimiento de mercancías y suministro de combustible - PortalPortuario</h4>
+        <div class="ficha-meta">
+          Google News · Mercancías · 2026-11-27 13:30 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Puerto de Santa Cruz de Tenerife registra una intensa actividad en servicios navales, movimiento de mercancías y suministro de combustible. La información refleja el dinamismo del nodo logístico marítimo canario. No existe conexión con los servicios de transporte terrestre ni con Renfe Mercancías.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto en la imagen o reputación institucional de Renfe.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin implicaciones operativas para la red ferroviaria peninsular.</div>
+          <div class="impacto"><b>Impacto Político</b>Información relevante exclusivamente para el ámbito portuario y autonómico canario.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQS1yRUIzNkFITXVLOU5OVlg4ZnV2VHFTdEdEVGNJclZoQk01UkpVU2ZvUm1EUzctWkY4T3IzUk9zVXhQUHpRQjNvSnNaT3RGajRkaWt3c3VLZVRwbFE2ckEzOUR0ZUU2RllfWjE1TVBoX1pINlRoQms4NDhPWnlWNWh5RElSZ0pfbElNeGVpTHFqalN3X3R4UU9FaFBrcGlHWFV2VjkxN3lYZ1dEN2lSV0lMTk5qS19YNWpISkNMazlUUTFGMmtRZXlXQlhlUFJURnFCNHlhZUJJUENlamZETg?oc=5">https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQS1yRUIzNkFITXVLOU5OVlg4ZnV2VHFTdEdEVGNJclZoQk01UkpVU2ZvUm1EUzctWkY4T3IzUk9zVXhQUHpRQjNvSnNaT3RGajRkaWt3c3VLZVRwbFE2ckEzOUR0ZUU2RllfWjE1TVBoX1pINlRoQms4NDhPWnlWNWh5RElSZ0pfbElNeGVpTHFqalN3X3R4UU9FaFBrcGlHWFV2VjkxN3lYZ1dEN2lSV0lMTk5qS19YNWpISkNMazlUUTFGMmtRZXlXQlhlUFJURnFCNHlhZUJJUENlamZETg?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-7">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 7. Última hora de las elecciones generales, en directo: hasta qué hora se puede votar el domingo 29 de noviembre 2026 y en qué colegio electoral - El Economista</h4>
+        <div class="ficha-meta">
+          El Economista · 2026-11-27 13:22 ·
+          Prioridad <span class="prio">10/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Noticia de seguimiento electoral con detalles organizativos sobre los colegios electorales y los horarios para votar en los comicios generales. El texto ofrece información útil para la ciudadanía sobre el proceso de votación. No incluye menciones a Renfe ni a sus servicios de transporte.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto reputacional para Renfe.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto en la operativa del servicio.</div>
+          <div class="impacto"><b>Impacto Político</b>Contexto electoral general sin vinculación directa con la compañía.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMisAJBVV95cUxOQy1hRDJxYUJDQTZYOGVURy1jSHNWX3ZnMHltT2Fud2pDNXRudHZIbzY0alpMUGFXc1V4eTlnc01hRWwteEFxNmpoNjdlQ05nb3dvLVluVXRJbktLcFpTZHhzbTh3dkEzWmlFNGJQVDk3UHVpczU1cDlCbjFrQ1BFX09yLTZ0MkFSdm15WHlnRnVVYnJDdW84TDNLRWVtRGIwZU84alpleDFMN3pzSlNDQTBlWG1HTXBDV3NHclQyNThENTd5b2NmanRZSUpGcy1jM0tXdmpkQU1OdDlDN0V4eXVycnE1UVFReW1nTnYzeF81LUg2RlJIbmIyZkVuN1hULXNiWEh4TlJJODVoNnpZQ0FqYUJuR2dYOWZDUzVWSXU0TTVMd0FzYk9fcGpwTldx?oc=5">https://news.google.com/rss/articles/CBMisAJBVV95cUxOQy1hRDJxYUJDQTZYOGVURy1jSHNWX3ZnMHltT2Fud2pDNXRudHZIbzY0alpMUGFXc1V4eTlnc01hRWwteEFxNmpoNjdlQ05nb3dvLVluVXRJbktLcFpTZHhzbTh3dkEzWmlFNGJQVDk3UHVpczU1cDlCbjFrQ1BFX09yLTZ0MkFSdm15WHlnRnVVYnJDdW84TDNLRWVtRGIwZU84alpleDFMN3pzSlNDQTBlWG1HTXBDV3NHclQyNThENTd5b2NmanRZSUpGcy1jM0tXdmpkQU1OdDlDN0V4eXVycnE1UVFReW1nTnYzeF81LUg2RlJIbmIyZkVuN1hULXNiWEh4TlJJODVoNnpZQ0FqYUJuR2dYOWZDUzVWSXU0TTVMd0FzYk9fcGpwTldx?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-8">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 8. La cónsul en Frankfurt afirma que siempre tuvo las papeletas de todos los partidos disponibles - Vozpopuli</h4>
+        <div class="ficha-meta">
+          Vozpópuli · 2026-11-27 13:32 ·
+          Prioridad <span class="prio">5/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La cónsul de España en Frankfurt defiende que el Consulado garantizó la disponibilidad de papeletas de todos los partidos para los votantes en el exterior. La información atiende a consultas sobre la transparencia en el procedimiento de voto consular. El contenido carece por completo de vinculación con la movilidad o el sector ferroviario.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto reputacional para el grupo Renfe.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto operativo en el servicio.</div>
+          <div class="impacto"><b>Impacto Político</b>Noticia de ámbito diplomático y electoral ajena a la gestión de la operadora pública.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYzR6X1d4czg1dkJZZDNad3ZVeGprV1JXYnNObUNsVzYxQlYtLXNxQ0trUldtNUVhSHZPX244cWZVbDJiMV9UTkVHR0hoRjRkajJteFRTRG1nWEZwWC1pR1EyR2Q1VXB1OVU1Y0hxSW9nOHpYTEI1dWVfN1RiUktzcTM3dXY4WWppNVJZaVJvdkZ0b0RCMG5PWjVWWmFWTTBSbDN4UXNub2NxV1ctR3p5UnJoS1NUTHJsMkdnMFM5NGowTDdOM1pvV0ZWT3NYT2ZOcUtkbHU4WlnSAd4BQVVfeXFMTkpvVXBkbE5XZHpHM3ltYWpKS2JUdDRDZ0JPSmNobExvakZWWkNZSTE2UEx4TTJkMGk3QzhRbzJCY2FLdFFRYTR2bFY0VUJHR1ljeHpSLVJPNXdTa3BSVENqQjFDNXVHeUpfM2NHVUVxNEpIT0tWQmhSWndGOEtQLU1oNDdLSU9KbzJUQUwxZ1RjTi1MVWVZSlJVWEhTMEh3YjRscG9BVzdyR05sN1d5dWNubUg5R3dSMEtFUHowQnlNamxJNzA5SUhjU092eDNMVWlSeWpXcUVDNHo2THJ3?oc=5">https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYzR6X1d4czg1dkJZZDNad3ZVeGprV1JXYnNObUNsVzYxQlYtLXNxQ0trUldtNUVhSHZPX244cWZVbDJiMV9UTkVHR0hoRjRkajJteFRTRG1nWEZwWC1pR1EyR2Q1VXB1OVU1Y0hxSW9nOHpYTEI1dWVfN1RiUktzcTM3dXY4WWppNVJZaVJvdkZ0b0RCMG5PWjVWWmFWTTBSbDN4UXNub2NxV1ctR3p5UnJoS1NUTHJsMkdnMFM5NGowTDdOM1pvV0ZWT3NYT2ZOcUtkbHU4WlnSAd4BQVVfeXFMTkpvVXBkbE5XZHpHM3ltYWpKS2JUdDRDZ0JPSmNobExvakZWWkNZSTE2UEx4TTJkMGk3QzhRbzJCY2FLdFFRYTR2bFY0VUJHR1ljeHpSLVJPNXdTa3BSVENqQjFDNXVHeUpfM2NHVUVxNEpIT0tWQmhSWndGOEtQLU1oNDdLSU9KbzJUQUwxZ1RjTi1MVWVZSlJVWEhTMEh3YjRscG9BVzdyR05sN1d5dWNubUg5R3dSMEtFUHowQnlNamxJNzA5SUhjU092eDNMVWlSeWpXcUVDNHo2THJ3?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-9">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 9. Vïdeo | Palma amanece sin las banderolas electorales del PP en Avenidas tras acatar Cort la orden de la Junta Electoral - Diario de Mallorca</h4>
+        <div class="ficha-meta">
+          Diario de Mallorca · 2026-11-27 13:27 ·
+          Prioridad <span class="prio">5/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Ayuntamiento de Palma ha retirado las banderolas electorales del Partido Popular tras una resolución de la Junta Electoral Zona. La medida responde al cumplimiento estricto de la legislación de campaña en la vía pública. La información carece de relación con el sistema de transporte o el grupo Renfe.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto reputacional para la compañía.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto en las operaciones de la empresa.</div>
+          <div class="impacto"><b>Impacto Político</b>Noticia circunscrita a la política municipal balear sin efectos para la empresa pública.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNWVoyajExeFhOei1Ba216cEVPQnAzSXpUV0puZlRvU0N6bnNaUHRFVmxHVVFjTUJGeHlpNjM3dEQ5UTg3dWI1blJxWUdwQm9VVEhqa1ppR2hldzdNMVJvTVlIV3pTc05LQ3k1c2p2SEluVmRjNUVPRW54eS1hN09SVDBicGNRN2V0UTFRZWRxeGpGX2FJSXZDWlQ3b3pFZHotWVlMMUpKRU5PRnZDd25SbWFQdzZiQTjSAbwBQVVfeXFMUE44dmJ1OFlYSGZVY2ZKTDJiT1V4dUFSTXhRbFBIdnhfV1ZZTzVPNU1YQ0RxSzFsOU9wUzhuSE52bzZLUVktLUxsSDItQlh4Ujh1UERYWGlDN0lheldjMXFMSkhVd1o0YXEyS19xcURFRjR6Y2RpNWxmSU1rX0s0TER3U0FEQl9DUEd6ZVdwUXFaSGphUXg5QWNlY3JMZUowZUk1MFZWRjBFMlZWcEJ2am01OHg2ZXRZb0w1cXc?oc=5">https://news.google.com/rss/articles/CBMitwFBVV95cUxNWVoyajExeFhOei1Ba216cEVPQnAzSXpUV0puZlRvU0N6bnNaUHRFVmxHVVFjTUJGeHlpNjM3dEQ5UTg3dWI1blJxWUdwQm9VVEhqa1ppR2hldzdNMVJvTVlIV3pTc05LQ3k1c2p2SEluVmRjNUVPRW54eS1hN09SVDBicGNRN2V0UTFRZWRxeGpGX2FJSXZDWlQ3b3pFZHotWVlMMUpKRU5PRnZDd25SbWFQdzZiQTjSAbwBQVVfeXFMUE44dmJ1OFlYSGZVY2ZKTDJiT1V4dUFSTXhRbFBIdnhfV1ZZTzVPNU1YQ0RxSzFsOU9wUzhuSE52bzZLUVktLUxsSDItQlh4Ujh1UERYWGlDN0lheldjMXFMSkhVd1o0YXEyS19xcURFRjR6Y2RpNWxmSU1rX0s0TER3U0FEQl9DUEd6ZVdwUXFaSGphUXg5QWNlY3JMZUowZUk1MFZWRjBFMlZWcEJ2am01OHg2ZXRZb0w1cXc?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-10">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 10. Alberto, carnicero: "Para que carne de las costillas se desprenda del hueso, pide en la carnicería que te quiten esta telilla" - El Economista</h4>
+        <div class="ficha-meta">
+          El Economista · 2026-11-27 13:24 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Artículo con recomendaciones gastronómicas de un profesional de la carne para la preparación de cortes de costilla. El contenido es completamente ajeno a la actualidad del transporte, la movilidad o el grupo Renfe. Carece de cualquier interés institucional o estratégico.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto reputacional.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto operativo.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin impacto político.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMirAJBVV95cUxOUlg1YVVUSGhxSlg2WGdSUGxSYmpvWWkweVZLRm9uSXljTjdMdzJFOWVOQmIyYWZvaFVabEhnaUU1dnByOTdrakVuREVRQi10c0xjWmo0ZG5zU3ZDVnN0ZXdzWmxPQUYtRHctY28xeVNNZ0M1YktqYnBaOUlKRnZObHRKanlYdEVZdEdMcEE4dFBSOUxvTEtSUGFRZEcxVnNUT093Nlk3Q0tubEcybjRXMm00V25sakFieDA4S09PMGpIMm5LUHgzQmhrczA1cElQUTU0UU9jNDVldml6LVFVekdEUG1NblJkb3RfcS1WNWZhMEVybk9hWURZVFBaSDZESWw5RXdVWU16ZHZhVXpTZTkwMU94OGRmWlNsYW9qT1F1b2pxUE0zeENCUGbSAZcCQVVfeXFMUHAzend0SHV3NGZHWU0tZGhKcWVCZGl2VTBiQU9iSnJEaU8wR2ZnTmNOaE1sNDZkNDdiR3h4b1ZOajVkNVJDSFdjd2xqS09WaWpHSWZ1U0F6bzZDSHpkZUpzLTlfbTlWUlFFYTF2WDBkMUhram5ydWJoMnJodkRZdmx0NGpZVUpWMndhcElFVUJ2NGdJX012dVdaVm5qTW5fWXFkXzM0TkRJcTd0SDJBY2M2Mi1qNWR1TThwcFk4ejBvS2FXdHJ5ZG9fZHBUbnh5S091YTNMVE5DalBGZmZtb2Vfajgzam1kVjMxZzQ4LWlRMThzV3BEUGI2eHFuc3R5azB3eElBT0dMdy1qSWJ1cGY1OTF6ZXlB?oc=5">https://news.google.com/rss/articles/CBMirAJBVV95cUxOUlg1YVVUSGhxSlg2WGdSUGxSYmpvWWkweVZLRm9uSXljTjdMdzJFOWVOQmIyYWZvaFVabEhnaUU1dnByOTdrakVuREVRQi10c0xjWmo0ZG5zU3ZDVnN0ZXdzWmxPQUYtRHctY28xeVNNZ0M1YktqYnBaOUlKRnZObHRKanlYdEVZdEdMcEE4dFBSOUxvTEtSUGFRZEcxVnNUT093Nlk3Q0tubEcybjRXMm00V25sakFieDA4S09PMGpIMm5LUHgzQmhrczA1cElQUTU0UU9jNDVldml6LVFVekdEUG1NblJkb3RfcS1WNWZhMEVybk9hWURZVFBaSDZESWw5RXdVWU16ZHZhVXpTZTkwMU94OGRmWlNsYW9qT1F1b2pxUE0zeENCUGbSAZcCQVVfeXFMUHAzend0SHV3NGZHWU0tZGhKcWVCZGl2VTBiQU9iSnJEaU8wR2ZnTmNOaE1sNDZkNDdiR3h4b1ZOajVkNVJDSFdjd2xqS09WaWpHSWZ1U0F6bzZDSHpkZUpzLTlfbTlWUlFFYTF2WDBkMUhram5ydWJoMnJodkRZdmx0NGpZVUpWMndhcElFVUJ2NGdJX012dVdaVm5qTW5fWXFkXzM0TkRJcTd0SDJBY2M2Mi1qNWR1TThwcFk4ejBvS2FXdHJ5ZG9fZHBUbnh5S091YTNMVE5DalBGZmZtb2Vfajgzam1kVjMxZzQ4LWlRMThzV3BEUGI2eHFuc3R5azB3eElBT0dMdy1qSWJ1cGY1OTF6ZXlB?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-11">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 11. Blanca Romero desvela cómo se encuentra tras su ruptura con Quique Sánchez Flores: "Hay que enfadarse en esta vida por cosas serias" - La Nueva España</h4>
+        <div class="ficha-meta">
+          La Nueva España · 2026-11-27 13:18 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Noticia sobre las declaraciones de la actriz Blanca Romero relativas a su situación personal tras una ruptura sentimental. Contenido de prensa rosa completamente ajeno a la actividad de Renfe y al sector de la movilidad. Carece de cualquier interés analítico para la Presidencia.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto reputacional.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin impacto operativo.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin impacto político.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNSS1xRy1vT2dyS2duRU5qd2dEQl93SWNtckgtb3JLcmpzRVlyVmVIMkhYd1NRRlpFWW1UZ2tFRFo5ZThUUmpGM2NMY1g4d1R0cFJwSHRkS0o4UjhSX1laZk5fVTRLbW5aajNxU0pzUFdIcnhuYzJNSEhrSWp1M1U5R3NuRmxWaVAwTWoxQ3hSejh6VENVV0h2aDV2R3hlRk1Ud0ItU9IBqgFBVV95cUxOd3pPSy11ZzEyVzdQdklTUHhtbmF6ZVhLYWxuUGdGV0UxQmUtVGhURC1lSE5lZDk5UTQ3M0hsQmhQczZ6bGNzZGdCUzd1eUxBcC12ZWoxMFNtbERIZVF4UzNkV29WbGRiWnQtSzB3dVlVYk5YTDRZNHptR3FqZVFjdGlsZmdMeHlXUUc3Uk9OcHVILVEzZFVSQk1GTDhJOXFyazBmZkM5bkNIdw?oc=5">https://news.google.com/rss/articles/CBMipAFBVV95cUxNSS1xRy1vT2dyS2duRU5qd2dEQl93SWNtckgtb3JLcmpzRVlyVmVIMkhYd1NRRlpFWW1UZ2tFRFo5ZThUUmpGM2NMY1g4d1R0cFJwSHRkS0o4UjhSX1laZk5fVTRLbW5aajNxU0pzUFdIcnhuYzJNSEhrSWp1M1U5R3NuRmxWaVAwTWoxQ3hSejh6VENVV0h2aDV2R3hlRk1Ud0ItU9IBqgFBVV95cUxOd3pPSy11ZzEyVzdQdklTUHhtbmF6ZVhLYWxuUGdGV0UxQmUtVGhURC1lSE5lZDk5UTQ3M0hsQmhQczZ6bGNzZGdCUzd1eUxBcC12ZWoxMFNtbERIZVF4UzNkV29WbGRiWnQtSzB3dVlVYk5YTDRZNHptR3FqZVFjdGlsZmdMeHlXUUc3Uk9OcHVILVEzZFVSQk1GTDhJOXFyazBmZkM5bkNIdw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-12">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 12. Transportes adjudica el contrato del estudio para llevar el Cercanías hasta el Hospital Infanta Sofía - MadridPress</h4>
+        <div class="ficha-meta">
+          Google News · Cercanias · 2026-11-27 13:28 ·
+          Prioridad <span class="prio">80/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Ministerio de Transportes ha adjudicado el contrato del estudio informativo para extender la red de Cercanías Madrid hasta el Hospital Infanta Sofía. La actuación busca mejorar la conectividad de San Sebastián de los Reyes e integrar este equipamiento sanitario en la red ferroviaria. El anuncio representa un paso clave en el plan de ampliación del servicio público de Cercanías.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Muy positivo para la imagen institucional y del servicio de Cercanías al anunciar mejoras de cobertura pública.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin afección inmediata a la operativa actual, pero sienta la base para la futura expansión de la red.</div>
+          <div class="impacto"><b>Impacto Político</b>Refuerza la agenda del Ministerio de Transportes y satisface históricas demandas del norte de la Comunidad de Madrid.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaFpwT25XSmVKcHZ6NENhOTgtOEZjQ3NuT213STJmT201NGVUcTgteW04ZDFhZmxIZTk5QWQ0ZmpCOW1tQ3AtT2tJaUxKdG9iWkVlSGFUR0czZVFJanRNVXVLeHFBR1BGRTlvNTJ4R1RwUmt2cUhLVXFQYUJENWs1X2Y2cUh5UkFLeFNXeUQ0YkxOVmFUNWFneEVYcVJSbzg2cHRjVTJpT1k5cGE3U0MxeTlWSlhleDlxX20yempjVXI4OGR0X3IyNXpGSHNwYmVsNGc?oc=5">https://news.google.com/rss/articles/CBMi0gFBVV95cUxPaFpwT25XSmVKcHZ6NENhOTgtOEZjQ3NuT213STJmT201NGVUcTgteW04ZDFhZmxIZTk5QWQ0ZmpCOW1tQ3AtT2tJaUxKdG9iWkVlSGFUR0czZVFJanRNVXVLeHFBR1BGRTlvNTJ4R1RwUmt2cUhLVXFQYUJENWs1X2Y2cUh5UkFLeFNXeUQ0YkxOVmFUNWFneEVYcVJSbzg2cHRjVTJpT1k5cGE3U0MxeTlWSlhleDlxX20yempjVXI4OGR0X3IyNXpGSHNwYmVsNGc?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-13">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 13. La Junta da el visto bueno ambiental al vial que unirá Cuenca con la estación de alta velocidad - ENCLM</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:25 ·
+          Prioridad <span class="prio">65/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La Junta de Comunidades de Castilla-La Mancha ha concedido la autorización ambiental al vial que conectará la ciudad de Cuenca con la estación del AVE Fernando Zóbel. El proyecto facilitará el acceso de los ciudadanos a la estación de alta velocidad y mejorará la intermodalidad. La medida apoya la conectividad de los viajeros con los servicios de Renfe.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Positivo al proyectar la colaboración entre administraciones para acercar la Alta Velocidad a la ciudadanía.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Mejorará la accesibilidad de viajeros y el flujo de tráfico en los accesos a la estación a medio plazo.</div>
+          <div class="impacto"><b>Impacto Político</b>Muestra sintonía institucional entre el gobierno autonómico y el desarrollo de infraestructuras vinculadas al Estado.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSmMzWktZUS10aXBEYVNTc1V4aHVrbFRPajBHRE9pUThXbWZqRDR1ZXdXVmJpNEVLd2k0cDVwdUV5empQVEprWmJmMlZ4RWlDbGY0bldoMXBnLXM1bTFJVl9Qd19TTGpmdUhoRGcwRF9ydThXS09nY0dHMjF2OFctMUpwMkFsYXVnM0FIQ1V1MXVGZWhUeEl6RnhOZFlXclZlWU1UTXFnRDF4MV9NLTVUREQ1VXpQby1tdURaWldmY0l2dUhRZU9jazRNZFotOWd0dVow?oc=5">https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSmMzWktZUS10aXBEYVNTc1V4aHVrbFRPajBHRE9pUThXbWZqRDR1ZXdXVmJpNEVLd2k0cDVwdUV5empQVEprWmJmMlZ4RWlDbGY0bldoMXBnLXM1bTFJVl9Qd19TTGpmdUhoRGcwRF9ydThXS09nY0dHMjF2OFctMUpwMkFsYXVnM0FIQ1V1MXVGZWhUeEl6RnhOZFlXclZlWU1UTXFnRDF4MV9NLTVUREQ1VXpQby1tdURaWldmY0l2dUhRZU9jazRNZFotOWd0dVow?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-14">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 14. Sandfire Matsa y sindicatos acuerdan plan de movilidad sostenible al trabajo - Andalucía Información</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-27 13:24 ·
+          Prioridad <span class="prio">25/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La firma minera Sandfire Matsa acuerda con los sindicatos un plan de movilidad sostenible para los desplazamientos diarios de su plantilla al trabajo. La iniciativa busca reducir la huella de carbono incentivando el transporte colectivo y eficiente. Aunque no cita a Renfe, encaja con los principios de sostenibilidad del sector transporte.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Neutro a positivo como contexto favorable a la movilidad limpia y colectiva.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin afección directa a las operaciones comerciales de la empresa.</div>
+          <div class="impacto"><b>Impacto Político</b>Alineado con las directrices gubernamentales en materia de descarbonización e incentivo a la movilidad colectiva.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiigJBVV95cUxPZTZreU1wUGhlZmtXNERNb3l3RzBGa2pzLW5FYUxfSWNEd215VmpfQ0tqMk9qM0hkYjMybTFvN09ZME1EaTg2aU5QeV96OTBGaHhnMkpYaWZ6SGVyX1FqWEk4Zm8tbFpXSUtjTkM0QWdhd0pGX2N6bGhYSWJpNFB0Q3NOd2JUUmtveUp0dlFyOUdHLWwxS2t3ajZaOUVudEF1RGJRVU5JMUJ5OW16dXZaV280V3pMWG5MRVlZdzJOaEVwU0hycXlZVHFyZDNGWXBESkRkZi1pZU5pWTdETk05ZkFCeU9CQTVHTGhESDFBLUFBZGZEdnhtb2ZUdkVzZkR2b0JkR0Zwb2hVUdIBjwJBVV95cUxQVTdVSTNRckxvQkIzUWJMUGIxbkh6UDFIaUZ4eXBoX050Uml6UEVvdTZPRWxkQVlrYWN5MndJYnoyUS03Si1heWY4cF81SFQtb3lkQ05hSDNtaHF4elVROHZ1amZ0QUVlMHl1S0NVdk1zQ2xfNVl4OVZRbk15Mm02eUlhZElNS0lWc2h3SWpvWHBFcmRXYW42LW44Ykw0ZlYzQ3JCcVEyQTVzWWczWVVNZ2FyWGgtR1o2cnlmdlB6dThOTnk4YVNTLV9NQjZwSDdCM0ZSZURsNWpVaGtVcmV5bEVxZW1peWpPZFBPNkUzNjR4Tl9SdFVnTWl4LWlOZ0ZybXhPaXh1MjBFZmZQRUw4?oc=5">https://news.google.com/rss/articles/CBMiigJBVV95cUxPZTZreU1wUGhlZmtXNERNb3l3RzBGa2pzLW5FYUxfSWNEd215VmpfQ0tqMk9qM0hkYjMybTFvN09ZME1EaTg2aU5QeV96OTBGaHhnMkpYaWZ6SGVyX1FqWEk4Zm8tbFpXSUtjTkM0QWdhd0pGX2N6bGhYSWJpNFB0Q3NOd2JUUmtveUp0dlFyOUdHLWwxS2t3ajZaOUVudEF1RGJRVU5JMUJ5OW16dXZaV280V3pMWG5MRVlZdzJOaEVwU0hycXlZVHFyZDNGWXBESkRkZi1pZU5pWTdETk05ZkFCeU9CQTVHTGhESDFBLUFBZGZEdnhtb2ZUdkVzZkR2b0JkR0Zwb2hVUdIBjwJBVV95cUxQVTdVSTNRckxvQkIzUWJMUGIxbkh6UDFIaUZ4eXBoX050Uml6UEVvdTZPRWxkQVlrYWN5MndJYnoyUS03Si1heWY4cF81SFQtb3lkQ05hSDNtaHF4elVROHZ1amZ0QUVlMHl1S0NVdk1zQ2xfNVl4OVZRbk15Mm02eUlhZElNS0lWc2h3SWpvWHBFcmRXYW42LW44Ykw0ZlYzQ3JCcVEyQTVzWWczWVVNZ2FyWGgtR1o2cnlmdlB6dThOTnk4YVNTLV9NQjZwSDdCM0ZSZURsNWpVaGtVcmV5bEVxZW1peWpPZFBPNkUzNjR4Tl9SdFVnTWl4LWlOZ0ZybXhPaXh1MjBFZmZQRUw4?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-15">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 15. Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad - ABC</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:18 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad ABC</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOVTl3V29RRHRIenJvMEZzbGI5OWctYzdCYzhBdERDZGR0RzFuWDdTX0xjWEdCRkJwTE5zZ3BDaWllYXJlRXF3RWl2eU9GQUlpbzJwRF9RU19SNm9MclczVFhYTVgxNUJrWXFGV0NjTUFpYzF4bHd0dUtqZ053c3l0WFRKSHFkcll5bVhMa29lM0JyUFZmUDdPQ3ppMNIBoAFBVV95cUxPOThHcVBuUGNsOTcwQXRTTHdCSWlESW0tM2RZeE9ielhNTWVkOFNlbjVaa3V3Y05YMk52Y3I5Q0QwWXJFT1Q4NHM3NGVPU1ZrclQ1QmFDdDRLUXVWQnZyWWpvNDluRXFWRUV4cEtMR1hqTHp3MEF5bnRpZGZSTTFycy1MZGlxSmF1aWEyV2ZDUThva05hWjlodFVlNFpsNzZy?oc=5">https://news.google.com/rss/articles/CBMimwFBVV95cUxOVTl3V29RRHRIenJvMEZzbGI5OWctYzdCYzhBdERDZGR0RzFuWDdTX0xjWEdCRkJwTE5zZ3BDaWllYXJlRXF3RWl2eU9GQUlpbzJwRF9RU19SNm9MclczVFhYTVgxNUJrWXFGV0NjTUFpYzF4bHd0dUtqZ053c3l0WFRKSHFkcll5bVhMa29lM0JyUFZmUDdPQ3ppMNIBoAFBVV95cUxPOThHcVBuUGNsOTcwQXRTTHdCSWlESW0tM2RZeE9ielhNTWVkOFNlbjVaa3V3Y05YMk52Y3I5Q0QwWXJFT1Q4NHM3NGVPU1ZrclQ1QmFDdDRLUXVWQnZyWWpvNDluRXFWRUV4cEtMR1hqTHp3MEF5bnRpZGZSTTFycy1MZGlxSmF1aWEyV2ZDUThva05hWjlodFVlNFpsNzZy?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-16">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 16. Este viernes, cuatro nuevos episodios de 'El Ambulatorio' - Canarias7</h4>
+        <div class="ficha-meta">
+          Canarias7 · 2026-11-27 13:17 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Este viernes, cuatro nuevos episodios de 'El Ambulatorio' Canarias7</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPTGxzTVJRSHYya0dQcExGa20wMGtJV094TDZ4YVUzZURjLXpYbjMxMEtXcGp2WXdYbVMzM1FIVW5meVpFTTNUWTlpZVJja2ozTGNZbFVQNmFERWZKMUlIZUlwR0FMSUpUcUx5QWtUTU9qUzVuaWtvdlNPZmFEenRxT2Y3U25QUUFhdUEtYzZGLWFNd0hiNTFrTFNKUDlISE4yUTItbEViYjlEVzBMS0Nz0gG0AUFVX3lxTE9ZejNydUpPSEFaSnAweUFraFhpbXhiSmFzQWRlS0F6WFhhOEJXbktFY1lHNUpGNnl0ajdMRU9VRW1NSTQ0eDZiNUYxY2wzamViX05qUkxOeEVWRHNZN1RIYUU4cUktckY0TW5SR3ZfNWdMcjBzTl9fT242WjRjcXhoaURScUJiWlo3WnpzZnZPRmlfYXpFMWpONXNPcGJtYVBGSVJsSUlZN29wSGs4QmpFZUU3dQ?oc=5">https://news.google.com/rss/articles/CBMirwFBVV95cUxPTGxzTVJRSHYya0dQcExGa20wMGtJV094TDZ4YVUzZURjLXpYbjMxMEtXcGp2WXdYbVMzM1FIVW5meVpFTTNUWTlpZVJja2ozTGNZbFVQNmFERWZKMUlIZUlwR0FMSUpUcUx5QWtUTU9qUzVuaWtvdlNPZmFEenRxT2Y3U25QUUFhdUEtYzZGLWFNd0hiNTFrTFNKUDlISE4yUTItbEViYjlEVzBMS0Nz0gG0AUFVX3lxTE9ZejNydUpPSEFaSnAweUFraFhpbXhiSmFzQWRlS0F6WFhhOEJXbktFY1lHNUpGNnl0ajdMRU9VRW1NSTQ0eDZiNUYxY2wzamViX05qUkxOeEVWRHNZN1RIYUU4cUktckY0TW5SR3ZfNWdMcjBzTl9fT242WjRjcXhoaURScUJiWlo3WnpzZnZPRmlfYXpFMWpONXNPcGJtYVBGSVJsSUlZN29wSGs4QmpFZUU3dQ?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-17">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 17. Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja - Canarias7</h4>
+        <div class="ficha-meta">
+          Canarias7 · 2026-11-27 13:15 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja Canarias7</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNb0lXUXdnaTFSbXJ6NVhsV1dJeE9MUC00ZEVUTnZzZV8tQWpXR3NSTnUtOG93UkY5TWdNV3A3TGtaUEhLVDBXbGdBNVZpMG8wVDdmQlg1Sy02c3BzYVVVVTlsRm5tTjRBamh5cWdGc3JTWGtYTFlQUm5EclYtVm1CcjJONGdXa0ZielV3bXBRcGZNWUJBc3FHdHMwcW00V01yZGViSjNfMEptRHdjOXVz0gG0AUFVX3lxTE03V0VHUnZTMVVEMlBNS3BuZnUwRUFTMVcyODNYOU1sdjdVeGJHYVdZTFgzVkY3QmdCenQ3NUE0MmU5RHdWRFJPQ1k3Y2wzdlNpYU41eXVMLVpaOC02UkQwb3JsaUF2d1NvMDdHZzdONHJKT2JCd3lXS09Vdjc4d3JINjJUVEl4WlRZazFwQWR2MUttTDd0RmE0MlBjTUx3ZmZsSHY4emEtbm91SFVKMXMwcDZkLQ?oc=5">https://news.google.com/rss/articles/CBMirwFBVV95cUxNb0lXUXdnaTFSbXJ6NVhsV1dJeE9MUC00ZEVUTnZzZV8tQWpXR3NSTnUtOG93UkY5TWdNV3A3TGtaUEhLVDBXbGdBNVZpMG8wVDdmQlg1Sy02c3BzYVVVVTlsRm5tTjRBamh5cWdGc3JTWGtYTFlQUm5EclYtVm1CcjJONGdXa0ZielV3bXBRcGZNWUJBc3FHdHMwcW00V01yZGViSjNfMEptRHdjOXVz0gG0AUFVX3lxTE03V0VHUnZTMVVEMlBNS3BuZnUwRUFTMVcyODNYOU1sdjdVeGJHYVdZTFgzVkY3QmdCenQ3NUE0MmU5RHdWRFJPQ1k3Y2wzdlNpYU41eXVMLVpaOC02UkQwb3JsaUF2d1NvMDdHZzdONHJKT2JCd3lXS09Vdjc4d3JINjJUVEl4WlRZazFwQWR2MUttTDd0RmE0MlBjTUx3ZmZsSHY4emEtbm91SFVKMXMwcDZkLQ?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-18">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 18. Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad - Canarias7</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:15 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Bravo (PP) aboga por reanudar el AVE Madrid-Sevilla tras garantizar los técnicos la seguridad Canarias7</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOUDhwYk1naENWV1YteTNXWm81cUVPeTlSX3BWRkcwem04Sk9DVXo2Q0U3b1JVU1g5cVVkWXROeUlueVJ4QmlFbHJCWUJSVDN3bUE2eHpsc3NKZmJxYUNQcV9kR2gzdFRIQXZEV0g1M2NRb3N1V3pYNHIyZ3VxVFdPM1ktVEdVLWpaaGN6d2JkM1I3VkpOekV1bkM4cHdaSmIxbkVVUklZdnlFRmZBQURGajVBckFNRmfSAbwBQVVfeXFMT3pWVFU2ZExHNXp6a2FfTkxITWNkYS12a2c5VUJDR1B3Xy1nZTRxZTFiamJ3WlVNT3l0LVNrdjlSUHJQVzJxOWg1VTFkTWprVFhndHJNcTNlMTVrUnE0eTVNS2NILUtKTW5BYkZlOTVVRTN3MlgtdlRlNDlsRnFjLVVYTXB6N3NZSEhJcTU0a0gwODVQSGt0bTFxUTJJWERlMkdFWThaSTJBY2FGWDd2OTNpVEg5THFtUkpib0k?oc=5">https://news.google.com/rss/articles/CBMitwFBVV95cUxOUDhwYk1naENWV1YteTNXWm81cUVPeTlSX3BWRkcwem04Sk9DVXo2Q0U3b1JVU1g5cVVkWXROeUlueVJ4QmlFbHJCWUJSVDN3bUE2eHpsc3NKZmJxYUNQcV9kR2gzdFRIQXZEV0g1M2NRb3N1V3pYNHIyZ3VxVFdPM1ktVEdVLWpaaGN6d2JkM1I3VkpOekV1bkM4cHdaSmIxbkVVUklZdnlFRmZBQURGajVBckFNRmfSAbwBQVVfeXFMT3pWVFU2ZExHNXp6a2FfTkxITWNkYS12a2c5VUJDR1B3Xy1nZTRxZTFiamJ3WlVNT3l0LVNrdjlSUHJQVzJxOWg1VTFkTWprVFhndHJNcTNlMTVrUnE0eTVNS2NILUtKTW5BYkZlOTVVRTN3MlgtdlRlNDlsRnFjLVVYTXB6N3NZSEhJcTU0a0gwODVQSGt0bTFxUTJJWERlMkdFWThaSTJBY2FGWDd2OTNpVEg5THFtUkpib0k?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-19">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 19. Comienza el Plan de movilidad durante la Navidad en Sevilla que durará hasta las rebajas de enero - El Español</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-27 13:11 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Comienza el Plan de movilidad durante la Navidad en Sevilla que durará hasta las rebajas de enero El Español</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcmNsbnBKekw0M1FxQ1p5TFc5a29DMEpvUnoyZngzQnBlYUh6ZlNYdFFpTS1HeXNXWjBmM2FFUFNGVFBxdzZVQ0wzcmphQ0hfbkRNZGEyd3l2WUhJVTdDVzYxV25MelBrQ2E5QTFZTTlZQzlQUExZVHBzYnNSQWVjbENrbDFMZTZTUFhERnJxbmVIVHBweTYxdi1rUmUxbXAwVE8zdkJGRkl4TFFpd21vTTVuNE5hNVREb2lzemtwdEhoZ9IBxwFBVV95cUxOMUZOWXl0QXRBeWMwVzJIVUNUQnAyQW9nMlpVX1I4T2psVWRiZUhxb0Eyb090a3JDQ25pbFZCVEtkaEF4b2tlSjN3M1hNNEpySWVXdHB4SzVfVDV3N094Q25HZHlQWGZzWUQ1YXN4T1UybnhITHFjQXBRMEVrd1NkeDVrZWFLcjQ5VlJLUUxNd2hQaXZqWTYxWFB5SGZlbW1GWnU5Unk2RTNXYS0tRnFpdmdQeGxPT2Nram1JeTNPODYwTXlTT3hR?oc=5">https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcmNsbnBKekw0M1FxQ1p5TFc5a29DMEpvUnoyZngzQnBlYUh6ZlNYdFFpTS1HeXNXWjBmM2FFUFNGVFBxdzZVQ0wzcmphQ0hfbkRNZGEyd3l2WUhJVTdDVzYxV25MelBrQ2E5QTFZTTlZQzlQUExZVHBzYnNSQWVjbENrbDFMZTZTUFhERnJxbmVIVHBweTYxdi1rUmUxbXAwVE8zdkJGRkl4TFFpd21vTTVuNE5hNVREb2lzemtwdEhoZ9IBxwFBVV95cUxOMUZOWXl0QXRBeWMwVzJIVUNUQnAyQW9nMlpVX1I4T2psVWRiZUhxb0Eyb090a3JDQ25pbFZCVEtkaEF4b2tlSjN3M1hNNEpySWVXdHB4SzVfVDV3N094Q25HZHlQWGZzWUQ1YXN4T1UybnhITHFjQXBRMEVrd1NkeDVrZWFLcjQ5VlJLUUxNd2hQaXZqWTYxWFB5SGZlbW1GWnU5Unk2RTNXYS0tRnFpdmdQeGxPT2Nram1JeTNPODYwTXlTT3hR?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-20">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 20. Adelante apela a votar "con corazón y conciencia" para "frenar a las derechas" - El Diario Vasco</h4>
+        <div class="ficha-meta">
+          Diario Vasco · 2026-11-27 13:05 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Adelante apela a votar "con corazón y conciencia" para "frenar a las derechas" El Diario Vasco</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNa0tQRkRkcEdMYW5LUE93SmI3NHpnYms5UDFIUWhDbTg3eTViQ0RRMDdISXVCUmNBdTRhTmJ4V09DRVp3SnBSdXFqcXdPVmVMc256Q3VDdmN6emtZUEM1ZkVNSEVwcEhlYUg2T3R6ZHFMMTJHVW9mYWpWZUNMelhUVjItTnVGX19UWUdGLUxqekI4MmR1VExaNFM4YnVaM2FnMlliX21RYnNqVzZhSkdObW1FRV_SAboBQVVfeXFMT0ZtWnRxTVZ0NnBQd0RTNVBhV1IyeThyU2R1M01LUmJ0SVNuRklpLS0ySmd2SHhXeVVIeDR2RjVCQXpjTnVYaUFDT1B0dTd5NWw2MFA4aEk0Y25Qc1ZsS3RzQ2JZemF4d1JfWnVjMkRxalpJMHhNdmZsUnpMYmNmc3BseUhuOVlQU1NrN3ZSOTBUYmN5YldvWXhiTXNiSEZWRWRWMm9GWmZMVlFaV0RlRzAta21CbU1iU21R?oc=5">https://news.google.com/rss/articles/CBMitAFBVV95cUxNa0tQRkRkcEdMYW5LUE93SmI3NHpnYms5UDFIUWhDbTg3eTViQ0RRMDdISXVCUmNBdTRhTmJ4V09DRVp3SnBSdXFqcXdPVmVMc256Q3VDdmN6emtZUEM1ZkVNSEVwcEhlYUg2T3R6ZHFMMTJHVW9mYWpWZUNMelhUVjItTnVGX19UWUdGLUxqekI4MmR1VExaNFM4YnVaM2FnMlliX21RYnNqVzZhSkdObW1FRV_SAboBQVVfeXFMT0ZtWnRxTVZ0NnBQd0RTNVBhV1IyeThyU2R1M01LUmJ0SVNuRklpLS0ySmd2SHhXeVVIeDR2RjVCQXpjTnVYaUFDT1B0dTd5NWw2MFA4aEk0Y25Qc1ZsS3RzQ2JZemF4d1JfWnVjMkRxalpJMHhNdmZsUnpMYmNmc3BseUhuOVlQU1NrN3ZSOTBUYmN5YldvWXhiTXNiSEZWRWRWMm9GWmZMVlFaV0RlRzAta21CbU1iU21R?oc=5</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== ANEXO I ===================== -->
+  <section class="seccion">
+    <h3>Anexo I · Fuentes Monitorizadas (49)</h3>
+    <div class="anexo-lista">
+      <div>El País <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Mundo <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>ABC <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Razón <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Vanguardia <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Confidencial <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Español <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>elDiario.es <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Público <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>20minutos <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Vozpópuli <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>HuffPost <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>OKDiario <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>infoLibre <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Expansión <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Cinco Días <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>El Economista <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Invertia <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Bolsamanía <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Agencia EFE <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Europa Press <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Servimedia <span class="anexo-cat">· AGENCIA</span></div>
+      <div>La Voz de Galicia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Faro de Vigo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Correo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario Vasco <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Levante-EMV <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Las Provincias <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Información <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Heraldo de Aragón <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Nueva España <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Canarias7 <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Provincia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario de Mallorca <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Ara <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Periódico <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Vía Libre <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Transporte XXI <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway Gazette <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>International Railway Journal <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Global Railway Review <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway-News <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>RailTech <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Renfe (corporativo) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF Alta Velocidad <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>Ministerio de Transportes <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>CNMC <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ERA (Agencia Ferroviaria Europea) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+    </div>
+    <p style="margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);">
+      Total fuentes monitorizadas: 49 (incluye búsquedas automatizadas por palabra clave).
+    </p>
+  </section>
+
+  <footer>
+    <span>Generado automáticamente mediante IA.</span>
+    <span>Uso interno Presidencia RENFE.</span>
+  </footer>
+</div>
+</body>
+</html>

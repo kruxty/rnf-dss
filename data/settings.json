@@ -1,6 +1,7 @@
 {
   "scheduled_time": "07:05",
   "admin_email": "",
+  "gemini_model": "gemini-3.6-flash",
   "enabled_sources": [],
   "keywords": [
     "Renfe",
