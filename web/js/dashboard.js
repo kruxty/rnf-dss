@@ -34,15 +34,154 @@ function guessRepoUrl() {
 }
 
 const REPO_URL = guessRepoUrl();
+let ACTIVE_REPO_URL = REPO_URL;
+let LAST_RUN_MARK = ""; // marca de la última ejecución conocida (para detectar la nueva)
 
 function wireRepoLinks(repoUrl) {
-  const url = repoUrl || REPO_URL;
-  if (!url) return;
-  $("#btn-generar").href = url + "/actions/workflows/dossier.yml";
+  ACTIVE_REPO_URL = repoUrl || REPO_URL;
+  if (ACTIVE_REPO_URL) {
+    $("#link-settings").href = ACTIVE_REPO_URL + "/edit/main/config/settings.json";
+  }
   $("#hint-generar").textContent =
-    "Abrirá GitHub Actions: pulse «Run workflow» para lanzar el informe manual.";
-  $("#link-settings").href = url + "/edit/main/config/settings.json";
+    "Lanza el informe manual desde aquí. La página se actualizará sola al terminar.";
 }
+
+/* --------------------- Generar informe desde el panel --------------------- */
+const TOKEN_KEY = "renfe_dossier_pat";
+const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let RUNNING = false;
+
+function showRunStatus(text, mode) {
+  const box = $("#run-status");
+  box.className = "run-status" + (mode ? " " + mode : "");
+  $("#run-spinner").style.display = mode === "error" || mode === "ok" ? "none" : "";
+  $("#run-text").textContent = text;
+}
+
+function hideRunStatus() {
+  $("#run-status").className = "run-status hidden";
+}
+
+function setGenerarEnabled(enabled, label) {
+  const btn = $("#btn-generar");
+  btn.disabled = !enabled;
+  btn.textContent = label || "▶ Generar informe ahora";
+}
+
+function repoParts() {
+  const m = (ACTIVE_REPO_URL || "").match(/github\.com\/([^/]+)\/([^/#?]+)/);
+  if (!m) return null;
+  return { owner: m[1], repo: m[2].replace(/\.git$/, "").replace(/\/$/, "") };
+}
+
+async function dispatchWorkflow(token) {
+  const parts = repoParts();
+  if (!parts) throw { message: "No se pudo determinar el repositorio desde la URL." };
+  for (const ref of ["main", "master"]) {
+    const resp = await fetch(
+      `https://api.github.com/repos/${parts.owner}/${parts.repo}/actions/workflows/dossier.yml/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: JSON.stringify({ ref }),
+      }
+    );
+    if (resp.status === 204) return;
+    if (resp.status === 401 || resp.status === 403) {
+      localStorage.removeItem(TOKEN_KEY);
+      throw { auth: true };
+    }
+    if (resp.status !== 404 && resp.status !== 422) {
+      throw { message: "GitHub API respondió " + resp.status };
+    }
+    // 404/422: probar con la otra rama
+  }
+  throw {
+    message:
+      "No se encontró el workflow 'dossier.yml'. Compruebe que el fichero " +
+      ".github/workflows/dossier.yml existe en la rama principal del repositorio.",
+  };
+}
+
+async function esperarInforme() {
+  // Espera a que data/status.json cambie (el informe tarda 1-3 minutos).
+  for (let i = 0; i < 30; i++) {
+    await sleep(20000);
+    const st = await fetchJSON("data/status.json?cb=" + Date.now(), null);
+    const mark = st && st.last_run ? st.last_run.created + "|" + st.generated_at : "";
+    if (mark && mark !== LAST_RUN_MARK) return true;
+  }
+  return false;
+}
+
+async function generarInforme(token) {
+  RUNNING = true;
+  $("#token-panel").classList.add("hidden");
+  setGenerarEnabled(false, "⏳ Ejecutando…");
+  showRunStatus("Enviando orden a GitHub Actions…");
+  try {
+    await dispatchWorkflow(token);
+    showRunStatus(
+      "Ejecutando… el informe tarda entre 1 y 3 minutos. La página se actualizará sola al terminar."
+    );
+    const ok = await esperarInforme();
+    if (ok) {
+      showRunStatus("Informe generado. Recargando…", "ok");
+      setTimeout(() => location.reload(), 1500);
+    } else {
+      showRunStatus(
+        "El informe sigue en ejecución. Recargue la página en unos minutos.",
+        "error"
+      );
+      setGenerarEnabled(true);
+    }
+  } catch (e) {
+    if (e && e.auth) {
+      showRunStatus("Token no válido o sin permisos. Introdúzcalo de nuevo.", "error");
+      $("#token-error").textContent =
+        "El token anterior fue rechazado (401/403). Genere uno nuevo con permisos repo + workflow.";
+      $("#token-panel").classList.remove("hidden");
+    } else {
+      showRunStatus("No se pudo lanzar el informe: " + (e && e.message ? e.message : e), "error");
+    }
+    setGenerarEnabled(true);
+  } finally {
+    RUNNING = false;
+  }
+}
+
+function showTokenPanel() {
+  $("#token-error").textContent = "";
+  $("#token-panel").classList.remove("hidden");
+  $("#token-input").focus();
+}
+
+$("#btn-generar").addEventListener("click", () => {
+  if (RUNNING) return;
+  const token = getToken();
+  if (token) generarInforme(token);
+  else showTokenPanel();
+});
+
+$("#token-guardar").addEventListener("click", () => {
+  const token = $("#token-input").value.trim();
+  if (!token) {
+    $("#token-error").textContent = "Pegue el token antes de continuar.";
+    return;
+  }
+  localStorage.setItem(TOKEN_KEY, token);
+  $("#token-input").value = "";
+  if (!RUNNING) generarInforme(token);
+});
+
+$("#token-cancelar").addEventListener("click", () => {
+  $("#token-panel").classList.add("hidden");
+});
 
 /* ------------------------------ Tabs ------------------------------ */
 $$(".tab").forEach((btn) =>
@@ -77,6 +216,9 @@ async function init() {
 
 function renderStatus(status) {
   wireRepoLinks(status && status.repo_url);
+  if (status && status.last_run) {
+    LAST_RUN_MARK = status.last_run.created + "|" + status.generated_at;
+  }
   if (!status) {
     $("#kpi-hora").textContent = "07:05";
     $("#kpi-ultima").textContent = "Sin ejecuciones";

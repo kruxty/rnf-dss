@@ -98,12 +98,14 @@ def fetch_all(settings, date_from, date_to, log=print):
 
     items = []
     seen_urls = set()
+    errores = 0
     for nombre, categoria, feed_url, scoped in feeds:
         try:
             resp = requests.get(feed_url, headers=UA, timeout=25)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
         except Exception as exc:
+            errores += 1
             log(f"  [fetch] Aviso: {nombre}: {exc}")
             continue
 
@@ -134,6 +136,10 @@ def fetch_all(settings, date_from, date_to, log=print):
                 }
             )
 
+    log(
+        f"  [fetch] Fuentes consultadas: {len(feeds)} | con error: {errores} | "
+        f"noticias en ventana: {len(items)}"
+    )
     items.sort(key=lambda i: i.get("fecha") or "", reverse=True)
     cap = int(settings.get("max_news_per_report", 40))
     if len(items) > cap:

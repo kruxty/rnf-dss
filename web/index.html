@@ -26,13 +26,34 @@
   <!-- ==================== PANEL ==================== -->
   <section id="tab-panel" class="tab-content active">
     <div class="actions-row">
-      <a id="btn-generar" class="btn-primary" href="#" target="_blank" rel="noopener">
+      <button id="btn-generar" class="btn-primary" type="button">
         ▶ Generar informe ahora
-      </a>
+      </button>
       <a id="btn-ultimo" class="btn-secondary" href="latest/index.html" target="_blank" rel="noopener">
         Ver último dossier
       </a>
       <span class="hint" id="hint-generar"></span>
+    </div>
+
+    <div id="token-panel" class="token-panel hidden">
+      <p><strong>Configuración inicial (una sola vez).</strong>
+      Para lanzar el informe desde el panel, GitHub exige un
+      <strong>Personal Access Token</strong>. Se guarda <em>solo en este navegador</em>,
+      nunca en el repositorio.</p>
+      <ol>
+        <li>Abra <a href="https://github.com/settings/tokens/new?description=renfe-dossier&amp;scopes=repo,workflow" target="_blank" rel="noopener">github.com/settings/tokens</a>
+            y genere un token (classic) con los permisos <code>repo</code> y <code>workflow</code>.</li>
+        <li>Péguelo aquí:</li>
+      </ol>
+      <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxx" autocomplete="off">
+      <button class="btn-secondary" id="token-guardar" type="button">Guardar y ejecutar</button>
+      <button class="btn-secondary" id="token-cancelar" type="button">Cancelar</button>
+      <div class="token-error" id="token-error"></div>
+    </div>
+
+    <div id="run-status" class="run-status hidden">
+      <span class="spinner" id="run-spinner"></span>
+      <span id="run-text">Ejecutando…</span>
     </div>
 
     <div class="cards">

@@ -27,8 +27,9 @@ main{max-width:1100px; margin:28px auto; padding:0 24px;}
 /* ---------- Botones ---------- */
 .actions-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px;}
 .btn-primary{background:var(--navy); color:#fff; text-decoration:none; font-size:14px;
-             padding:12px 26px; letter-spacing:.5px;}
+             padding:12px 26px; letter-spacing:.5px; border:none; cursor:pointer; font-family:inherit;}
 .btn-primary:hover{background:var(--navy-soft);}
+.btn-primary[disabled]{opacity:.6; cursor:wait;}
 .btn-secondary{background:#fff; color:var(--navy); border:1px solid var(--navy);
                text-decoration:none; font-size:13px; padding:10px 20px; cursor:pointer;}
 .btn-secondary:hover{background:var(--navy); color:#fff;}
@@ -93,3 +94,23 @@ main{max-width:1100px; margin:28px auto; padding:0 24px;}
         padding:18px 28px; font-size:11px; color:var(--muted); border-top:1px solid var(--line);}
 
 .empty{color:var(--muted); font-size:13px; padding:16px;}
+
+/* ---------- Ejecución manual (token + estado) ---------- */
+.hidden{display:none !important;}
+.token-panel{background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy);
+             padding:16px 20px; margin-bottom:18px; font-size:13px; line-height:1.6;}
+.token-panel ol{margin:8px 0 10px 20px;}
+.token-panel code{background:var(--bg); padding:2px 6px; font-size:12px;}
+.token-panel a{color:var(--navy-soft);}
+.token-panel input{width:100%; max-width:420px; padding:9px 12px; border:1px solid var(--line);
+                   font-size:13px; margin-right:8px;}
+.token-panel .btn-secondary{margin-top:8px;}
+.token-error{color:var(--rojo); font-size:12px; margin-top:8px;}
+.run-status{display:flex; align-items:center; gap:12px; background:#fff;
+            border:1px solid var(--line); border-left:4px solid var(--navy);
+            padding:14px 18px; margin-bottom:18px; font-size:13.5px;}
+.run-status.ok{border-left-color:var(--verde);}
+.run-status.error{border-left-color:var(--rojo);}
+.spinner{width:16px; height:16px; flex:none; border:2px solid var(--line);
+         border-top-color:var(--navy); border-radius:50%; animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}

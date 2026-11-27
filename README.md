@@ -109,7 +109,10 @@ La rama `gh-pages` la crea automáticamente el primer workflow. La web quedará 
 
 Abierto en GitHub Pages, el panel permite:
 
-1. **Generar informe ahora** → abre Actions; pulsa **Run workflow** (informe MANUAL).
+1. **Generar informe ahora** → lanza el informe MANUAL directamente desde el panel,
+   muestra «Ejecutando…» y recarga la página cuando el informe está listo.
+   La primera vez pedirá un *Personal Access Token* (classic, permisos `repo` + `workflow`)
+   que se guarda **solo en el navegador**, nunca en el repositorio.
 2. **Consultar el histórico** con filtro por fecha y tipo.
 3. **Buscar informes y noticias** por titular, medio, fecha y texto libre.
 4. Ver **próxima ejecución**, **última ejecución**, **hora programada** y
