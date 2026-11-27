@@ -1,0 +1,110 @@
+{
+  "tipo": "MANUAL",
+  "created": "2026-11-27 13:53",
+  "date_from": "2026-11-27 07:05",
+  "date_to": "2026-11-27 13:53",
+  "counts": {
+    "ROJO": 0,
+    "AMARILLO": 9,
+    "VERDE": 3,
+    "TOTAL": 12
+  },
+  "noticias": [
+    {
+      "titulo": "“Es técnicamente imposible que el AVE llegue a la comarca antes de 2030”, asegura el presidente de la Cámara de Comercio - Actualidad Almanzora",
+      "medio": "Google News · AVE",
+      "fecha": "2026-11-27 13:42",
+      "color": "AMARILLO",
+      "prioridad": 85,
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1SZFJvNTFyeWt3QUhEcHByUWltQUtmM1owa2JxZE1mNUdLbjkwZUN5TVFJY1NMNlV6MXh0OUwyTGFpZHF3UElNYUdEOTdrdFNoTVdmbXZ4SkQyTVd4bl96c1c5SjNFQ0FRWldSUzhHUmdZQzZmV1JLNDZibw?oc=5"
+    },
+    {
+      "titulo": "La movilidad accesible es el reto de las ciudades ante el envejecimiento - Revista Perfiles",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-27 13:43",
+      "color": "AMARILLO",
+      "prioridad": 40,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTWZQZ0NOUC1kQjhYZXNfSDFSbVl1R1JVYVpUaDZBM2pQMlFENFFPZ1B3NndSTUE1YlVNYmQ4Z0ZobkZSWGs4bXBfY1FZamFuZEEtUmVyQUJFSWphVEZCT2I4SUVNbHdnbEpFME41SUpIeU53dFl1elQtcjRMNDYyNlB3cHhTYWN5WHNGdElhUFhoQQ?oc=5"
+    },
+    {
+      "titulo": "Bravo promete que el PP aprobará \"tres PGE en un año\" si Feijóo alcanza la Moncloa: \"Ya lo hicimos en Andalucía\" - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-27 13:14",
+      "color": "AMARILLO",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPenBfclZSeUZlOHlDakNtRzNGNl9YbU9CRUNMdkVmcEotb1RYVVZXQThMd2JUdHY5MXhkcEE2eXdkRk0xNVlhb3YtYXptSnhKWHg2WGg3bVF2RkpZWFo5RlJ3UW5UTjB1MmFRVU9lX0JkdzFwTFhmZVgzckJaM1JhVkZyZDB6d05JYi1HS2R5WmJpSndfdDJJU1NxRDBreVdvTklwaUtKa1NqQ0NLUVhTdnBYUF8tTEpQNWs1aTl6azVVUzFXYVJobXRXUnRfR3lBYmRuVDNjdi1XZXNKNHB6NGkzMFY?oc=5"
+    },
+    {
+      "titulo": "Marc Márquez anuncia su retirada - Diario de Mallorca",
+      "medio": "Diario de Mallorca",
+      "fecha": "2026-11-27 13:45",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbTVYTkw5S05hM2t4N0U3bGp0NDNJajBPN21UdE55VUdac3oySW52Q2J4V2NDZ3B6aEFlWm1YZERYMTB3VnhpZ0tqZGR2NWtoeXAwOWlsd1c5SlZpb0dBNXh2WEdYQ2l5ak9CSnE1MWowRXB3cF9sVTlSNTlVYTJPSzVkN2dWcFFVVjQ1LVRNb24wbEhqbWF1TnUwREJwWlRoLUJuSVhUaHREQkU2SHZr?oc=5"
+    },
+    {
+      "titulo": "Nueva venta de un histórico hotel en Gijón: El Begoña Park, la que fue la casa de los 'Rolling', cambia de manos - La Nueva España",
+      "medio": "La Nueva España",
+      "fecha": "2026-11-27 13:21",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNU1lJS2tkallaTGZzU2RYbEZKWnRXcC03WFNlTERlZWtOaEhhc25rYm1CRHpvMGdfQmtYbWpWZ1V5WE94NnpnbGtMRkhnX19KbUJaVDUwdThTRFZUSHFjVFROUEpVdlpUMjJpVTl2aVQwLXdSbVRBbi1ITDZJQ2NKSURxTlRoakdSc3UtUQ?oc=5"
+    },
+    {
+      "titulo": "Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja - El Diario Vasco",
+      "medio": "Diario Vasco",
+      "fecha": "2026-11-27 13:15",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNkNIMlF4T1ZvV0JGUGpWMGprMlk1TkZRbWJpdVBmQXFvQ0h4TXBpTWlidmJHYkg5U040NkdJSnBuUkI4aGEzTHZtVFdkVHlIUWkzY01EMFowTUpzZF9vQlZRWXdyR2htNGs5cWJ3ZjJuVHlRdkNleHppVzVjeE9hNkM5ZV9fak1xSDdCamdWb3J2YWI2R1lzSjI0cVJ6aEp2UmdFYzNmZDFaRmY0Vjd1VXlHWdIBuAFBVV95cUxQbkk5Z3hXcmNDMVh5cndYNFcyOE5sRzkwakVTY1VnVVVZVnJvT1dWWU5fOXp2RVhpZHVUUWdtc0RCbUxWcnRfSjB5c3U1SGlZYjJrb1R5dy1ZdE1fNmk0TjBHNDBHVTg2TFJORTRWM3MtRmd1MGhjM1hnNW1nT3VCd05MVUhwTHFDb1hyV194RnFHNTZPUDFYTTRWX1AtNlNIMDhTMWU3dC1fakRnSnlpRXA3MnUwRFZW?oc=5"
+    },
+    {
+      "titulo": "Navarra contará con 956 mesas electorales en 362 colegios y un dispositivo policial de 1.779 agentes - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-27 13:14",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRlpmNDF1YVI0QWVWU0tCWFNiVkUwX3M1UXdYeUxVeV9SVHdfbTRyb2tSb2JldF80blhpTjdlQmMwdDlMd0o0dW9xYS13Q2MzZkpQRHpIZ2ExNGg0RHFFdE9IMnYzLWFIWWhOSjlGMjV4bjZVNGNiN1R1QWxaaXppOTViLXVOeXVuUUNKSnJYbUkyQWNCWm1ET2N3TWk3eE9FaUU0TTRWNWpXcHItYVBIYnFYOWFzQzRmV2RRU0wtR2dYT3VBQ0JKQ2ZVcGFKZGMwQXJjV1hMaTdkLUtQQ2c0Ng?oc=5"
+    },
+    {
+      "titulo": "Villaverde reclama una vez más, con motivo de Santa Catalina, mayor financiación para el sistema universitario: 'Los territorios que descuidan sus instituciones acaban generando pobreza y retraso' - La Nueva España",
+      "medio": "La Nueva España",
+      "fecha": "2026-11-27 13:14",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQSnQtbGRlN3o5MVd2cW1maVA1YmdkQXc2M3o5YUJFYjl5dVBIdnQ5VUk3aHU3c0tlR2I2TzltdW9ycGk1SEwxN29hVGt1eWZvVWNaTGRoNFNBLWRZUWRXby01S2ItWHVEQzVUTmJpOEJFR3ljQ0gwTDQwN0pQcTFmdHBySjdCU1cwV29CNDRNVnRZSjg?oc=5"
+    },
+    {
+      "titulo": "Los votos por correo se elevan a un millón, casi un 9% más que en las elecciones de 2019 - Heraldo de Aragón",
+      "medio": "Heraldo de Aragón",
+      "fecha": "2026-11-27 13:13",
+      "color": "AMARILLO",
+      "prioridad": 1,
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUUNza2dJMWlnRWtvWXpfZW5EWjBGX1ZNQW5zcmYwZ29naFh5RU52RlVSdlFVNVUwYTdGNnFLSDFXRE9CRzVwV2J0dDMzdzE2WVFRODlEbjhWSlNiSHdKbHhpaGhLRmRSb3pHMHRPVEpkdGRBTjRqdEJCdEoxYi1jdW9HTUxTM1pOWV9tVElXcTFJRTBrN1pFSHZsSkJsNmc0QzJaRFU0Z0ppMGQ1Q2p1RmV2ZG5QZlNQSENvSXVNTWtKQ1lWVXJ5amlMN3UxNWNHTVBFMmRXcGpoRUHSAeABQVVfeXFMTjZLbzQ3SlBOUmtoeTUwN2p3YUVLZTJjVXZYYWN4Z2VMd0lrZHExVzNCcmpHWTl2dzA3YjNZaDBBYWJidzhMcnpoZE51SjBRYklrRy1FNkNLM3BGT2ZlRk9icVlxcndIZmRZTFVmLXRpNmJpM1NrVm56SVE0ODFULW5NdjdKcmFpRUNmRk5paUZKQ3RNamtOXzFYYVhQTjdHV0s5cWhUUXZBaDkyWV9JV3c1YVVUakgwWGlGSWFXcnpERXNSSXdrZ2FERkJZcUE1MmYycGhfSWJubnVGT2cwM1c?oc=5"
+    },
+    {
+      "titulo": "Cercanías, metro, autobús y trenes seguirán con descuento en 2027: estas son las ayudas prorrogadas por el Gobierno - Business Insider España",
+      "medio": "Google News · Cercanías",
+      "fecha": "2026-11-27 13:38",
+      "color": "VERDE",
+      "prioridad": 90,
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSkdkTEY2RkQ2TFBYMUlUeDRoNHY1eGRmaXJWcUZLalloQ3E1MUlTdDlsV3JYNkRTN01jQjFMeWVLXzAwTHI5dllvSmlTVjFwcUZPdl9Ra1BuTU1xT0ZFWmVRQk1XaFNtYTY5THowczdKV25TUnFaeUFSbUZmR0xVZE1MU19yQ01vNTVIOGNHX185eUxlSG9sZzh5TVB0alo0U1lkRlpGMG1SMFU4X2VvczctYUV0bzcyTmNUWEVoTW44TmRHMmR30gHMAUFVX3lxTE1HV1g5NkN1TmswbHh6dUlFRnRsOU1aOE9EY2FBdE1wWFJSdnlnV0U3QzkyY2toakRmc0lSbUY2cDl0bWZWdW1DdnhESTdiZDdxTjk0SE1oUjRzanlRdlNDbWU1OFJHNUVjX1NuRGNrT2UwOXctSnV2NVVXelVJM0dFS003bTBXWVQ3ajQ4RnpWaDVJS2F2X01Nblk5aEFaMlAzZWdTbElZcmMxWmdKcDJYYUtqTzlIUTg3Z3N5TjBWOUxzZGxETDBQWHB5Sw?oc=5"
+    },
+    {
+      "titulo": "Una gigantesca máquina tuneladora perforó 7,6 kilómetros de montaña para resolver un problema ferroviario de más de 140 años - Gizmodo en Español",
+      "medio": "Google News · Transporte ferroviario",
+      "fecha": "2026-11-27 13:17",
+      "color": "VERDE",
+      "prioridad": 50,
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZ1RCRXI0T2g1LU9DQm5PLWxFWWdPQ2lCRVU3RkUtWU00V0xvZTUzbGY3UzcwNmpxak0yc2RXdXFhTWFLMDB1OUtySFNLVmRwWXRFaFIwZFg2NWZ1Njc5TzNTZ0tYRmE3QVNxUzFMTTZyQy1NRk9xU1hEXzRuempQRkZDSHM1OVRyeld2dnJMTGZyWURDMThUT1dDX0RjOTFaMktEM3dIUS12R3c1U1ZQMU1HODFnWUttcmhacl91dkdvVFpMQWNMRkdFZkZ1enA0cTZvYWZsb3RjWG1fa0Jtb1BMRmdMRzVkMVg4b053?oc=5"
+    },
+    {
+      "titulo": "Matsa pacta un plan de movilidad sostenible hasta 2030 - Diario de Huelva",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-27 13:05",
+      "color": "VERDE",
+      "prioridad": 35,
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRzNHV3ZsenhwRUJtTEtJYmxLYTR0M0puX1FvcVRNRlFQTTlHUFljVUNZMERnZzA3LXg3Wnc3R3ZBbV8wSEUzaWhEV0U1RVptRERnc2FrUkh5QldfQ2FIV0d2UDlubjRqeFJVbWVETlNkU3dtU3hjOFctV1EtS3B1WlNudXRhN3d1YTBnX1RDUU5nSDhiSmRRVjdaRWZPRkNyaFFRR2V6TVBPX2410gGyAUFVX3lxTE0zaWxQbHpBdjRWbDhXYVh5RThXX3JxN0tSc2hXdjk4cG1HSG5BSWcxeGo5cXNScjBMWVYyTjFma25taURrZmVGZGd3dkJGRGlDUEs2US03WFpLN1pkRGZ5cnFFa3BqazlLSXE1U1FUQ3kzS2dVRUZBREpYR2ptQzM3bTh4T2dkTzJLY21sZmxlUy1YTnY0SlFQSnNuQWlVZnNYTUZQVjZfMEo4b3Bnd0tDdUE?oc=5"
+    }
+  ]
+}

@@ -17,7 +17,7 @@
   {
     "nombre": "La Razón",
     "categoria": "GENERALISTA",
-    "url": "https://www.larazon.es/rss/portada.xml"
+    "google_query": "site:larazon.es"
   },
   {
     "nombre": "La Vanguardia",
@@ -42,7 +42,7 @@
   {
     "nombre": "Público",
     "categoria": "GENERALISTA",
-    "url": "https://www.publico.es/rss/"
+    "google_query": "site:publico.es"
   },
   {
     "nombre": "20minutos",
@@ -52,7 +52,7 @@
   {
     "nombre": "Vozpópuli",
     "categoria": "GENERALISTA",
-    "url": "https://www.vozpopuli.com/feed"
+    "google_query": "site:vozpopuli.com"
   },
   {
     "nombre": "HuffPost",
@@ -82,17 +82,17 @@
   {
     "nombre": "El Economista",
     "categoria": "ECONOMICO",
-    "url": "https://www.eleconomista.es/rss/rss-ultimas-noticias.php"
+    "google_query": "site:eleconomista.es"
   },
   {
     "nombre": "Invertia",
     "categoria": "ECONOMICO",
-    "url": "https://www.invertia.com/rss/portada.xml"
+    "google_query": "site:invertia.com"
   },
   {
     "nombre": "Bolsamanía",
     "categoria": "ECONOMICO",
-    "url": "https://www.bolsamania.com/rss/"
+    "google_query": "site:bolsamania.com"
   },
   {
     "nombre": "Agencia EFE",
@@ -102,72 +102,72 @@
   {
     "nombre": "Europa Press",
     "categoria": "AGENCIA",
-    "url": "https://www.europapress.es/rss/rss.aspx"
+    "google_query": "site:europapress.es"
   },
   {
     "nombre": "Servimedia",
     "categoria": "AGENCIA",
-    "url": "https://www.servimedia.es/rss"
+    "google_query": "site:servimedia.es"
   },
   {
     "nombre": "La Voz de Galicia",
     "categoria": "REGIONAL",
-    "url": "https://www.lavozdegalicia.es/rss/index.xml"
+    "google_query": "site:lavozdegalicia.es"
   },
   {
     "nombre": "Faro de Vigo",
     "categoria": "REGIONAL",
-    "url": "https://www.farodevigo.es/rss/index.xml"
+    "google_query": "site:farodevigo.es"
   },
   {
     "nombre": "El Correo",
     "categoria": "REGIONAL",
-    "url": "https://www.elcorreo.com/rss/index.xml"
+    "google_query": "site:elcorreo.com"
   },
   {
     "nombre": "Diario Vasco",
     "categoria": "REGIONAL",
-    "url": "https://www.diariovasco.com/rss/index.xml"
+    "google_query": "site:diariovasco.com"
   },
   {
     "nombre": "Levante-EMV",
     "categoria": "REGIONAL",
-    "url": "https://www.levante-emv.com/rss/index.xml"
+    "google_query": "site:levante-emv.com"
   },
   {
     "nombre": "Las Provincias",
     "categoria": "REGIONAL",
-    "url": "https://www.lasprovincias.es/rss/index.xml"
+    "google_query": "site:lasprovincias.es"
   },
   {
     "nombre": "Información",
     "categoria": "REGIONAL",
-    "url": "https://www.diarioinformacion.com/rss/index.xml"
+    "google_query": "site:diarioinformacion.com"
   },
   {
     "nombre": "Heraldo de Aragón",
     "categoria": "REGIONAL",
-    "url": "https://www.heraldo.es/rss/index.xml"
+    "google_query": "site:heraldo.es"
   },
   {
     "nombre": "La Nueva España",
     "categoria": "REGIONAL",
-    "url": "https://www.lne.es/rss/index.xml"
+    "google_query": "site:lne.es"
   },
   {
     "nombre": "Canarias7",
     "categoria": "REGIONAL",
-    "url": "https://www.canarias7.es/rss/index.xml"
+    "google_query": "site:canarias7.es"
   },
   {
     "nombre": "La Provincia",
     "categoria": "REGIONAL",
-    "url": "https://www.laprovincia.es/rss/index.xml"
+    "google_query": "site:laprovincia.es"
   },
   {
     "nombre": "Diario de Mallorca",
     "categoria": "REGIONAL",
-    "url": "https://www.diariodemallorca.es/rss/index.xml"
+    "google_query": "site:diariodemallorca.es"
   },
   {
     "nombre": "Ara",
@@ -177,7 +177,7 @@
   {
     "nombre": "El Periódico",
     "categoria": "REGIONAL",
-    "url": "https://www.elperiodico.com/es/rss/rss_portada.xml"
+    "google_query": "site:elperiodico.com"
   },
   {
     "nombre": "Vía Libre",
@@ -187,22 +187,22 @@
   {
     "nombre": "Transporte XXI",
     "categoria": "FERROVIARIO",
-    "url": "https://transportexxi.com/feed"
+    "google_query": "site:transportexxi.com"
   },
   {
     "nombre": "Railway Gazette",
     "categoria": "FERROVIARIO",
-    "url": "https://www.railwaygazette.com/rss"
+    "google_query": "site:railwaygazette.com"
   },
   {
     "nombre": "International Railway Journal",
     "categoria": "FERROVIARIO",
-    "url": "https://www.railjournal.com/feed/"
+    "google_query": "site:railjournal.com"
   },
   {
     "nombre": "Global Railway Review",
     "categoria": "FERROVIARIO",
-    "url": "https://www.globalrailwayreview.com/feed/"
+    "google_query": "site:globalrailwayreview.com"
   },
   {
     "nombre": "Railway-News",
@@ -212,7 +212,7 @@
   {
     "nombre": "RailTech",
     "categoria": "FERROVIARIO",
-    "url": "https://www.railtech.com/feed/"
+    "google_query": "site:railtech.com"
   },
   {
     "nombre": "Renfe (corporativo)",

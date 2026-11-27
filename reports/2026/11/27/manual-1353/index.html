@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Ejecutivo de Medios · Presidencia RENFE · 2026-11-27 13:53</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
+    --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
+    --rojo:#8f2d2d; --rojo-bg:#f7ecec;
+    --amarillo:#8a6d1f; --amarillo-bg:#f8f3e4;
+    --verde:#2f6b3f; --verde-bg:#edf5ef;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
+       font-size:15px; line-height:1.55;}
+  .page{max-width:920px; margin:0 auto; padding:48px 40px 64px;}
+
+  /* ---------- Portada ---------- */
+  .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
+  .marca{font-size:30px; letter-spacing:8px; font-weight:bold; color:var(--navy);}
+  .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
+             color:var(--muted); text-transform:uppercase; margin-top:6px;}
+  .titulo-doc{margin-top:34px;}
+  .titulo-doc h1{font-size:26px; color:var(--navy); font-weight:normal; letter-spacing:1px;}
+  .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
+                 font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
+  .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
+  .meta-line strong{color:var(--ink);}
+  .badge-tipo{display:inline-block; font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px;
+              letter-spacing:2px; padding:3px 10px; border:1px solid var(--navy);
+              color:var(--navy); text-transform:uppercase; margin-left:8px;}
+  .disclaimer{margin-top:30px; background:var(--bg-soft); border-left:3px solid var(--navy);
+              padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .disclaimer p{margin-bottom:6px;}
+
+  /* ---------- Resumen ejecutivo ---------- */
+  .seccion{margin-top:42px;}
+  .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                padding-bottom:8px; margin-bottom:18px;}
+  .resumen-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:150px; border:1px solid var(--line); padding:16px 18px; background:#fff;}
+  .kpi .num{font-size:30px; font-family:'Segoe UI',Arial,sans-serif; font-weight:600;}
+  .kpi .lbl{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; color:var(--muted); margin-top:4px;}
+  .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
+  .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
+
+  /* ---------- Índice ---------- */
+  table.indice{width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  table.indice th{text-align:left; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+                  color:var(--muted); border-bottom:2px solid var(--navy); padding:8px 10px;}
+  table.indice td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top;}
+  table.indice a{color:var(--navy-soft); text-decoration:none;}
+  table.indice a:hover{text-decoration:underline;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%;}
+  .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
+
+  /* ---------- Fichas ---------- */
+  .ficha{border:1px solid var(--line); margin-bottom:22px; page-break-inside:avoid;}
+  .ficha-head{padding:14px 20px; border-bottom:1px solid var(--line);}
+  .ficha-head.ROJO{background:var(--rojo-bg); border-left:4px solid var(--rojo);}
+  .ficha-head.AMARILLO{background:var(--amarillo-bg); border-left:4px solid var(--amarillo);}
+  .ficha-head.VERDE{background:var(--verde-bg); border-left:4px solid var(--verde);}
+  .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
+  .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
+  .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .ficha-body{padding:16px 20px;}
+  .ficha-body h5{font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px; letter-spacing:2px;
+                 text-transform:uppercase; color:var(--muted); margin:12px 0 4px;}
+  .ficha-body h5:first-child{margin-top:0;}
+  .ficha-body p{font-size:14px;}
+  .impactos{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .impacto{flex:1; min-width:200px; background:var(--bg-soft); padding:10px 14px; font-size:13px;}
+  .impacto b{display:block; font-family:'Segoe UI',Arial,sans-serif; font-size:10px;
+             letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .enlace a{color:var(--navy-soft); word-break:break-all;}
+
+  /* ---------- Anexo ---------- */
+  .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .anexo-lista div{break-inside:avoid; padding:3px 0; border-bottom:1px dotted var(--line);}
+  .anexo-cat{color:var(--muted); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+         font-family:'Segoe UI',Arial,sans-serif; font-size:11px; color:var(--muted);
+         display:flex; justify-content:space-between;}
+
+  @media print{
+    .page{padding:0; max-width:none;}
+    .ficha{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="marca">RENFE</div>
+    <div class="marca-sub">Presidencia</div>
+    <div class="titulo-doc">
+      <h1>Dossier Ejecutivo de Medios<span class="badge-tipo">MANUAL</span></h1>
+      <h2>Presidencia · Gabinete de Comunicación</h2>
+    </div>
+    <div class="meta-line">
+      Fecha: <strong>2026-11-27</strong> &nbsp;·&nbsp;
+      Hora: <strong>13:53</strong> &nbsp;·&nbsp;
+      Periodo analizado: <strong>2026-11-27 07:05</strong> — <strong>2026-11-27 13:53</strong>
+    </div>
+    <div class="disclaimer">
+      <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
+      a partir de fuentes públicas disponibles en Internet.</p>
+      <p>La clasificación, priorización y resúmenes tienen carácter asistencial y no sustituyen
+      la revisión de las fuentes originales.</p>
+      <p>Documento de uso interno.</p>
+    </div>
+  </header>
+
+  <!-- ===================== RESUMEN EJECUTIVO ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo</h3>
+    <div class="resumen-grid">
+      <div class="kpi rojo"><div class="num">0</div><div class="lbl">Críticas</div></div>
+      <div class="kpi amarillo"><div class="num">9</div><div class="lbl">Relevantes</div></div>
+      <div class="kpi verde"><div class="num">3</div><div class="lbl">Positivas</div></div>
+      <div class="kpi total"><div class="num">12</div><div class="lbl">Total noticias</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÍNDICE ===================== -->
+  <section class="seccion">
+    <h3>Índice</h3>
+    <table class="indice">
+      <thead>
+        <tr><th style="width:36px;">Color</th><th>Titular</th><th style="width:170px;">Medio</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-1">“Es técnicamente imposible que el AVE llegue a la comarca antes de 2030”, asegura el presidente de la Cámara de Comercio - Actualidad Almanzora</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-2">La movilidad accesible es el reto de las ciudades ante el envejecimiento - Revista Perfiles</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-3">Bravo promete que el PP aprobará "tres PGE en un año" si Feijóo alcanza la Moncloa: "Ya lo hicimos en Andalucía" - Europa Press</a></td>
+          <td>Europa Press</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-4">Marc Márquez anuncia su retirada - Diario de Mallorca</a></td>
+          <td>Diario de Mallorca</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-5">Nueva venta de un histórico hotel en Gijón: El Begoña Park, la que fue la casa de los 'Rolling', cambia de manos - La Nueva España</a></td>
+          <td>La Nueva España</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-6">Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja - El Diario Vasco</a></td>
+          <td>Diario Vasco</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-7">Navarra contará con 956 mesas electorales en 362 colegios y un dispositivo policial de 1.779 agentes - Europa Press</a></td>
+          <td>Europa Press</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-8">Villaverde reclama una vez más, con motivo de Santa Catalina, mayor financiación para el sistema universitario: 'Los territorios que descuidan sus instituciones acaban generando pobreza y retraso' - La Nueva España</a></td>
+          <td>La Nueva España</td>
+        </tr>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-9">Los votos por correo se elevan a un millón, casi un 9% más que en las elecciones de 2019 - Heraldo de Aragón</a></td>
+          <td>Heraldo de Aragón</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-10">Cercanías, metro, autobús y trenes seguirán con descuento en 2027: estas son las ayudas prorrogadas por el Gobierno - Business Insider España</a></td>
+          <td>Google News · Cercanías</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-11">Una gigantesca máquina tuneladora perforó 7,6 kilómetros de montaña para resolver un problema ferroviario de más de 140 años - Gizmodo en Español</a></td>
+          <td>Google News · Transporte ferroviario</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-12">Matsa pacta un plan de movilidad sostenible hasta 2030 - Diario de Huelva</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== FICHAS ===================== -->
+  <section class="seccion">
+    <h3>Análisis de Noticias</h3>
+    <article class="ficha" id="noticia-1">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 1. “Es técnicamente imposible que el AVE llegue a la comarca antes de 2030”, asegura el presidente de la Cámara de Comercio - Actualidad Almanzora</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-27 13:42 ·
+          Prioridad <span class="prio">85/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El presidente de la Cámara de Comercio de Almanzora afirma que es técnicamente imposible que la alta velocidad llegue a la comarca antes de 2030. Las declaraciones generan malestar territorial por los plazos previstos para las infraestructuras del AVE. La Presidencia debe monitorear el descontento local y las posibles exigencias de aclaración.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Riesgo de desgaste reputacional ante la percepción ciudadana de retrasos en las inversiones de alta velocidad.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin efectos inmediatos en las operaciones actuales de transporte.</div>
+          <div class="impacto"><b>Impacto Político</b>Incrementa la presión de los actores económicos y políticos regionales sobre el Gobierno y el sector ferroviario.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1SZFJvNTFyeWt3QUhEcHByUWltQUtmM1owa2JxZE1mNUdLbjkwZUN5TVFJY1NMNlV6MXh0OUwyTGFpZHF3UElNYUdEOTdrdFNoTVdmbXZ4SkQyTVd4bl96c1c5SjNFQ0FRWldSUzhHUmdZQzZmV1JLNDZibw?oc=5">https://news.google.com/rss/articles/CBMie0FVX3lxTE1SZFJvNTFyeWt3QUhEcHByUWltQUtmM1owa2JxZE1mNUdLbjkwZUN5TVFJY1NMNlV6MXh0OUwyTGFpZHF3UElNYUdEOTdrdFNoTVdmbXZ4SkQyTVd4bl96c1c5SjNFQ0FRWldSUzhHUmdZQzZmV1JLNDZibw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-2">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 2. La movilidad accesible es el reto de las ciudades ante el envejecimiento - Revista Perfiles</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-27 13:43 ·
+          Prioridad <span class="prio">40/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El artículo analiza los retos de la movilidad accesible en las ciudades debido al progresivo envejecimiento de la población. Se recalca la necesidad de adaptar las infraestructuras de transporte a estándares universales de accesibilidad. Resulta relevante para reforzar el compromiso de Renfe con la inclusión en sus trenes y estaciones.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Oportunidad para poner en valor el compromiso de Renfe con la accesibilidad universal.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Exige continuar adaptando la flota y estaciones a las necesidades de personas con movilidad reducida.</div>
+          <div class="impacto"><b>Impacto Político</b>Alineado con las políticas de inclusión social y movilidad del Ministerio de Transportes.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQTWZQZ0NOUC1kQjhYZXNfSDFSbVl1R1JVYVpUaDZBM2pQMlFENFFPZ1B3NndSTUE1YlVNYmQ4Z0ZobkZSWGs4bXBfY1FZamFuZEEtUmVyQUJFSWphVEZCT2I4SUVNbHdnbEpFME41SUpIeU53dFl1elQtcjRMNDYyNlB3cHhTYWN5WHNGdElhUFhoQQ?oc=5">https://news.google.com/rss/articles/CBMikgFBVV95cUxQTWZQZ0NOUC1kQjhYZXNfSDFSbVl1R1JVYVpUaDZBM2pQMlFENFFPZ1B3NndSTUE1YlVNYmQ4Z0ZobkZSWGs4bXBfY1FZamFuZEEtUmVyQUJFSWphVEZCT2I4SUVNbHdnbEpFME41SUpIeU53dFl1elQtcjRMNDYyNlB3cHhTYWN5WHNGdElhUFhoQQ?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-3">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 3. Bravo promete que el PP aprobará "tres PGE en un año" si Feijóo alcanza la Moncloa: "Ya lo hicimos en Andalucía" - Europa Press</h4>
+        <div class="ficha-meta">
+          Europa Press · 2026-11-27 13:14 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Partido Popular se compromete a aprobar tres Presupuestos Generales del Estado en un año si accede al Gobierno. Las declaraciones se enmarcan en el debate político nacional de propuesta económica. Aunque los presupuestos afectan a las inversiones en infraestructuras, la noticia no contiene anuncios directos sobre Renfe.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Impacto reputacional neutro para la compañía.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin efectos inmediatos sobre la explotación comercial o técnica.</div>
+          <div class="impacto"><b>Impacto Político</b>Forma parte del debate de política partidista en torno a los PGE futuros.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPenBfclZSeUZlOHlDakNtRzNGNl9YbU9CRUNMdkVmcEotb1RYVVZXQThMd2JUdHY5MXhkcEE2eXdkRk0xNVlhb3YtYXptSnhKWHg2WGg3bVF2RkpZWFo5RlJ3UW5UTjB1MmFRVU9lX0JkdzFwTFhmZVgzckJaM1JhVkZyZDB6d05JYi1HS2R5WmJpSndfdDJJU1NxRDBreVdvTklwaUtKa1NqQ0NLUVhTdnBYUF8tTEpQNWs1aTl6azVVUzFXYVJobXRXUnRfR3lBYmRuVDNjdi1XZXNKNHB6NGkzMFY?oc=5">https://news.google.com/rss/articles/CBMi5AFBVV95cUxPenBfclZSeUZlOHlDakNtRzNGNl9YbU9CRUNMdkVmcEotb1RYVVZXQThMd2JUdHY5MXhkcEE2eXdkRk0xNVlhb3YtYXptSnhKWHg2WGg3bVF2RkpZWFo5RlJ3UW5UTjB1MmFRVU9lX0JkdzFwTFhmZVgzckJaM1JhVkZyZDB6d05JYi1HS2R5WmJpSndfdDJJU1NxRDBreVdvTklwaUtKa1NqQ0NLUVhTdnBYUF8tTEpQNWs1aTl6azVVUzFXYVJobXRXUnRfR3lBYmRuVDNjdi1XZXNKNHB6NGkzMFY?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-4">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 4. Marc Márquez anuncia su retirada - Diario de Mallorca</h4>
+        <div class="ficha-meta">
+          Diario de Mallorca · 2026-11-27 13:45 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Noticia deportiva referente al anuncio de retirada del piloto Marc Márquez. El contenido no guarda ninguna relación con la actividad del grupo Renfe ni con el sector ferroviario. No se requiere ningún tipo de acción o seguimiento por parte de la compañía.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto en la imagen o reputación corporativa.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin implicaciones en la operación del servicio ferroviario.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin repercusión en el ámbito político u oficial.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNbTVYTkw5S05hM2t4N0U3bGp0NDNJajBPN21UdE55VUdac3oySW52Q2J4V2NDZ3B6aEFlWm1YZERYMTB3VnhpZ0tqZGR2NWtoeXAwOWlsd1c5SlZpb0dBNXh2WEdYQ2l5ak9CSnE1MWowRXB3cF9sVTlSNTlVYTJPSzVkN2dWcFFVVjQ1LVRNb24wbEhqbWF1TnUwREJwWlRoLUJuSVhUaHREQkU2SHZr?oc=5">https://news.google.com/rss/articles/CBMirwFBVV95cUxNbTVYTkw5S05hM2t4N0U3bGp0NDNJajBPN21UdE55VUdac3oySW52Q2J4V2NDZ3B6aEFlWm1YZERYMTB3VnhpZ0tqZGR2NWtoeXAwOWlsd1c5SlZpb0dBNXh2WEdYQ2l5ak9CSnE1MWowRXB3cF9sVTlSNTlVYTJPSzVkN2dWcFFVVjQ1LVRNb24wbEhqbWF1TnUwREJwWlRoLUJuSVhUaHREQkU2SHZr?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-5">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 5. Nueva venta de un histórico hotel en Gijón: El Begoña Park, la que fue la casa de los 'Rolling', cambia de manos - La Nueva España</h4>
+        <div class="ficha-meta">
+          La Nueva España · 2026-11-27 13:21 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Información del ámbito inmobiliario y hostelero sobre la venta de un histórico hotel en la ciudad de Gijón. La noticia no presenta vinculación alguna con los servicios o intereses operativos de Renfe. Se descarta cualquier actuación institucional.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Nulo impacto reputacional para Renfe.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin implicaciones sobre la actividad operativa.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin efecto en la esfera política ferroviaria.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxNU1lJS2tkallaTGZzU2RYbEZKWnRXcC03WFNlTERlZWtOaEhhc25rYm1CRHpvMGdfQmtYbWpWZ1V5WE94NnpnbGtMRkhnX19KbUJaVDUwdThTRFZUSHFjVFROUEpVdlpUMjJpVTl2aVQwLXdSbVRBbi1ITDZJQ2NKSURxTlRoakdSc3UtUQ?oc=5">https://news.google.com/rss/articles/CBMijAFBVV95cUxNU1lJS2tkallaTGZzU2RYbEZKWnRXcC03WFNlTERlZWtOaEhhc25rYm1CRHpvMGdfQmtYbWpWZ1V5WE94NnpnbGtMRkhnX19KbUJaVDUwdThTRFZUSHFjVFROUEpVdlpUMjJpVTl2aVQwLXdSbVRBbi1ITDZJQ2NKSURxTlRoakdSc3UtUQ?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-6">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 6. Kiko Rivera rompe su silencio tras su encuentro con Isa Pantoja - El Diario Vasco</h4>
+        <div class="ficha-meta">
+          Diario Vasco · 2026-11-27 13:15 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Contenido centrado en la actualidad de la prensa del corazón sobre declaraciones familiares de Kiko Rivera. Es una información totalmente ajena al sector del transporte y a Renfe. No requiere valoración ni seguimiento.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Nulo impacto reputacional.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin implicación operativa de ningún tipo.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin significación política.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPNkNIMlF4T1ZvV0JGUGpWMGprMlk1TkZRbWJpdVBmQXFvQ0h4TXBpTWlidmJHYkg5U040NkdJSnBuUkI4aGEzTHZtVFdkVHlIUWkzY01EMFowTUpzZF9vQlZRWXdyR2htNGs5cWJ3ZjJuVHlRdkNleHppVzVjeE9hNkM5ZV9fak1xSDdCamdWb3J2YWI2R1lzSjI0cVJ6aEp2UmdFYzNmZDFaRmY0Vjd1VXlHWdIBuAFBVV95cUxQbkk5Z3hXcmNDMVh5cndYNFcyOE5sRzkwakVTY1VnVVVZVnJvT1dWWU5fOXp2RVhpZHVUUWdtc0RCbUxWcnRfSjB5c3U1SGlZYjJrb1R5dy1ZdE1fNmk0TjBHNDBHVTg2TFJORTRWM3MtRmd1MGhjM1hnNW1nT3VCd05MVUhwTHFDb1hyV194RnFHNTZPUDFYTTRWX1AtNlNIMDhTMWU3dC1fakRnSnlpRXA3MnUwRFZW?oc=5">https://news.google.com/rss/articles/CBMiswFBVV95cUxPNkNIMlF4T1ZvV0JGUGpWMGprMlk1TkZRbWJpdVBmQXFvQ0h4TXBpTWlidmJHYkg5U040NkdJSnBuUkI4aGEzTHZtVFdkVHlIUWkzY01EMFowTUpzZF9vQlZRWXdyR2htNGs5cWJ3ZjJuVHlRdkNleHppVzVjeE9hNkM5ZV9fak1xSDdCamdWb3J2YWI2R1lzSjI0cVJ6aEp2UmdFYzNmZDFaRmY0Vjd1VXlHWdIBuAFBVV95cUxQbkk5Z3hXcmNDMVh5cndYNFcyOE5sRzkwakVTY1VnVVVZVnJvT1dWWU5fOXp2RVhpZHVUUWdtc0RCbUxWcnRfSjB5c3U1SGlZYjJrb1R5dy1ZdE1fNmk0TjBHNDBHVTg2TFJORTRWM3MtRmd1MGhjM1hnNW1nT3VCd05MVUhwTHFDb1hyV194RnFHNTZPUDFYTTRWX1AtNlNIMDhTMWU3dC1fakRnSnlpRXA3MnUwRFZW?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-7">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 7. Navarra contará con 956 mesas electorales en 362 colegios y un dispositivo policial de 1.779 agentes - Europa Press</h4>
+        <div class="ficha-meta">
+          Europa Press · 2026-11-27 13:14 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Noticia sobre la logística y el despliegue policial previsto para una jornada electoral en la Comunidad Foral de Navarra. No contiene referencias a la operativa de trenes ni a competencias de Renfe. Se procede a su archivo.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin impacto en la reputación corporativa.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin afectación a los servicios de trenes.</div>
+          <div class="impacto"><b>Impacto Político</b>Relevancia puramente electoral regional sin relación con el sector del transporte.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRlpmNDF1YVI0QWVWU0tCWFNiVkUwX3M1UXdYeUxVeV9SVHdfbTRyb2tSb2JldF80blhpTjdlQmMwdDlMd0o0dW9xYS13Q2MzZkpQRHpIZ2ExNGg0RHFFdE9IMnYzLWFIWWhOSjlGMjV4bjZVNGNiN1R1QWxaaXppOTViLXVOeXVuUUNKSnJYbUkyQWNCWm1ET2N3TWk3eE9FaUU0TTRWNWpXcHItYVBIYnFYOWFzQzRmV2RRU0wtR2dYT3VBQ0JKQ2ZVcGFKZGMwQXJjV1hMaTdkLUtQQ2c0Ng?oc=5">https://news.google.com/rss/articles/CBMi4AFBVV95cUxQRlpmNDF1YVI0QWVWU0tCWFNiVkUwX3M1UXdYeUxVeV9SVHdfbTRyb2tSb2JldF80blhpTjdlQmMwdDlMd0o0dW9xYS13Q2MzZkpQRHpIZ2ExNGg0RHFFdE9IMnYzLWFIWWhOSjlGMjV4bjZVNGNiN1R1QWxaaXppOTViLXVOeXVuUUNKSnJYbUkyQWNCWm1ET2N3TWk3eE9FaUU0TTRWNWpXcHItYVBIYnFYOWFzQzRmV2RRU0wtR2dYT3VBQ0JKQ2ZVcGFKZGMwQXJjV1hMaTdkLUtQQ2c0Ng?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-8">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 8. Villaverde reclama una vez más, con motivo de Santa Catalina, mayor financiación para el sistema universitario: 'Los territorios que descuidan sus instituciones acaban generando pobreza y retraso' - La Nueva España</h4>
+        <div class="ficha-meta">
+          La Nueva España · 2026-11-27 13:14 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Reclamación institucional de mayor financiación para la Universidad de Oviedo formulada con motivo de la festividad de Santa Catalina. El ámbito universitario resulta ajeno a la actividad de transporte de Renfe. No requiere atención de la Presidencia.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Nulo impacto reputacional.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin consecuencias operativas.</div>
+          <div class="impacto"><b>Impacto Político</b>Sin relación con las políticas de transporte público.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQSnQtbGRlN3o5MVd2cW1maVA1YmdkQXc2M3o5YUJFYjl5dVBIdnQ5VUk3aHU3c0tlR2I2TzltdW9ycGk1SEwxN29hVGt1eWZvVWNaTGRoNFNBLWRZUWRXby01S2ItWHVEQzVUTmJpOEJFR3ljQ0gwTDQwN0pQcTFmdHBySjdCU1cwV29CNDRNVnRZSjg?oc=5">https://news.google.com/rss/articles/CBMikwFBVV95cUxQSnQtbGRlN3o5MVd2cW1maVA1YmdkQXc2M3o5YUJFYjl5dVBIdnQ5VUk3aHU3c0tlR2I2TzltdW9ycGk1SEwxN29hVGt1eWZvVWNaTGRoNFNBLWRZUWRXby01S2ItWHVEQzVUTmJpOEJFR3ljQ0gwTDQwN0pQcTFmdHBySjdCU1cwV29CNDRNVnRZSjg?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-9">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 9. Los votos por correo se elevan a un millón, casi un 9% más que en las elecciones de 2019 - Heraldo de Aragón</h4>
+        <div class="ficha-meta">
+          Heraldo de Aragón · 2026-11-27 13:13 ·
+          Prioridad <span class="prio">1/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Información sobre el incremento de solicitudes de voto por correo en unas elecciones respecto a convocatorias anteriores. No afecta al ámbito del transporte de viajeros ni a la gestión de Renfe. Se clasifica como información irrelevante.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Sin afectación reputacional.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Sin consecuencias en la prestación de servicios.</div>
+          <div class="impacto"><b>Impacto Político</b>Contexto electoral general sin incidencia directa en la empresa.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUUNza2dJMWlnRWtvWXpfZW5EWjBGX1ZNQW5zcmYwZ29naFh5RU52RlVSdlFVNVUwYTdGNnFLSDFXRE9CRzVwV2J0dDMzdzE2WVFRODlEbjhWSlNiSHdKbHhpaGhLRmRSb3pHMHRPVEpkdGRBTjRqdEJCdEoxYi1jdW9HTUxTM1pOWV9tVElXcTFJRTBrN1pFSHZsSkJsNmc0QzJaRFU0Z0ppMGQ1Q2p1RmV2ZG5QZlNQSENvSXVNTWtKQ1lWVXJ5amlMN3UxNWNHTVBFMmRXcGpoRUHSAeABQVVfeXFMTjZLbzQ3SlBOUmtoeTUwN2p3YUVLZTJjVXZYYWN4Z2VMd0lrZHExVzNCcmpHWTl2dzA3YjNZaDBBYWJidzhMcnpoZE51SjBRYklrRy1FNkNLM3BGT2ZlRk9icVlxcndIZmRZTFVmLXRpNmJpM1NrVm56SVE0ODFULW5NdjdKcmFpRUNmRk5paUZKQ3RNamtOXzFYYVhQTjdHV0s5cWhUUXZBaDkyWV9JV3c1YVVUakgwWGlGSWFXcnpERXNSSXdrZ2FERkJZcUE1MmYycGhfSWJubnVGT2cwM1c?oc=5">https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUUNza2dJMWlnRWtvWXpfZW5EWjBGX1ZNQW5zcmYwZ29naFh5RU52RlVSdlFVNVUwYTdGNnFLSDFXRE9CRzVwV2J0dDMzdzE2WVFRODlEbjhWSlNiSHdKbHhpaGhLRmRSb3pHMHRPVEpkdGRBTjRqdEJCdEoxYi1jdW9HTUxTM1pOWV9tVElXcTFJRTBrN1pFSHZsSkJsNmc0QzJaRFU0Z0ppMGQ1Q2p1RmV2ZG5QZlNQSENvSXVNTWtKQ1lWVXJ5amlMN3UxNWNHTVBFMmRXcGpoRUHSAeABQVVfeXFMTjZLbzQ3SlBOUmtoeTUwN2p3YUVLZTJjVXZYYWN4Z2VMd0lrZHExVzNCcmpHWTl2dzA3YjNZaDBBYWJidzhMcnpoZE51SjBRYklrRy1FNkNLM3BGT2ZlRk9icVlxcndIZmRZTFVmLXRpNmJpM1NrVm56SVE0ODFULW5NdjdKcmFpRUNmRk5paUZKQ3RNamtOXzFYYVhQTjdHV0s5cWhUUXZBaDkyWV9JV3c1YVVUakgwWGlGSWFXcnpERXNSSXdrZ2FERkJZcUE1MmYycGhfSWJubnVGT2cwM1c?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-10">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 10. Cercanías, metro, autobús y trenes seguirán con descuento en 2027: estas son las ayudas prorrogadas por el Gobierno - Business Insider España</h4>
+        <div class="ficha-meta">
+          Google News · Cercanías · 2026-11-27 13:38 ·
+          Prioridad <span class="prio">90/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Gobierno prorroga hasta 2027 las subvenciones y descuentos para el transporte público en Cercanías, metro, autobús y trenes. La medida incentiva el uso del transporte ferroviario y apoya la sostenibilidad de la movilidad masiva. Supone un marco garantizado de demanda de pasajeros e ingresos regulados para los próximos años.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Muy positivo al asociar la marca Renfe con beneficios directos para los usuarios y la movilidad sostenible.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Requiere planificar la capacidad operativa ante la elevada demanda en las líneas de Cercanías y Media Distancia.</div>
+          <div class="impacto"><b>Impacto Político</b>Refuerza la política social y de descarbonización del Gobierno central.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOSkdkTEY2RkQ2TFBYMUlUeDRoNHY1eGRmaXJWcUZLalloQ3E1MUlTdDlsV3JYNkRTN01jQjFMeWVLXzAwTHI5dllvSmlTVjFwcUZPdl9Ra1BuTU1xT0ZFWmVRQk1XaFNtYTY5THowczdKV25TUnFaeUFSbUZmR0xVZE1MU19yQ01vNTVIOGNHX185eUxlSG9sZzh5TVB0alo0U1lkRlpGMG1SMFU4X2VvczctYUV0bzcyTmNUWEVoTW44TmRHMmR30gHMAUFVX3lxTE1HV1g5NkN1TmswbHh6dUlFRnRsOU1aOE9EY2FBdE1wWFJSdnlnV0U3QzkyY2toakRmc0lSbUY2cDl0bWZWdW1DdnhESTdiZDdxTjk0SE1oUjRzanlRdlNDbWU1OFJHNUVjX1NuRGNrT2UwOXctSnV2NVVXelVJM0dFS003bTBXWVQ3ajQ4RnpWaDVJS2F2X01Nblk5aEFaMlAzZWdTbElZcmMxWmdKcDJYYUtqTzlIUTg3Z3N5TjBWOUxzZGxETDBQWHB5Sw?oc=5">https://news.google.com/rss/articles/CBMixwFBVV95cUxOSkdkTEY2RkQ2TFBYMUlUeDRoNHY1eGRmaXJWcUZLalloQ3E1MUlTdDlsV3JYNkRTN01jQjFMeWVLXzAwTHI5dllvSmlTVjFwcUZPdl9Ra1BuTU1xT0ZFWmVRQk1XaFNtYTY5THowczdKV25TUnFaeUFSbUZmR0xVZE1MU19yQ01vNTVIOGNHX185eUxlSG9sZzh5TVB0alo0U1lkRlpGMG1SMFU4X2VvczctYUV0bzcyTmNUWEVoTW44TmRHMmR30gHMAUFVX3lxTE1HV1g5NkN1TmswbHh6dUlFRnRsOU1aOE9EY2FBdE1wWFJSdnlnV0U3QzkyY2toakRmc0lSbUY2cDl0bWZWdW1DdnhESTdiZDdxTjk0SE1oUjRzanlRdlNDbWU1OFJHNUVjX1NuRGNrT2UwOXctSnV2NVVXelVJM0dFS003bTBXWVQ3ajQ4RnpWaDVJS2F2X01Nblk5aEFaMlAzZWdTbElZcmMxWmdKcDJYYUtqTzlIUTg3Z3N5TjBWOUxzZGxETDBQWHB5Sw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-11">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 11. Una gigantesca máquina tuneladora perforó 7,6 kilómetros de montaña para resolver un problema ferroviario de más de 140 años - Gizmodo en Español</h4>
+        <div class="ficha-meta">
+          Google News · Transporte ferroviario · 2026-11-27 13:17 ·
+          Prioridad <span class="prio">50/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Se reporta el logro de ingeniería consistente en la perforación de 7,6 kilómetros de montaña mediante una tuneladora gigante para resolver un cuello de botella histórico en el ferrocarril. El hito resalta las soluciones tecnológicas aplicadas a la mejora de la red de trenes. Aporta una visión favorable del avance de las infraestructuras ferroviarias.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Refuerza la percepción del ferrocarril como un sector moderno e innovador.</div>
+          <div class="impacto"><b>Impacto Operativo</b>A medio y largo plazo mejorará la capacidad y tiempos de recorrido en la línea afectada.</div>
+          <div class="impacto"><b>Impacto Político</b>Pone en valor el esfuerzo de inversión pública en obras públicas clave.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZ1RCRXI0T2g1LU9DQm5PLWxFWWdPQ2lCRVU3RkUtWU00V0xvZTUzbGY3UzcwNmpxak0yc2RXdXFhTWFLMDB1OUtySFNLVmRwWXRFaFIwZFg2NWZ1Njc5TzNTZ0tYRmE3QVNxUzFMTTZyQy1NRk9xU1hEXzRuempQRkZDSHM1OVRyeld2dnJMTGZyWURDMThUT1dDX0RjOTFaMktEM3dIUS12R3c1U1ZQMU1HODFnWUttcmhacl91dkdvVFpMQWNMRkdFZkZ1enA0cTZvYWZsb3RjWG1fa0Jtb1BMRmdMRzVkMVg4b053?oc=5">https://news.google.com/rss/articles/CBMi7gFBVV95cUxPZ1RCRXI0T2g1LU9DQm5PLWxFWWdPQ2lCRVU3RkUtWU00V0xvZTUzbGY3UzcwNmpxak0yc2RXdXFhTWFLMDB1OUtySFNLVmRwWXRFaFIwZFg2NWZ1Njc5TzNTZ0tYRmE3QVNxUzFMTTZyQy1NRk9xU1hEXzRuempQRkZDSHM1OVRyeld2dnJMTGZyWURDMThUT1dDX0RjOTFaMktEM3dIUS12R3c1U1ZQMU1HODFnWUttcmhacl91dkdvVFpMQWNMRkdFZkZ1enA0cTZvYWZsb3RjWG1fa0Jtb1BMRmdMRzVkMVg4b053?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-12">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 12. Matsa pacta un plan de movilidad sostenible hasta 2030 - Diario de Huelva</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-27 13:05 ·
+          Prioridad <span class="prio">35/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La compañía minera Matsa firma un acuerdo para implantar un plan de movilidad sostenible con horizonte en 2030. Muestra el compromiso del sector privado por descarbonizar sus desplazamientos e itinerarios corporativos. Es un marco favorable para promover iniciativas de transporte colectivo o de mercancías por tren.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Refuerza la narrativa de sostenibilidad en el ecosistema de movilidad corporativa.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Abre oportunidades de alianzas para servicios de transporte o mercancías.</div>
+          <div class="impacto"><b>Impacto Político</b>Alineado con los objetivos de descarbonización institucional y transición ecológica.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPRzNHV3ZsenhwRUJtTEtJYmxLYTR0M0puX1FvcVRNRlFQTTlHUFljVUNZMERnZzA3LXg3Wnc3R3ZBbV8wSEUzaWhEV0U1RVptRERnc2FrUkh5QldfQ2FIV0d2UDlubjRqeFJVbWVETlNkU3dtU3hjOFctV1EtS3B1WlNudXRhN3d1YTBnX1RDUU5nSDhiSmRRVjdaRWZPRkNyaFFRR2V6TVBPX2410gGyAUFVX3lxTE0zaWxQbHpBdjRWbDhXYVh5RThXX3JxN0tSc2hXdjk4cG1HSG5BSWcxeGo5cXNScjBMWVYyTjFma25taURrZmVGZGd3dkJGRGlDUEs2US03WFpLN1pkRGZ5cnFFa3BqazlLSXE1U1FUQ3kzS2dVRUZBREpYR2ptQzM3bTh4T2dkTzJLY21sZmxlUy1YTnY0SlFQSnNuQWlVZnNYTUZQVjZfMEo4b3Bnd0tDdUE?oc=5">https://news.google.com/rss/articles/CBMirAFBVV95cUxPRzNHV3ZsenhwRUJtTEtJYmxLYTR0M0puX1FvcVRNRlFQTTlHUFljVUNZMERnZzA3LXg3Wnc3R3ZBbV8wSEUzaWhEV0U1RVptRERnc2FrUkh5QldfQ2FIV0d2UDlubjRqeFJVbWVETlNkU3dtU3hjOFctV1EtS3B1WlNudXRhN3d1YTBnX1RDUU5nSDhiSmRRVjdaRWZPRkNyaFFRR2V6TVBPX2410gGyAUFVX3lxTE0zaWxQbHpBdjRWbDhXYVh5RThXX3JxN0tSc2hXdjk4cG1HSG5BSWcxeGo5cXNScjBMWVYyTjFma25taURrZmVGZGd3dkJGRGlDUEs2US03WFpLN1pkRGZ5cnFFa3BqazlLSXE1U1FUQ3kzS2dVRUZBREpYR2ptQzM3bTh4T2dkTzJLY21sZmxlUy1YTnY0SlFQSnNuQWlVZnNYTUZQVjZfMEo4b3Bnd0tDdUE?oc=5</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== ANEXO I ===================== -->
+  <section class="seccion">
+    <h3>Anexo I · Fuentes Monitorizadas (49)</h3>
+    <div class="anexo-lista">
+      <div>El País <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Mundo <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>ABC <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Razón <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Vanguardia <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Confidencial <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Español <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>elDiario.es <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Público <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>20minutos <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Vozpópuli <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>HuffPost <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>OKDiario <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>infoLibre <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Expansión <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Cinco Días <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>El Economista <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Invertia <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Bolsamanía <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Agencia EFE <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Europa Press <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Servimedia <span class="anexo-cat">· AGENCIA</span></div>
+      <div>La Voz de Galicia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Faro de Vigo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Correo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario Vasco <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Levante-EMV <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Las Provincias <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Información <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Heraldo de Aragón <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Nueva España <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Canarias7 <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Provincia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario de Mallorca <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Ara <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Periódico <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Vía Libre <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Transporte XXI <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway Gazette <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>International Railway Journal <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Global Railway Review <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway-News <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>RailTech <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Renfe (corporativo) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF Alta Velocidad <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>Ministerio de Transportes <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>CNMC <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ERA (Agencia Ferroviaria Europea) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+    </div>
+    <p style="margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);">
+      Total fuentes monitorizadas: 49 (incluye búsquedas automatizadas por palabra clave).
+    </p>
+  </section>
+
+  <footer>
+    <span>Generado automáticamente mediante IA.</span>
+    <span>Uso interno Presidencia RENFE.</span>
+  </footer>
+</div>
+</body>
+</html>
