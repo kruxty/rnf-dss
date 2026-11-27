@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Ejecutivo de Medios · Presidencia RENFE · 2026-11-27 13:45</title>
+<style>
+  :root{
+    --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
+    --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
+    --rojo:#8f2d2d; --rojo-bg:#f7ecec;
+    --amarillo:#8a6d1f; --amarillo-bg:#f8f3e4;
+    --verde:#2f6b3f; --verde-bg:#edf5ef;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
+       font-size:15px; line-height:1.55;}
+  .page{max-width:920px; margin:0 auto; padding:48px 40px 64px;}
+
+  /* ---------- Portada ---------- */
+  .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
+  .marca{font-size:30px; letter-spacing:8px; font-weight:bold; color:var(--navy);}
+  .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
+             color:var(--muted); text-transform:uppercase; margin-top:6px;}
+  .titulo-doc{margin-top:34px;}
+  .titulo-doc h1{font-size:26px; color:var(--navy); font-weight:normal; letter-spacing:1px;}
+  .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
+                 font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
+  .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
+  .meta-line strong{color:var(--ink);}
+  .badge-tipo{display:inline-block; font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px;
+              letter-spacing:2px; padding:3px 10px; border:1px solid var(--navy);
+              color:var(--navy); text-transform:uppercase; margin-left:8px;}
+  .disclaimer{margin-top:30px; background:var(--bg-soft); border-left:3px solid var(--navy);
+              padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .disclaimer p{margin-bottom:6px;}
+
+  /* ---------- Resumen ejecutivo ---------- */
+  .seccion{margin-top:42px;}
+  .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                padding-bottom:8px; margin-bottom:18px;}
+  .resumen-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:150px; border:1px solid var(--line); padding:16px 18px; background:#fff;}
+  .kpi .num{font-size:30px; font-family:'Segoe UI',Arial,sans-serif; font-weight:600;}
+  .kpi .lbl{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; color:var(--muted); margin-top:4px;}
+  .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
+  .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
+
+  /* ---------- Índice ---------- */
+  table.indice{width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  table.indice th{text-align:left; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+                  color:var(--muted); border-bottom:2px solid var(--navy); padding:8px 10px;}
+  table.indice td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top;}
+  table.indice a{color:var(--navy-soft); text-decoration:none;}
+  table.indice a:hover{text-decoration:underline;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%;}
+  .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
+
+  /* ---------- Fichas ---------- */
+  .ficha{border:1px solid var(--line); margin-bottom:22px; page-break-inside:avoid;}
+  .ficha-head{padding:14px 20px; border-bottom:1px solid var(--line);}
+  .ficha-head.ROJO{background:var(--rojo-bg); border-left:4px solid var(--rojo);}
+  .ficha-head.AMARILLO{background:var(--amarillo-bg); border-left:4px solid var(--amarillo);}
+  .ficha-head.VERDE{background:var(--verde-bg); border-left:4px solid var(--verde);}
+  .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
+  .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
+  .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .ficha-body{padding:16px 20px;}
+  .ficha-body h5{font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px; letter-spacing:2px;
+                 text-transform:uppercase; color:var(--muted); margin:12px 0 4px;}
+  .ficha-body h5:first-child{margin-top:0;}
+  .ficha-body p{font-size:14px;}
+  .impactos{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .impacto{flex:1; min-width:200px; background:var(--bg-soft); padding:10px 14px; font-size:13px;}
+  .impacto b{display:block; font-family:'Segoe UI',Arial,sans-serif; font-size:10px;
+             letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .enlace a{color:var(--navy-soft); word-break:break-all;}
+
+  /* ---------- Anexo ---------- */
+  .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .anexo-lista div{break-inside:avoid; padding:3px 0; border-bottom:1px dotted var(--line);}
+  .anexo-cat{color:var(--muted); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+         font-family:'Segoe UI',Arial,sans-serif; font-size:11px; color:var(--muted);
+         display:flex; justify-content:space-between;}
+
+  @media print{
+    .page{padding:0; max-width:none;}
+    .ficha{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="marca">RENFE</div>
+    <div class="marca-sub">Presidencia</div>
+    <div class="titulo-doc">
+      <h1>Dossier Ejecutivo de Medios<span class="badge-tipo">MANUAL</span></h1>
+      <h2>Presidencia · Gabinete de Comunicación</h2>
+    </div>
+    <div class="meta-line">
+      Fecha: <strong>2026-11-27</strong> &nbsp;·&nbsp;
+      Hora: <strong>13:45</strong> &nbsp;·&nbsp;
+      Periodo analizado: <strong>2026-11-27 07:05</strong> — <strong>2026-11-27 13:45</strong>
+    </div>
+    <div class="disclaimer">
+      <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
+      a partir de fuentes públicas disponibles en Internet.</p>
+      <p>La clasificación, priorización y resúmenes tienen carácter asistencial y no sustituyen
+      la revisión de las fuentes originales.</p>
+      <p>Documento de uso interno.</p>
+    </div>
+  </header>
+
+  <!-- ===================== RESUMEN EJECUTIVO ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo</h3>
+    <div class="resumen-grid">
+      <div class="kpi rojo"><div class="num">0</div><div class="lbl">Críticas</div></div>
+      <div class="kpi amarillo"><div class="num">1</div><div class="lbl">Relevantes</div></div>
+      <div class="kpi verde"><div class="num">6</div><div class="lbl">Positivas</div></div>
+      <div class="kpi total"><div class="num">7</div><div class="lbl">Total noticias</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÍNDICE ===================== -->
+  <section class="seccion">
+    <h3>Índice</h3>
+    <table class="indice">
+      <thead>
+        <tr><th style="width:36px;">Color</th><th>Titular</th><th style="width:170px;">Medio</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot AMARILLO" title="AMARILLO"></span></td>
+          <td><a href="#noticia-1">AVE y Avant en Catalunya hoy: retrasos del 27 nov. - La Vanguardia</a></td>
+          <td>Google News · Renfe</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-2">La alcaldesa de Sanse expresa “incredulidad” ante el anuncio de ampliación del Cercanías el último día de campaña - Cadena SER</a></td>
+          <td>Google News · Cercanías</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-3">‘La bola negra’, ‘El ser querido’, ‘El castillo’ y ‘Ravalear’ lideran la carrera de los Premios Feroz 2027 - Servimedia</a></td>
+          <td>Servimedia</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-4">Los profesionales de la limpieza coinciden: los colores de las tablas de cortar no son casuales, sino que conforman un código para mantener una correcta higiene - El Economista</a></td>
+          <td>El Economista</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-5">Rufus Boyd plantea ferrocarril para Colombia sin burocracia - Pluralidad Z</a></td>
+          <td>Google News · Ferrocarril</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-6">El PP denuncia irregularidades en el voto por correo y el reparto de propaganda electoral - Servimedia</a></td>
+          <td>Servimedia</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-7">Transición ecológica prepara nuevos concursos para impulsar proyectos eólicos - Servimedia</a></td>
+          <td>Servimedia</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== FICHAS ===================== -->
+  <section class="seccion">
+    <h3>Análisis de Noticias</h3>
+    <article class="ficha" id="noticia-1">
+      <div class="ficha-head AMARILLO">
+        <h4><span class="dot AMARILLO"></span> 1. AVE y Avant en Catalunya hoy: retrasos del 27 nov. - La Vanguardia</h4>
+        <div class="ficha-meta">
+          Google News · Renfe · 2026-11-27 13:01 ·
+          Prioridad <span class="prio">45/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>AVE y Avant en Catalunya hoy: retrasos del 27 nov. La Vanguardia</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE53VWxSUVR2UUR6b1FMelBpSEd6M0pGVkgwalpPNlpQeUhDUzJRV0g2VXFuQkVqLVN3UUU0cVpsZVhlZ2ZEbXpBUzg0a1FIdkE0dVMxRDZndFNWampxdDFoVFNDcGRqSEphMUIzdkpSaw?oc=5">https://news.google.com/rss/articles/CBMib0FVX3lxTE53VWxSUVR2UUR6b1FMelBpSEd6M0pGVkgwalpPNlpQeUhDUzJRV0g2VXFuQkVqLVN3UUU0cVpsZVhlZ2ZEbXpBUzg0a1FIdkE0dVMxRDZndFNWampxdDFoVFNDcGRqSEphMUIzdkpSaw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-2">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 2. La alcaldesa de Sanse expresa “incredulidad” ante el anuncio de ampliación del Cercanías el último día de campaña - Cadena SER</h4>
+        <div class="ficha-meta">
+          Google News · Cercanías · 2026-11-27 13:28 ·
+          Prioridad <span class="prio">20/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La alcaldesa de Sanse expresa “incredulidad” ante el anuncio de ampliación del Cercanías el último día de campaña Cadena SER</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxQaFZFYXRrTHppamVwOF9mRU1pakYxRnJ4Y1FDUTdSNGlmZ2NaWE44d0NPcm1wZmVFOXpKNjB2MGd3bUQ1Q1BxTU1XQUtvRE9YT0tWbURpQWRJem5DNmNWMV9TMm95azQ0b1ExUDMxUXZUTEJuNENxTGczeC1ienk4Y3E3ei1NSmRsSTlIRmZLWEM5WjdHNXJTR3VXdU1lS1A5YlY4OXUtS3A5Sl8xQU5YRWktODJ3bWpUTXpxT2dJOEFpZU9fNmNDTjk2RE53aWhuR25obWtsYjJ1eURQR3dRUTFhMEtzX3ZYNjZKVjhPREl2VDBhaC1VZ1p0R1laM3PSAZMCQVVfeXFMT1hIbkZXSTZWcmRIcWkyXzlyOFlSUUxVUEdzekJiOV91cjNMTE1HSWRvLTgxOXQxbUpOZDhONzNNUVpyejBfMW5Zd3F6dFR4SThZdW84aDdSd0lvTjJvQ1JzcHVianlnQkhXV2dJX3oyLTB0U0tMLU53clJkZmJfOFNGd2NobHVqZktObXp2bEtzLVdtcnZFM2RxUGM3SzFiY0M4S1JPN0hIdzJoeDV2SVdjUi04dnRVT2t0OUtZVVBGVUE3blZkdXB1ZF9zMnFDVzdfLWVEako4ZnpUbExCeVhZdnYzX0xESWV0eXR6aTFOU05Sdy1FcUVEUm9BNl9yWU11enJjZlh3Q0cxRURxYng0S2M?oc=5">https://news.google.com/rss/articles/CBMi_wFBVV95cUxQaFZFYXRrTHppamVwOF9mRU1pakYxRnJ4Y1FDUTdSNGlmZ2NaWE44d0NPcm1wZmVFOXpKNjB2MGd3bUQ1Q1BxTU1XQUtvRE9YT0tWbURpQWRJem5DNmNWMV9TMm95azQ0b1ExUDMxUXZUTEJuNENxTGczeC1ienk4Y3E3ei1NSmRsSTlIRmZLWEM5WjdHNXJTR3VXdU1lS1A5YlY4OXUtS3A5Sl8xQU5YRWktODJ3bWpUTXpxT2dJOEFpZU9fNmNDTjk2RE53aWhuR25obWtsYjJ1eURQR3dRUTFhMEtzX3ZYNjZKVjhPREl2VDBhaC1VZ1p0R1laM3PSAZMCQVVfeXFMT1hIbkZXSTZWcmRIcWkyXzlyOFlSUUxVUEdzekJiOV91cjNMTE1HSWRvLTgxOXQxbUpOZDhONzNNUVpyejBfMW5Zd3F6dFR4SThZdW84aDdSd0lvTjJvQ1JzcHVianlnQkhXV2dJX3oyLTB0U0tMLU53clJkZmJfOFNGd2NobHVqZktObXp2bEtzLVdtcnZFM2RxUGM3SzFiY0M4S1JPN0hIdzJoeDV2SVdjUi04dnRVT2t0OUtZVVBGVUE3blZkdXB1ZF9zMnFDVzdfLWVEako4ZnpUbExCeVhZdnYzX0xESWV0eXR6aTFOU05Sdy1FcUVEUm9BNl9yWU11enJjZlh3Q0cxRURxYng0S2M?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-3">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 3. ‘La bola negra’, ‘El ser querido’, ‘El castillo’ y ‘Ravalear’ lideran la carrera de los Premios Feroz 2027 - Servimedia</h4>
+        <div class="ficha-meta">
+          Servimedia · 2026-11-27 13:11 ·
+          Prioridad <span class="prio">20/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>‘La bola negra’, ‘El ser querido’, ‘El castillo’ y ‘Ravalear’ lideran la carrera de los Premios Feroz 2027 Servimedia</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOZHhmQm8zVXlFQ3dkZ2VUMWQyTnZ1Y2JRU2NWNnlkcm81MVBvdkQzZ1l6Mk1mdWd0NHFVd0JFaE5VdFhQaGZIZjVYMWtyQURuZUpjZ2UxT0p3Qmw5WkJPVW9TNXNMSjNDS2RFUnlNSVZjTkRYUGxuMDA2U2xCdUE1RHhqMk5qRVg0UWNZUUpLSS1NWVNmdkExZzNPT3dMcWZIOXl0TnY2TnRtTTVjbEtXQ2N2SkQwSGpQS0poU3BOZFN3aURlc3k0T1ZTNA?oc=5">https://news.google.com/rss/articles/CBMiywFBVV95cUxOZHhmQm8zVXlFQ3dkZ2VUMWQyTnZ1Y2JRU2NWNnlkcm81MVBvdkQzZ1l6Mk1mdWd0NHFVd0JFaE5VdFhQaGZIZjVYMWtyQURuZUpjZ2UxT0p3Qmw5WkJPVW9TNXNMSjNDS2RFUnlNSVZjTkRYUGxuMDA2U2xCdUE1RHhqMk5qRVg0UWNZUUpLSS1NWVNmdkExZzNPT3dMcWZIOXl0TnY2TnRtTTVjbEtXQ2N2SkQwSGpQS0poU3BOZFN3aURlc3k0T1ZTNA?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-4">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 4. Los profesionales de la limpieza coinciden: los colores de las tablas de cortar no son casuales, sino que conforman un código para mantener una correcta higiene - El Economista</h4>
+        <div class="ficha-meta">
+          El Economista · 2026-11-27 13:39 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Los profesionales de la limpieza coinciden: los colores de las tablas de cortar no son casuales, sino que conforman un código para mantener una correcta higiene El Economista</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMinwJBVV95cUxONFVFT2dOQTZMQVdLMWk1cDh1MnExYUliLW4xTmhRbE03bmlwZy1WWmJJMkFNTExER1U5MkNpZ19TMTlOZTQzS1pESnJUbjBPX2hERzR3T1EtZENiTDRqZUZzREVhenRnSnEzcjJhS2pnbTZKampzRndVaGh2TkdBbVZNNzY1eXRIV19BVWZuczkyNmJ1blVETUp3OFM0MWFxWEp3SVRjeTRNa1k0T3hOMHdNS3ZuaDNDaTJfNkQzbnJNaFA2YkM2YWNMNmhEbzRtQmExVmM5YVRjNEllVEpBeU9vWC1xUmxfa0RoYzM4ZTFKNFZUSWdWN2F0bmNMclJTTDlEazBHVkhZeVdGNnMzRnd2NFRGWVpjYzh2R0traw?oc=5">https://news.google.com/rss/articles/CBMinwJBVV95cUxONFVFT2dOQTZMQVdLMWk1cDh1MnExYUliLW4xTmhRbE03bmlwZy1WWmJJMkFNTExER1U5MkNpZ19TMTlOZTQzS1pESnJUbjBPX2hERzR3T1EtZENiTDRqZUZzREVhenRnSnEzcjJhS2pnbTZKampzRndVaGh2TkdBbVZNNzY1eXRIV19BVWZuczkyNmJ1blVETUp3OFM0MWFxWEp3SVRjeTRNa1k0T3hOMHdNS3ZuaDNDaTJfNkQzbnJNaFA2YkM2YWNMNmhEbzRtQmExVmM5YVRjNEllVEpBeU9vWC1xUmxfa0RoYzM4ZTFKNFZUSWdWN2F0bmNMclJTTDlEazBHVkhZeVdGNnMzRnd2NFRGWVpjYzh2R0traw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-5">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 5. Rufus Boyd plantea ferrocarril para Colombia sin burocracia - Pluralidad Z</h4>
+        <div class="ficha-meta">
+          Google News · Ferrocarril · 2026-11-27 13:27 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Rufus Boyd plantea ferrocarril para Colombia sin burocracia Pluralidad Z</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxOWkdEYjFSMTZjWkhHSUV2MHN0a2ZUZ0tOdUZCbllOV24tVk9oTy1abXk3SXBYZGdkTC1HaXFNbDM3ekt6UkNLZnhwRDFFM0Nqcnd2b1IzN0N2VXp3R1liYTdaSlB3TW44VXlLM1NZUVpnRGNtdS1xVGNGX0ZueWRvUlo4YXJtcXp0eXdKcENZSVc3djhCR0E?oc=5">https://news.google.com/rss/articles/CBMilgFBVV95cUxOWkdEYjFSMTZjWkhHSUV2MHN0a2ZUZ0tOdUZCbllOV24tVk9oTy1abXk3SXBYZGdkTC1HaXFNbDM3ekt6UkNLZnhwRDFFM0Nqcnd2b1IzN0N2VXp3R1liYTdaSlB3TW44VXlLM1NZUVpnRGNtdS1xVGNGX0ZueWRvUlo4YXJtcXp0eXdKcENZSVc3djhCR0E?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-6">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 6. El PP denuncia irregularidades en el voto por correo y el reparto de propaganda electoral - Servimedia</h4>
+        <div class="ficha-meta">
+          Servimedia · 2026-11-27 13:11 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El PP denuncia irregularidades en el voto por correo y el reparto de propaganda electoral Servimedia</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaHZmMGVlSmxSVU1UbGtya0RDWVRpZXdKUk9DMHZoVXNoTlc0S1paamw5Z0dqZUN5SndTby1FSjczanRyTFlrNkdqaUNQQ1BLTjR3MlF1aDNfa1V0WGF2TVBRM1BmamllT1F6Q2hjVGdzcmhTNE1YZEM4VmphdmZjS0k2Y1JMRERydTdOMUZjZTdEbG1Ydk01ODhXZDJzWXBZS3RBclpTaS1LNXZOMlhoMzlWVHVVZ3Zza2E2bFJZZ0pwZw?oc=5">https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaHZmMGVlSmxSVU1UbGtya0RDWVRpZXdKUk9DMHZoVXNoTlc0S1paamw5Z0dqZUN5SndTby1FSjczanRyTFlrNkdqaUNQQ1BLTjR3MlF1aDNfa1V0WGF2TVBRM1BmamllT1F6Q2hjVGdzcmhTNE1YZEM4VmphdmZjS0k2Y1JMRERydTdOMUZjZTdEbG1Ydk01ODhXZDJzWXBZS3RBclpTaS1LNXZOMlhoMzlWVHVVZ3Zza2E2bFJZZ0pwZw?oc=5</a></div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-7">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 7. Transición ecológica prepara nuevos concursos para impulsar proyectos eólicos - Servimedia</h4>
+        <div class="ficha-meta">
+          Servimedia · 2026-11-27 13:11 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Transición ecológica prepara nuevos concursos para impulsar proyectos eólicos Servimedia</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">Fuente original: <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOazNFMWMtcjlQbGRPemo3bUNXRzZJc0tBNTV0VHJlRDlRalVJYlZKUmZiMWVsazlXbGRhRnM5a0VCbWVJWjhuZ0V2WWdhY3VqcHA4TnVGT3F0QzdtYlIzTzJkSjJkcldBTl9CRXQ3TndldGNGUnB4MjAzMnppZTI5WmtiRmJsYm5aQjZ2eUZxSTIzREFheTU1aEdENHk3M3hfeHdzUVc5THVVdmI3Wlpjdmpfc2hfZkhmbUFhZzEwMlA?oc=5">https://news.google.com/rss/articles/CBMiwAFBVV95cUxOazNFMWMtcjlQbGRPemo3bUNXRzZJc0tBNTV0VHJlRDlRalVJYlZKUmZiMWVsazlXbGRhRnM5a0VCbWVJWjhuZ0V2WWdhY3VqcHA4TnVGT3F0QzdtYlIzTzJkSjJkcldBTl9CRXQ3TndldGNGUnB4MjAzMnppZTI5WmtiRmJsYm5aQjZ2eUZxSTIzREFheTU1aEdENHk3M3hfeHdzUVc5THVVdmI3Wlpjdmpfc2hfZkhmbUFhZzEwMlA?oc=5</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== ANEXO I ===================== -->
+  <section class="seccion">
+    <h3>Anexo I · Fuentes Monitorizadas (49)</h3>
+    <div class="anexo-lista">
+      <div>El País <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Mundo <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>ABC <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Razón <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Vanguardia <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Confidencial <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Español <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>elDiario.es <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Público <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>20minutos <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Vozpópuli <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>HuffPost <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>OKDiario <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>infoLibre <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Expansión <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Cinco Días <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>El Economista <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Invertia <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Bolsamanía <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Agencia EFE <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Europa Press <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Servimedia <span class="anexo-cat">· AGENCIA</span></div>
+      <div>La Voz de Galicia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Faro de Vigo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Correo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario Vasco <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Levante-EMV <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Las Provincias <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Información <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Heraldo de Aragón <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Nueva España <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Canarias7 <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Provincia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario de Mallorca <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Ara <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Periódico <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Vía Libre <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Transporte XXI <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway Gazette <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>International Railway Journal <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Global Railway Review <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway-News <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>RailTech <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Renfe (corporativo) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF Alta Velocidad <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>Ministerio de Transportes <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>CNMC <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ERA (Agencia Ferroviaria Europea) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+    </div>
+    <p style="margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);">
+      Total fuentes monitorizadas: 49 (incluye búsquedas automatizadas por palabra clave).
+    </p>
+  </section>
+
+  <footer>
+    <span>Generado automáticamente mediante IA.</span>
+    <span>Uso interno Presidencia RENFE.</span>
+  </footer>
+</div>
+</body>
+</html>
