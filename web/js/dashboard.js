@@ -21,6 +21,29 @@ function esc(s) {
   );
 }
 
+/* Deriva https://github.com/<owner>/<repo> a partir de la URL de GitHub Pages,
+   sin depender de data/status.json (que solo existe tras el primer informe). */
+function guessRepoUrl() {
+  if (location.hostname.endsWith("github.io")) {
+    const owner = location.hostname.split(".")[0];
+    const repo = location.pathname.split("/").filter(Boolean)[0];
+    if (owner && repo) return `https://github.com/${owner}/${repo}`;
+    if (owner) return `https://github.com/${owner}`;
+  }
+  return "";
+}
+
+const REPO_URL = guessRepoUrl();
+
+function wireRepoLinks(repoUrl) {
+  const url = repoUrl || REPO_URL;
+  if (!url) return;
+  $("#btn-generar").href = url + "/actions/workflows/dossier.yml";
+  $("#hint-generar").textContent =
+    "Abrirá GitHub Actions: pulse «Run workflow» para lanzar el informe manual.";
+  $("#link-settings").href = url + "/edit/main/config/settings.json";
+}
+
 /* ------------------------------ Tabs ------------------------------ */
 $$(".tab").forEach((btn) =>
   btn.addEventListener("click", () => {
@@ -53,13 +76,12 @@ async function init() {
 }
 
 function renderStatus(status) {
+  wireRepoLinks(status && status.repo_url);
   if (!status) {
     $("#kpi-hora").textContent = "07:05";
     $("#kpi-ultima").textContent = "Sin ejecuciones";
     $("#kpi-proxima").textContent = "—";
     $("#kpi-total").textContent = "0";
-    $("#hint-generar").textContent =
-      "Aún no hay datos: el primer informe se generará en la próxima ejecución programada.";
     return;
   }
   $("#kpi-hora").textContent = status.scheduled_time || "—";
@@ -76,15 +98,6 @@ function renderStatus(status) {
   $("#kpi-proxima").textContent = status.next_run || "—";
   $("#kpi-total").textContent = status.total_reports ?? REPORTS.length;
   $("#footer-updated").textContent = "Actualizado: " + (status.generated_at || "—");
-
-  if (status.repo_url) {
-    $("#btn-generar").href =
-      status.repo_url + "/actions/workflows/dossier.yml";
-    $("#hint-generar").textContent =
-      "Abrirá GitHub Actions: pulse «Run workflow» para lanzar el informe manual.";
-    $("#link-settings").href =
-      status.repo_url + "/edit/main/config/settings.json";
-  }
 }
 
 /* ------------------------------ Tablas ------------------------------ */
