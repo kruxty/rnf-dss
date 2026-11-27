@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Administrativo · Dossier Presidencia RENFE</title>
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-name">RENFE</span>
+    <span class="brand-sub">Dossier Presidencia · Panel Administrativo</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="panel">Panel</button>
+    <button class="tab" data-tab="historico">Histórico</button>
+    <button class="tab" data-tab="buscador">Buscador</button>
+    <button class="tab" data-tab="fuentes">Fuentes</button>
+    <button class="tab" data-tab="config">Configuración</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ==================== PANEL ==================== -->
+  <section id="tab-panel" class="tab-content active">
+    <div class="actions-row">
+      <button id="btn-generar" class="btn-primary" type="button">
+        ▶ Generar informe ahora
+      </button>
+      <a id="btn-ultimo" class="btn-secondary" href="latest/index.html" target="_blank" rel="noopener">
+        Ver último dossier
+      </a>
+      <span class="hint" id="hint-generar"></span>
+    </div>
+
+    <div id="token-panel" class="token-panel hidden">
+      <p><strong>Configuración inicial (una sola vez).</strong>
+      Para lanzar el informe desde el panel, GitHub exige un
+      <strong>Personal Access Token</strong>. Se guarda <em>solo en este navegador</em>,
+      nunca en el repositorio.</p>
+      <ol>
+        <li>Abra <a href="https://github.com/settings/tokens/new?description=renfe-dossier&amp;scopes=repo,workflow" target="_blank" rel="noopener">github.com/settings/tokens</a>
+            y genere un token (classic) con los permisos <code>repo</code> y <code>workflow</code>.</li>
+        <li>Péguelo aquí:</li>
+      </ol>
+      <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxx" autocomplete="off">
+      <button class="btn-secondary" id="token-guardar" type="button">Guardar y ejecutar</button>
+      <button class="btn-secondary" id="token-cancelar" type="button">Cancelar</button>
+      <div class="token-error" id="token-error"></div>
+    </div>
+
+    <div id="run-status" class="run-status hidden">
+      <span class="spinner" id="run-spinner"></span>
+      <span id="run-text">Ejecutando…</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Hora programada actual</div>
+        <div class="card-value" id="kpi-hora">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Última ejecución</div>
+        <div class="card-value" id="kpi-ultima">—</div>
+        <div class="card-detail" id="kpi-ultima-detalle"></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Próxima ejecución</div>
+        <div class="card-value" id="kpi-proxima">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Número total de informes</div>
+        <div class="card-value" id="kpi-total">—</div>
+      </div>
+    </div>
+
+    <div class="cards resumen">
+      <div class="card mini rojo"><div class="card-label">🔴 Críticas (último)</div><div class="card-value" id="kpi-rojo">—</div></div>
+      <div class="card mini amarillo"><div class="card-label">🟡 Relevantes (último)</div><div class="card-value" id="kpi-amarillo">—</div></div>
+      <div class="card mini verde"><div class="card-label">🟢 Positivas (último)</div><div class="card-value" id="kpi-verde">—</div></div>
+    </div>
+
+    <h2 class="section-title">Últimos informes</h2>
+    <table class="table" id="tabla-recientes">
+      <thead>
+        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟡</th><th>🟢</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ==================== HISTÓRICO ==================== -->
+  <section id="tab-historico" class="tab-content">
+    <div class="filters">
+      <input type="date" id="hist-fecha" title="Filtrar por fecha">
+      <select id="hist-tipo">
+        <option value="">Todos los tipos</option>
+        <option value="PROGRAMADO">Programado</option>
+        <option value="MANUAL">Manual</option>
+      </select>
+      <button class="btn-secondary" id="hist-limpiar">Limpiar</button>
+    </div>
+    <table class="table" id="tabla-historico">
+      <thead>
+        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟡</th><th>🟢</th><th>Total</th><th>HTML</th><th>PDF</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ==================== BUSCADOR ==================== -->
+  <section id="tab-buscador" class="tab-content">
+    <div class="filters">
+      <input type="text" id="buscar-texto" placeholder="Buscar por titular, medio o texto…">
+      <input type="date" id="buscar-fecha" title="Filtrar por fecha">
+      <select id="buscar-color">
+        <option value="">Todos los colores</option>
+        <option value="ROJO">🔴 Rojo</option>
+        <option value="AMARILLO">🟡 Amarillo</option>
+        <option value="VERDE">🟢 Verde</option>
+      </select>
+      <button class="btn-secondary" id="buscar-limpiar">Limpiar</button>
+    </div>
+    <div class="result-count" id="buscar-count"></div>
+    <div id="resultados"></div>
+  </section>
+
+  <!-- ==================== FUENTES ==================== -->
+  <section id="tab-fuentes" class="tab-content">
+    <h2 class="section-title">Fuentes monitorizadas <span id="fuentes-count"></span></h2>
+    <div class="actions-row">
+      <button class="btn-primary" id="fuentes-guardar" type="button">Guardar cambios en el repositorio</button>
+      <span class="hint" id="fuentes-hint">Active/desactive, añada o elimine medios. Los cambios se aplican en la próxima ejecución.</span>
+    </div>
+    <div class="filters">
+      <input type="text" id="fuente-nombre" placeholder="Nombre del medio">
+      <select id="fuente-categoria">
+        <option value="GENERALISTA">Generalista</option>
+        <option value="ECONOMICO">Económico</option>
+        <option value="AGENCIA">Agencia</option>
+        <option value="REGIONAL">Regional</option>
+        <option value="FERROVIARIO">Ferroviario</option>
+        <option value="INSTITUCIONAL">Institucional</option>
+      </select>
+      <input type="text" id="fuente-url" placeholder="URL del feed RSS (opcional)">
+      <input type="text" id="fuente-query" placeholder="o búsqueda Google News (p. ej. site:renfe.com)">
+      <button class="btn-secondary" id="fuente-add" type="button">+ Añadir fuente</button>
+    </div>
+    <table class="table" id="tabla-fuentes">
+      <thead>
+        <tr><th style="width:60px;">Activa</th><th>Nombre</th><th style="width:140px;">Categoría</th><th>Origen</th><th style="width:50px;"></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ==================== CONFIGURACIÓN ==================== -->
+  <section id="tab-config" class="tab-content">
+    <h2 class="section-title">Configuración del sistema</h2>
+    <table class="table config" id="tabla-config"><tbody></tbody></table>
+    <div class="config-note">
+      <p><strong>Solo el administrador puede cambiar la hora programada.</strong>
+      Para modificarla, edite el fichero <code>config/settings.json</code> del repositorio
+      (campo <code>scheduled_time</code>, formato <code>HH:MM</code>, hora de Madrid).</p>
+      <p><a id="link-settings" href="#" target="_blank" rel="noopener">✎ Editar settings.json en GitHub</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Generado automáticamente mediante IA · Uso interno Presidencia RENFE</span>
+  <span id="footer-updated"></span>
+</footer>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

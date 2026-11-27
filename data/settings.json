@@ -1,0 +1,25 @@
+{
+  "scheduled_time": "07:05",
+  "admin_email": "",
+  "enabled_sources": [],
+  "keywords": [
+    "Renfe",
+    "AVE",
+    "Cercanías",
+    "Cercanias",
+    "Mercancías",
+    "Mercancias",
+    "Adif",
+    "Alta Velocidad",
+    "Rodalies",
+    "Ouigo",
+    "Iryo",
+    "Ferrocarril",
+    "Transporte ferroviario",
+    "Movilidad"
+  ],
+  "max_news_per_report": 40,
+  "pages_url": "https://kruxty.github.io/rnf-dss/",
+  "email_subject": "[DOSSIER PRESIDENCIA RENFE]",
+  "email_enabled": true
+}
