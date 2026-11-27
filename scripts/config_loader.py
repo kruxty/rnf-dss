@@ -12,6 +12,7 @@ DEFAULTS = {
     "scheduled_time": "07:05",
     "admin_email": "",
     "gemini_api_key": "",
+    "gemini_model": "gemini-3.6-flash",
     "enabled_sources": [],
     "keywords": ["Renfe", "AVE", "Cercanías", "Adif", "Ferrocarril"],
     "max_news_per_report": 40,

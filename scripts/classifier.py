@@ -5,7 +5,14 @@ import re
 
 import requests
 
-MODEL = "gemini-2.5-flash"
+# Google retira modelos con frecuencia: el modelo es configurable en
+# settings.json ("gemini_model") y hay lista de fallback por si vuelve a pasar.
+MODELOS_FALLBACK = [
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+]
 BATCH_SIZE = 12
 COLORES = ("ROJO", "AMARILLO", "VERDE")
 
@@ -79,10 +86,10 @@ def _fallback_one(item):
     return item
 
 
-def _gemini_call(prompt, api_key):
+def _gemini_call(prompt, api_key, model):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{MODEL}:generateContent?key={api_key}"
+        f"{model}:generateContent?key={api_key}"
     )
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -92,6 +99,21 @@ def _gemini_call(prompt, api_key):
     resp.raise_for_status()
     data = resp.json()
     return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def _resolver_modelo(prompt_prueba, api_key, modelos, log):
+    """Prueba los modelos en orden y devuelve el primero que responde."""
+    for model in modelos:
+        try:
+            _gemini_call(prompt_prueba, api_key, model)
+            log(f"  [classifier] Modelo Gemini activo: {model}")
+            return model
+        except requests.HTTPError as exc:
+            code = exc.response.status_code if exc.response is not None else "?"
+            log(f"  [classifier] Modelo {model} no disponible (HTTP {code}); probando siguiente…")
+        except Exception as exc:
+            log(f"  [classifier] Modelo {model}: error {exc}; probando siguiente…")
+    return None
 
 
 def _parse_json_array(text):
@@ -135,6 +157,15 @@ def classify(items, settings, log=print):
         log("  [classifier] Sin GEMINI_API_KEY: clasificación heurística.")
         return [_fallback_one(it) for it in items]
 
+    preferido = settings.get("gemini_model", "")
+    modelos = ([preferido] if preferido else []) + [
+        m for m in MODELOS_FALLBACK if m != preferido
+    ]
+    modelo = _resolver_modelo("Responde solo: OK", api_key, modelos, log)
+    if not modelo:
+        log("  [classifier] Ningún modelo Gemini disponible: clasificación heurística.")
+        return [_fallback_one(it) for it in items]
+
     for start in range(0, len(items), BATCH_SIZE):
         batch = items[start : start + BATCH_SIZE]
         noticias_txt = "\n".join(
@@ -144,7 +175,7 @@ def classify(items, settings, log=print):
         )
         prompt = PROMPT_TEMPLATE.replace("{noticias}", noticias_txt)
         try:
-            raw = _gemini_call(prompt, api_key)
+            raw = _gemini_call(prompt, api_key, modelo)
             results = {int(r["id"]): r for r in _parse_json_array(raw) if "id" in r}
         except Exception as exc:
             log(f"  [classifier] Gemini falló en lote {start // BATCH_SIZE + 1}: {exc}")

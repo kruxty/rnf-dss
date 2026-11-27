@@ -2,6 +2,7 @@
 """Recolección de noticias desde feeds RSS y Google News."""
 import hashlib
 import re
+import time
 import unicodedata
 from datetime import datetime, timedelta
 from urllib.parse import quote
@@ -120,6 +121,7 @@ def fetch_all(settings, date_from, date_to, log=print):
     seen_urls = set()
     errores = 0
     for nombre, categoria, feed_url, scoped in feeds:
+        time.sleep(0.4)  # cortesía: evita 429 de Google News
         entries = _fetch_entries(feed_url, log)
         if entries is None and not scoped:
             # Fallback: si el RSS directo falla (WAF, 404...), usar Google News por dominio.
