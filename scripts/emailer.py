@@ -24,12 +24,18 @@ def send_report(settings, meta, report, items, log=print):
         log("  [email] Envío desactivado en settings.")
         return
 
-    host = os.environ.get("SMTP_HOST", "")
-    user = os.environ.get("SMTP_USER", "")
-    password = os.environ.get("SMTP_PASSWORD", "")
-    port = int(os.environ.get("SMTP_PORT", "587"))
-    sender = os.environ.get("EMAIL_FROM", "") or user
-    recipients = os.environ.get("EMAIL_TO", "") or settings.get("admin_email", "")
+    host = os.environ.get("SMTP_HOST", "") or ""
+    user = os.environ.get("SMTP_USER", "") or ""
+    password = os.environ.get("SMTP_PASSWORD", "") or ""
+    # OJO: los secretos no definidos llegan como cadena vacía, no como ausentes.
+    port_raw = (os.environ.get("SMTP_PORT") or "").strip() or "587"
+    try:
+        port = int(port_raw)
+    except ValueError:
+        log(f"  [email] SMTP_PORT inválido ({port_raw!r}); usando 587.")
+        port = 587
+    sender = (os.environ.get("EMAIL_FROM", "") or "") or user
+    recipients = (os.environ.get("EMAIL_TO", "") or "") or settings.get("admin_email", "")
 
     if not (host and user and password and recipients):
         log("  [email] Faltan credenciales SMTP o destinatarios: correo no enviado.")

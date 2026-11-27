@@ -17,6 +17,7 @@
     <button class="tab active" data-tab="panel">Panel</button>
     <button class="tab" data-tab="historico">Histórico</button>
     <button class="tab" data-tab="buscador">Buscador</button>
+    <button class="tab" data-tab="fuentes">Fuentes</button>
     <button class="tab" data-tab="config">Configuración</button>
   </nav>
 </header>
@@ -125,6 +126,35 @@
     </div>
     <div class="result-count" id="buscar-count"></div>
     <div id="resultados"></div>
+  </section>
+
+  <!-- ==================== FUENTES ==================== -->
+  <section id="tab-fuentes" class="tab-content">
+    <h2 class="section-title">Fuentes monitorizadas <span id="fuentes-count"></span></h2>
+    <div class="actions-row">
+      <button class="btn-primary" id="fuentes-guardar" type="button">Guardar cambios en el repositorio</button>
+      <span class="hint" id="fuentes-hint">Active/desactive, añada o elimine medios. Los cambios se aplican en la próxima ejecución.</span>
+    </div>
+    <div class="filters">
+      <input type="text" id="fuente-nombre" placeholder="Nombre del medio">
+      <select id="fuente-categoria">
+        <option value="GENERALISTA">Generalista</option>
+        <option value="ECONOMICO">Económico</option>
+        <option value="AGENCIA">Agencia</option>
+        <option value="REGIONAL">Regional</option>
+        <option value="FERROVIARIO">Ferroviario</option>
+        <option value="INSTITUCIONAL">Institucional</option>
+      </select>
+      <input type="text" id="fuente-url" placeholder="URL del feed RSS (opcional)">
+      <input type="text" id="fuente-query" placeholder="o búsqueda Google News (p. ej. site:renfe.com)">
+      <button class="btn-secondary" id="fuente-add" type="button">+ Añadir fuente</button>
+    </div>
+    <table class="table" id="tabla-fuentes">
+      <thead>
+        <tr><th style="width:60px;">Activa</th><th>Nombre</th><th style="width:140px;">Categoría</th><th>Origen</th><th style="width:50px;"></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
   </section>
 
   <!-- ==================== CONFIGURACIÓN ==================== -->

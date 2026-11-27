@@ -176,7 +176,13 @@ $("#token-guardar").addEventListener("click", () => {
   }
   localStorage.setItem(TOKEN_KEY, token);
   $("#token-input").value = "";
-  if (!RUNNING) generarInforme(token);
+  $("#token-panel").classList.add("hidden");
+  if (PENDING_SAVE_FUENTES) {
+    PENDING_SAVE_FUENTES = false;
+    guardarFuentes(token);
+  } else if (!RUNNING) {
+    generarInforme(token);
+  }
 });
 
 $("#token-cancelar").addEventListener("click", () => {
@@ -196,22 +202,43 @@ $$(".tab").forEach((btn) =>
 /* ------------------------------ Estado ------------------------------ */
 let REPORTS = [];
 let SEARCH_INDEX = [];
+let SOURCES = [];
+let SOURCES_ENABLED = []; // nombres habilitados; [] equivaldría a "todas"
+let SETTINGS_OBJ = {};
 
 async function init() {
-  const [status, reports, index, settings] = await Promise.all([
+  const [status, reports, index, settings, sources] = await Promise.all([
     fetchJSON("data/status.json", null),
     fetchJSON("data/reports.json", []),
     fetchJSON("data/search_index.json", []),
     fetchJSON("data/settings.json", {}),
+    fetchSources(),
   ]);
   REPORTS = reports || [];
   SEARCH_INDEX = index || [];
+  SOURCES = sources || [];
+  SETTINGS_OBJ = settings || {};
+  SOURCES_ENABLED = SETTINGS_OBJ.enabled_sources || [];
 
   renderStatus(status);
   renderRecientes();
   renderHistorico();
   renderBuscador();
+  renderFuentes();
   renderConfig(settings || {}, status);
+}
+
+/* Lee data/sources.json del sitio; si aún no existe (antes del primer informe),
+   lo trae directamente del repositorio. */
+async function fetchSources() {
+  const local = await fetchJSON("data/sources.json", null);
+  if (local) return local;
+  const parts = repoParts();
+  if (!parts) return [];
+  return fetchJSON(
+    `https://raw.githubusercontent.com/${parts.owner}/${parts.repo}/main/config/sources.json`,
+    []
+  );
 }
 
 function renderStatus(status) {
@@ -335,6 +362,151 @@ document.addEventListener("click", (e) => {
     $("#buscar-fecha").value = "";
     $("#buscar-color").value = "";
     renderBuscador();
+  }
+});
+
+/* ------------------------------ Fuentes ------------------------------ */
+function isEnabled(nombre) {
+  return SOURCES_ENABLED.length === 0 || SOURCES_ENABLED.includes(nombre);
+}
+
+function renderFuentes() {
+  const tbody = $("#tabla-fuentes tbody");
+  $("#fuentes-count").textContent = `(${SOURCES.length})`;
+  tbody.innerHTML =
+    SOURCES.map((s, i) => {
+      const origen = s.url
+        ? esc(s.url)
+        : s.google_query
+          ? "Google News: " + esc(s.google_query)
+          : "—";
+      return `<tr>
+        <td><input type="checkbox" class="fuente-activa" data-i="${i}" ${isEnabled(s.nombre) ? "checked" : ""}></td>
+        <td><strong>${esc(s.nombre)}</strong></td>
+        <td>${esc(s.categoria)}</td>
+        <td class="f-origen">${origen}</td>
+        <td><button class="btn-link fuente-del" data-i="${i}" type="button" title="Eliminar">✕</button></td>
+      </tr>`;
+    }).join("") ||
+    `<tr><td colspan="5" class="empty">No se pudo cargar el listado de fuentes.</td></tr>`;
+}
+
+document.addEventListener("change", (e) => {
+  if (!e.target.classList.contains("fuente-activa")) return;
+  const nombre = SOURCES[Number(e.target.dataset.i)].nombre;
+  // Normalizar a lista explícita para poder desactivar individualmente.
+  if (SOURCES_ENABLED.length === 0) SOURCES_ENABLED = SOURCES.map((s) => s.nombre);
+  if (e.target.checked) {
+    if (!SOURCES_ENABLED.includes(nombre)) SOURCES_ENABLED.push(nombre);
+  } else {
+    SOURCES_ENABLED = SOURCES_ENABLED.filter((n) => n !== nombre);
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (e.target.classList.contains("fuente-del")) {
+    const i = Number(e.target.dataset.i);
+    SOURCES.splice(i, 1);
+    renderFuentes();
+  }
+});
+
+$("#fuente-add").addEventListener("click", () => {
+  const nombre = $("#fuente-nombre").value.trim();
+  const categoria = $("#fuente-categoria").value;
+  const url = $("#fuente-url").value.trim();
+  const query = $("#fuente-query").value.trim();
+  if (!nombre) {
+    $("#fuentes-hint").textContent = "Indique al menos el nombre del medio.";
+    return;
+  }
+  if (SOURCES.some((s) => s.nombre === nombre)) {
+    $("#fuentes-hint").textContent = "Esa fuente ya existe.";
+    return;
+  }
+  const nueva = { nombre, categoria };
+  if (url) nueva.url = url;
+  else if (query) nueva.google_query = query;
+  else {
+    $("#fuentes-hint").textContent = "Indique una URL de RSS o una búsqueda de Google News.";
+    return;
+  }
+  SOURCES.push(nueva);
+  $("#fuente-nombre").value = $("#fuente-url").value = $("#fuente-query").value = "";
+  renderFuentes();
+  $("#fuentes-hint").textContent = `«${nombre}» añadida. Pulse "Guardar cambios" para aplicarla.`;
+});
+
+/* Guarda config/sources.json (y enabled_sources en settings.json) en el repo. */
+async function readRepoFile(path, token) {
+  const parts = repoParts();
+  const r = await fetch(
+    `https://api.github.com/repos/${parts.owner}/${parts.repo}/contents/${path}?ref=main`,
+    { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+  );
+  if (!r.ok) return { sha: null, obj: null };
+  const data = await r.json();
+  const text = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+  return { sha: data.sha, obj: JSON.parse(text) };
+}
+
+async function writeRepoFile(path, obj, sha, token) {
+  const parts = repoParts();
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 2) + "\n")));
+  const body = { message: `Actualiza ${path} desde el panel`, content, branch: "main" };
+  if (sha) body.sha = sha;
+  const r = await fetch(
+    `https://api.github.com/repos/${parts.owner}/${parts.repo}/contents/${path}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    }
+  );
+  if (!r.ok) throw new Error(`GitHub API respondió ${r.status} al guardar ${path}`);
+}
+
+let PENDING_SAVE_FUENTES = false;
+
+async function guardarFuentes(token) {
+  const hint = $("#fuentes-hint");
+  $("#fuentes-guardar").disabled = true;
+  hint.textContent = "Guardando en el repositorio…";
+  try {
+    const src = await readRepoFile("config/sources.json", token);
+    await writeRepoFile("config/sources.json", SOURCES, src.sha, token);
+
+    // enabled_sources: si están todas activas, guardar lista vacía (= todas).
+    const todas = SOURCES.every((s) => isEnabled(s.nombre));
+    const st = await readRepoFile("config/settings.json", token);
+    const settings = st.obj || {};
+    settings.enabled_sources = todas ? [] : SOURCES_ENABLED;
+    await writeRepoFile("config/settings.json", settings, st.sha, token);
+
+    hint.textContent = "Cambios guardados. Se aplicarán en la próxima ejecución del informe.";
+  } catch (e) {
+    if (String(e.message).includes("401") || String(e.message).includes("403")) {
+      localStorage.removeItem(TOKEN_KEY);
+      hint.textContent = "Token no válido. Vuelva a pulsar Guardar e introdúzcalo de nuevo.";
+    } else {
+      hint.textContent = "Error al guardar: " + e.message;
+    }
+  } finally {
+    $("#fuentes-guardar").disabled = false;
+  }
+}
+
+$("#fuentes-guardar").addEventListener("click", () => {
+  const token = getToken();
+  if (token) {
+    guardarFuentes(token);
+  } else {
+    PENDING_SAVE_FUENTES = true;
+    showTokenPanel();
   }
 });
 

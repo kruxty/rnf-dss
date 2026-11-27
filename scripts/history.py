@@ -146,8 +146,12 @@ def register_report(site_dir, settings, meta, report, items, repo_url, log=print
         )
     save_json(site_dir, "search_index.json", index[:MAX_SEARCH_INDEX])
 
-    # Settings públicos (sin claves) para el panel de configuración.
+    # Settings públicos (sin claves) y listado de fuentes para el panel.
     import config_loader
 
     save_json(site_dir, "settings.json", config_loader.public_settings(settings))
+    try:
+        save_json(site_dir, "sources.json", config_loader.load_sources())
+    except OSError:
+        pass
     log(f"  [history] Informe registrado ({len(reports)} en total).")

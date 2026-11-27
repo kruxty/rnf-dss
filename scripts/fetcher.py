@@ -23,6 +23,24 @@ MAX_ENTRIES_PER_FEED = 60
 TOLERANCIA_FIN = timedelta(hours=2)
 
 
+def _fetch_entries(feed_url, log):
+    """Descarga y parsea un feed. Devuelve la lista de entradas o None si falla."""
+    try:
+        resp = requests.get(feed_url, headers=UA, timeout=25)
+        resp.raise_for_status()
+        return feedparser.parse(resp.content).entries
+    except Exception as exc:
+        log(f"  [fetch] Aviso: {feed_url}: {exc}")
+        return None
+
+
+def _dominio(url):
+    try:
+        return url.split("//", 1)[1].split("/")[0]
+    except (IndexError, AttributeError):
+        return ""
+
+
 def google_news_feed(query):
     return (
         "https://news.google.com/rss/search?q="
@@ -34,6 +52,8 @@ def google_news_feed(query):
 def clean_html(text):
     if not text:
         return ""
+    if "<" not in text:  # evita MarkupResemblesLocatorWarning con texto plano
+        return " ".join(text.split())
     return BeautifulSoup(text, "html.parser").get_text(" ", strip=True)
 
 
@@ -100,16 +120,19 @@ def fetch_all(settings, date_from, date_to, log=print):
     seen_urls = set()
     errores = 0
     for nombre, categoria, feed_url, scoped in feeds:
-        try:
-            resp = requests.get(feed_url, headers=UA, timeout=25)
-            resp.raise_for_status()
-            feed = feedparser.parse(resp.content)
-        except Exception as exc:
+        entries = _fetch_entries(feed_url, log)
+        if entries is None and not scoped:
+            # Fallback: si el RSS directo falla (WAF, 404...), usar Google News por dominio.
+            dominio = _dominio(feed_url)
+            if dominio:
+                log(f"  [fetch] {nombre}: RSS directo falló; probando Google News site:{dominio}")
+                entries = _fetch_entries(google_news_feed(f"site:{dominio}"), log)
+                scoped = True  # la query ya acota al medio
+        if entries is None:
             errores += 1
-            log(f"  [fetch] Aviso: {nombre}: {exc}")
             continue
 
-        for entry in feed.entries[:MAX_ENTRIES_PER_FEED]:
+        for entry in entries[:MAX_ENTRIES_PER_FEED]:
             link = (getattr(entry, "link", "") or "").strip()
             title = clean_html(getattr(entry, "title", "") or "")
             if not link or not title or link in seen_urls:
