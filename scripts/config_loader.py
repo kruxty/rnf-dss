@@ -15,7 +15,6 @@ DEFAULTS = {
     "gemini_model": "gemini-3.6-flash",
     "enabled_sources": [],
     "keywords": ["Renfe", "AVE", "Cercanías", "Adif", "Ferrocarril"],
-    "max_news_per_report": 40,
     "pages_url": "",
     "email_subject": "[DOSSIER PRESIDENCIA RENFE]",
     "email_enabled": True,

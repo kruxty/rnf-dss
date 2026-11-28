@@ -13,7 +13,7 @@ MODELOS_FALLBACK = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
 ]
-BATCH_SIZE = 12
+BATCH_SIZE = 10
 COLORES = ("ROJO", "AMARILLO", "VERDE")
 
 PALABRAS_ROJO = [
@@ -58,9 +58,6 @@ Para CADA noticia devuelve un objeto JSON con EXACTAMENTE estos campos:
 - "grupo": identificador corto y estable del hecho informativo en español (2-5 palabras, sin fechas ni medios). Las noticias sobre el MISMO hecho informativo deben compartir exactamente el mismo "grupo".
 - "ambito": "NACIONAL" o "INTERNACIONAL".
 - "resumen_ejecutivo": párrafo objetivo de 3-5 líneas explicando qué ha ocurrido y por qué importa para Renfe. No inventes datos ni hagas inferencias no respaldadas por la fuente.
-- "impacto_reputacional": 1 frase.
-- "impacto_operativo": 1 frase.
-- "impacto_politico": 1 frase.
 
 Responde ÚNICAMENTE con un array JSON válido, sin texto adicional ni markdown.
 
@@ -102,9 +99,6 @@ def _fallback_one(item):
             "grupo": " ".join(item.get("titulo", "").lower().split()[:5]),
             "ambito": "INTERNACIONAL" if item.get("medio") in MEDIOS_INTERNACIONALES else "NACIONAL",
             "resumen_ejecutivo": resumen[:400],
-            "impacto_reputacional": "Valoración automática pendiente de revisión.",
-            "impacto_operativo": "Valoración automática pendiente de revisión.",
-            "impacto_politico": "Valoración automática pendiente de revisión.",
         }
     )
     return item
@@ -117,10 +111,15 @@ def _gemini_call(prompt, api_key, model):
     )
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 8192},
+        "generationConfig": {
+            "temperature": 0.2,
+            "maxOutputTokens": 16384,
+            "responseMimeType": "application/json",
+        },
     }
     resp = requests.post(url, json=body, timeout=120)
-    resp.raise_for_status()
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
     data = resp.json()
     return data["candidates"][0]["content"]["parts"][0]["text"]
 
@@ -169,9 +168,6 @@ def _apply_result(item, result):
             "ambito": ambito if ambito in ("NACIONAL", "INTERNACIONAL") else "NACIONAL",
             "resumen_ejecutivo": str(result.get("resumen_ejecutivo", "")).strip()
             or item.get("resumen", "")[:400],
-            "impacto_reputacional": str(result.get("impacto_reputacional", "")).strip(),
-            "impacto_operativo": str(result.get("impacto_operativo", "")).strip(),
-            "impacto_politico": str(result.get("impacto_politico", "")).strip(),
         }
     )
     return True
@@ -203,12 +199,19 @@ def classify(items, settings, log=print):
             for n, it in enumerate(batch)
         )
         prompt = PROMPT_TEMPLATE.replace("{noticias}", noticias_txt)
-        try:
-            raw = _gemini_call(prompt, api_key, modelo)
-            results = {int(r["id"]): r for r in _parse_json_array(raw) if "id" in r}
-        except Exception as exc:
-            log(f"  [classifier] Gemini falló en lote {start // BATCH_SIZE + 1}: {exc}")
-            results = {}
+        results = {}
+        for intento, mod in enumerate([modelo] + [m for m in modelos if m != modelo]):
+            try:
+                raw = _gemini_call(prompt, api_key, mod)
+                results = {int(r["id"]): r for r in _parse_json_array(raw) if "id" in r}
+                break
+            except Exception as exc:
+                log(
+                    f"  [classifier] Lote {start // BATCH_SIZE + 1} con {mod}: {exc}"
+                    + ("; reintentando con otro modelo…" if intento == 0 else "")
+                )
+        if not results:
+            log(f"  [classifier] Lote {start // BATCH_SIZE + 1}: fallback heurístico.")
 
         for n, it in enumerate(batch):
             if n in results and _apply_result(it, results[n]):

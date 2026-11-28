@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dossier Ejecutivo de Medios · Presidencia RENFE · {{ meta.created }}</title>
+<title>Hot Top News Renfe · Dirección Gabinete de Presidencia · {{ meta.created }}</title>
 <style>
   :root{
     --navy:#5e2a7a; --navy-soft:#7d3ba4; --ink:#2b2f36; --muted:#6b7280;
@@ -15,7 +15,7 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
        font-size:15px; line-height:1.55;}
-  .page{max-width:920px; margin:0 auto; padding:48px 40px 64px;}
+  .page{max-width:1200px; margin:0 auto; padding:48px 40px 64px;}
 
   /* ---------- Portada ---------- */
   .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
@@ -23,7 +23,7 @@
   .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
              color:var(--muted); text-transform:uppercase; margin-top:6px;}
   .titulo-doc{margin-top:34px;}
-  .titulo-doc h1{font-size:26px; color:var(--navy); font-weight:normal; letter-spacing:1px;}
+  .titulo-doc h1{font-size:28px; color:var(--navy); font-weight:normal; letter-spacing:2px;}
   .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
                  font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
   .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
@@ -35,7 +35,13 @@
               padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
   .disclaimer p{margin-bottom:6px;}
 
-  /* ---------- Resumen ejecutivo ---------- */
+  /* ---------- Código de clasificación ---------- */
+  .codigo{display:flex; gap:18px; flex-wrap:wrap; margin-top:22px;
+          font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  .codigo span{display:flex; align-items:center; gap:8px;}
+  .codigo b{letter-spacing:1px;}
+
+  /* ---------- Resumen ejecutivo (KPIs) ---------- */
   .seccion{margin-top:42px;}
   .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
                 text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
@@ -48,14 +54,36 @@
   .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
   .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
 
-  /* ---------- Índice ---------- */
-  table.indice{width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
-  table.indice th{text-align:left; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
-                  color:var(--muted); border-bottom:2px solid var(--navy); padding:8px 10px;}
-  table.indice td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top;}
-  table.indice a{color:var(--navy-soft); text-decoration:none;}
-  table.indice a:hover{text-decoration:underline;}
-  .dot{display:inline-block; width:10px; height:10px; border-radius:50%;}
+  /* ---------- Resumen ejecutivo inicial (top asuntos) ---------- */
+  .top-asuntos{list-style:none;}
+  .top-asuntos li{border:1px solid var(--line); border-left:4px solid var(--navy);
+                  padding:12px 18px; margin-bottom:10px;}
+  .top-asuntos li.ROJO{border-left-color:var(--rojo);}
+  .top-asuntos li.AMARILLO{border-left-color:var(--amarillo);}
+  .top-asuntos li.VERDE{border-left-color:var(--verde);}
+  .top-asuntos .t{font-weight:bold; font-size:15px;}
+  .top-asuntos .m{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px;
+                  color:var(--muted); margin-top:4px;}
+  .top-asuntos a{color:var(--ink); text-decoration:none;}
+  .top-asuntos a:hover{color:var(--navy-soft);}
+
+  /* ---------- Layout con índice lateral ---------- */
+  .layout{display:flex; gap:36px; align-items:flex-start; margin-top:42px;}
+  .indice-lateral{width:280px; flex:none; position:sticky; top:24px; align-self:flex-start;}
+  .indice-lateral h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                     text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                     padding-bottom:8px; margin-bottom:12px;}
+  .indice-lateral ol{list-style:none; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .indice-lateral li{padding:6px 0; border-bottom:1px dotted var(--line);
+                     display:flex; gap:8px; align-items:baseline;}
+  .indice-lateral a{color:var(--navy-soft); text-decoration:none; line-height:1.35;}
+  .indice-lateral a:hover{text-decoration:underline;}
+  .contenido{flex:1; min-width:0;}
+  .contenido > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                  text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                  padding-bottom:8px; margin-bottom:18px;}
+
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:none;}
   .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
 
   /* ---------- Fichas ---------- */
@@ -67,17 +95,24 @@
   .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
   .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
   .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .versiones{font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);
+             margin-top:10px; line-height:1.6;}
+  .versiones b{color:var(--navy); letter-spacing:1px; text-transform:uppercase; font-size:10.5px;}
+  .versiones a{color:var(--navy-soft); text-decoration:none;}
+  .versiones a:hover{text-decoration:underline;}
+  .versiones .sep{color:var(--line); margin:0 6px;}
   .ficha-body{padding:16px 20px;}
-  .ficha-body h5{font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px; letter-spacing:2px;
-                 text-transform:uppercase; color:var(--muted); margin:12px 0 4px;}
-  .ficha-body h5:first-child{margin-top:0;}
   .ficha-body p{font-size:14px;}
-  .impactos{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
-  .impacto{flex:1; min-width:200px; background:var(--bg-soft); padding:10px 14px; font-size:13px;}
-  .impacto b{display:block; font-family:'Segoe UI',Arial,sans-serif; font-size:10px;
-             letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
-  .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
-  .enlace a{color:var(--navy-soft); word-break:break-all;}
+
+  /* ---------- Internacional ---------- */
+  .intl{border:1px solid var(--line); margin-bottom:14px; padding:12px 18px; page-break-inside:avoid;}
+  .intl h4{font-size:15px;}
+  .intl h4 a{color:var(--ink); text-decoration:none;}
+  .intl h4 a:hover{color:var(--navy-soft); text-decoration:underline;}
+  .intl .i-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted);
+                margin:4px 0 8px;}
+  .intl p{font-size:13.5px;}
+
   .resumen-jornada{border:1px solid var(--line); border-left:4px solid var(--navy);
                    background:var(--bg-soft); padding:18px 22px; font-size:14.5px;
                    font-style:italic; line-height:1.7;}
@@ -94,6 +129,12 @@
   @media print{
     .page{padding:0; max-width:none;}
     .ficha{page-break-inside:avoid;}
+    .indice-lateral{position:static; width:100%;}
+    .layout{display:block;}
+  }
+  @media (max-width: 900px){
+    .layout{display:block;}
+    .indice-lateral{position:static; width:100%; margin-bottom:28px;}
   }
   @media (max-width: 720px){
     .page{padding:24px 16px 40px;}
@@ -102,11 +143,7 @@
     .badge-tipo{display:block; width:fit-content; margin:8px 0 0;}
     .resumen-grid{flex-direction:column;}
     .kpi{min-width:0;}
-    .impactos{flex-direction:column;}
-    .impacto{min-width:0;}
     .anexo-lista{columns:1;}
-    table.indice{font-size:11.5px;}
-    table.indice th:nth-child(3), table.indice td:nth-child(3){width:auto;}
     .ficha-head h4{font-size:14.5px;}
     footer{flex-direction:column; gap:4px;}
   }
@@ -120,13 +157,17 @@
     <div class="marca">RENFE</div>
     <div class="marca-sub">Presidencia</div>
     <div class="titulo-doc">
-      <h1>Dossier Ejecutivo de Medios<span class="badge-tipo">{{ meta.tipo }}</span></h1>
-      <h2>Presidencia · Gabinete de Comunicación</h2>
+      <h1>Hot Top News Renfe<span class="badge-tipo">{{ meta.tipo }}</span></h1>
+      <h2>Dirección Gabinete de Presidencia</h2>
     </div>
     <div class="meta-line">
       Fecha: <strong>{{ meta.created.split(' ')[0] }}</strong> &nbsp;·&nbsp;
-      Hora: <strong>{{ meta.created.split(' ')[1] }}</strong> &nbsp;·&nbsp;
-      Periodo analizado: <strong>{{ meta.date_from }}</strong> — <strong>{{ meta.date_to }}</strong>
+      Hora: <strong>{{ meta.created.split(' ')[1] }}</strong>
+    </div>
+    <div class="codigo">
+      <span><span class="dot ROJO"></span><b>ROJO:</b> Crítica</span>
+      <span><span class="dot AMARILLO"></span><b>ÁMBAR:</b> Relevante</span>
+      <span><span class="dot VERDE"></span><b>VERDE:</b> Positiva</span>
     </div>
     <div class="disclaimer">
       <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
@@ -137,89 +178,85 @@
     </div>
   </header>
 
-  <!-- ===================== RESUMEN EJECUTIVO ===================== -->
+  <!-- ===================== RESUMEN EJECUTIVO (KPIs) ===================== -->
   <section class="seccion">
     <h3>Resumen Ejecutivo</h3>
     <div class="resumen-grid">
-      <div class="kpi rojo"><div class="num">{{ counts.ROJO }}</div><div class="lbl">🔴 Atención prioritaria</div></div>
-      <div class="kpi amarillo"><div class="num">{{ counts.AMARILLO }}</div><div class="lbl">🟠 A seguir</div></div>
+      <div class="kpi rojo"><div class="num">{{ counts.ROJO }}</div><div class="lbl">🔴 Críticas</div></div>
+      <div class="kpi amarillo"><div class="num">{{ counts.AMARILLO }}</div><div class="lbl">🟠 Relevantes</div></div>
       <div class="kpi verde"><div class="num">{{ counts.VERDE }}</div><div class="lbl">🟢 Positivas</div></div>
       <div class="kpi total"><div class="num">{{ counts.TOTAL }}</div><div class="lbl">Total asuntos</div></div>
     </div>
   </section>
 
-  <!-- ===================== ÍNDICE ===================== -->
+  <!-- ===================== LO MÁS RELEVANTE ===================== -->
+  {% if top_asuntos %}
   <section class="seccion">
-    <h3>Índice</h3>
-    <table class="indice">
-      <thead>
-        <tr><th style="width:36px;">Color</th><th>Titular</th><th style="width:170px;">Medio</th></tr>
-      </thead>
-      <tbody>
-        {% for it in items %}
-        <tr>
-          <td><span class="dot {{ it.color }}" title="{{ it.color }}"></span></td>
-          <td><a href="#noticia-{{ it.idx }}">{{ it.titulo }}</a></td>
-          <td>{{ it.medio }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="3">No se han detectado noticias en el periodo analizado.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <h3>Lo más relevante de la jornada</h3>
+    <ul class="top-asuntos">
+      {% for it in top_asuntos %}
+      <li class="{{ it.color }}">
+        <div class="t"><a href="#noticia-{{ it.idx }}"><span class="dot {{ it.color }}"></span> {{ it.titulo }}</a></div>
+        <div class="m">{{ it.medio }}{% if it.num_fuentes > 1 %} · también en {{ it.num_fuentes - 1 }} medio(s) más{% endif %} · Prioridad {{ it.prioridad }}/100</div>
+      </li>
+      {% endfor %}
+    </ul>
   </section>
+  {% endif %}
 
-  <!-- ===================== FICHAS ===================== -->
-  <section class="seccion">
-    <h3>Análisis de Asuntos</h3>
-    {% for it in items %}
-    <article class="ficha" id="noticia-{{ it.idx }}">
-      <div class="ficha-head {{ it.color }}">
-        <h4><span class="dot {{ it.color }}"></span> {{ it.idx }}. {{ it.titulo }}</h4>
-        <div class="ficha-meta">
-          {{ it.medio }} · {{ it.fecha or meta.created }} ·
-          Prioridad <span class="prio">{{ it.prioridad }}/100</span>
-          {% if it.num_fuentes and it.num_fuentes > 1 %} · {{ it.num_fuentes }} fuentes{% endif %}
-        </div>
-      </div>
-      <div class="ficha-body">
-        <h5>Resumen Ejecutivo</h5>
-        <p>{{ it.resumen_ejecutivo }}</p>
-        <div class="impactos">
-          <div class="impacto"><b>Impacto Reputacional</b>{{ it.impacto_reputacional }}</div>
-          <div class="impacto"><b>Impacto Operativo</b>{{ it.impacto_operativo }}</div>
-          <div class="impacto"><b>Impacto Político</b>{{ it.impacto_politico }}</div>
-        </div>
-        <div class="enlace">
-          Fuente: <a href="{{ it.url }}">{{ it.medio }}</a>
-          {% if it.medios_extra %}
-          · También en:
-          {% for m in it.medios_extra %}<a href="{{ m.url }}">{{ m.medio }}</a>{{ ", " if not loop.last else "" }}{% endfor %}
+  <!-- ===================== ÍNDICE LATERAL + FICHAS ===================== -->
+  <div class="layout">
+    <aside class="indice-lateral">
+      <h3>Índice</h3>
+      <ol>
+        {% for it in items %}
+        <li><span class="dot {{ it.color }}"></span><a href="#noticia-{{ it.idx }}">{{ it.titulo }}</a></li>
+        {% endfor %}
+        {% if internacionales %}
+        <li><span class="dot" style="background:var(--navy);"></span><a href="#internacional">Noticias internacionales</a></li>
+        {% endif %}
+      </ol>
+    </aside>
+
+    <div class="contenido">
+      <h3>Análisis de Asuntos</h3>
+      {% for it in items %}
+      <article class="ficha" id="noticia-{{ it.idx }}">
+        <div class="ficha-head {{ it.color }}">
+          <h4><span class="dot {{ it.color }}"></span> {{ it.idx }}. {{ it.titulo }}</h4>
+          <div class="ficha-meta">
+            {{ it.medio }} · {{ it.fecha or meta.created }} ·
+            Prioridad <span class="prio">{{ it.prioridad }}/100</span>
+          </div>
+          {% if it.versiones %}
+          <div class="versiones">
+            <b>Versiones:</b>
+            {% for v in it.versiones %}<a href="{{ v.url }}" title="{{ v.titulo }}">{{ v.medio }}</a>{{ "<span class='sep'>·</span>" if not loop.last else "" }}{% endfor %}
+          </div>
           {% endif %}
         </div>
-      </div>
-    </article>
-    {% endfor %}
-  </section>
+        <div class="ficha-body">
+          <p>{{ it.resumen_ejecutivo }}</p>
+        </div>
+      </article>
+      {% else %}
+      <p>No se han detectado asuntos relevantes en el periodo analizado.</p>
+      {% endfor %}
+    </div>
+  </div>
 
   <!-- ===================== NOTICIAS INTERNACIONALES ===================== -->
   {% if internacionales %}
-  <section class="seccion">
+  <section class="seccion" id="internacional">
     <h3>Noticias Internacionales</h3>
     <p style="font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted); margin-bottom:14px;">
-      Asuntos de medios internacionales contrastados sobre Renfe o aspectos destacados del ferrocarril mundial.
+      Medios internacionales contrastados: Renfe, Ouigo, Iryo, Leo Express y el proyecto Aramain.
     </p>
     {% for it in internacionales %}
-    <article class="ficha" id="internacional-{{ it.idx }}">
-      <div class="ficha-head {{ it.color }}">
-        <h4><span class="dot {{ it.color }}"></span> {{ it.idx }}. {{ it.titulo }}</h4>
-        <div class="ficha-meta">{{ it.medio }} · {{ it.fecha or meta.created }} · Prioridad <span class="prio">{{ it.prioridad }}/100</span></div>
-      </div>
-      <div class="ficha-body">
-        <h5>Resumen Ejecutivo</h5>
-        <p>{{ it.resumen_ejecutivo }}</p>
-        <div class="enlace">Fuente: <a href="{{ it.url }}">{{ it.medio }}</a></div>
-      </div>
+    <article class="intl">
+      <h4><a href="{{ it.url }}">{{ it.idx }}. {{ it.titulo }}</a></h4>
+      <div class="i-meta">{{ it.medio }} · {{ it.fecha or meta.created }}</div>
+      <p>{{ it.resumen_ejecutivo }}</p>
     </article>
     {% endfor %}
   </section>
@@ -248,7 +285,7 @@
 
   <footer>
     <span>Generado automáticamente mediante IA.</span>
-    <span>Uso interno Presidencia RENFE.</span>
+    <span>Uso interno Dirección Gabinete de Presidencia RENFE.</span>
   </footer>
 </div>
 </body>

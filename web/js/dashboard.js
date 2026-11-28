@@ -549,7 +549,6 @@ function renderConfig(settings, status) {
   $("#cfg-email-enabled").checked = settings.email_enabled !== false;
 
   const filas = [
-    ["Máx. noticias por informe", settings.max_news_per_report ?? 40],
     ["Palabras clave", (settings.keywords || []).join(", ")],
     ["Modelo Gemini", settings.gemini_model || "gemini-3.6-flash"],
     ["Fuentes habilitadas",

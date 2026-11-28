@@ -55,12 +55,18 @@ def render_report(settings, meta, items, site_dir, log=print):
     enabled = settings.get("enabled_sources") or [s["nombre"] for s in sources]
     active_sources = [s for s in sources if s["nombre"] in enabled]
 
+    # Lo más relevante: los asuntos más repetidos en medios y con mayor prioridad.
+    top_asuntos = sorted(
+        nacionales, key=lambda i: (-int(i.get("num_fuentes", 1)), -int(i.get("prioridad", 0)))
+    )[:5]
+
     template = _env().get_template("dossier.html.j2")
     html = template.render(
         meta=meta,
         items=nacionales,
         internacionales=internacionales,
         resumen_jornada=meta.get("resumen_jornada", ""),
+        top_asuntos=top_asuntos,
         counts=counts,
         sources=active_sources,
         total_sources=len(active_sources),

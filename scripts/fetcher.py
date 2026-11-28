@@ -77,20 +77,54 @@ def _norm(text):
     return text.lower().strip()
 
 
+# Keywords ambiguas que solo cuentan si hay contexto ferroviario en el texto.
+# ("AVE" también es un club de fútbol portugués: Rio Ave.)
+PALABRAS_AMBIGUAS = {"ave"}
+CONTEXTO_FERROVIARIO = [
+    "tren", "trenes", "renfe", "ferrocarril", "adif", "alta velocidad",
+    "cercanías", "cercanias", "rodalies", "estación", "estacion", "viajeros",
+    "convoy", "ferroviario", "ferroviaria", "railway",
+    # términos de operación ferroviaria
+    "retraso", "retrasos", "billete", "billetes", "horario", "horarios",
+    "trayecto", "trayectos", "supresión", "suprimido", "suprimida",
+    "línea ferroviaria", "corredor", "intercity", "avlo", "alvia", "talgo",
+    "ave madrid", "ave barcelona", "ave sevilla", "ave málaga", "ave valencia",
+    # grandes rutas AVE frecuentes en titulares
+    "barcelona-madrid", "madrid-barcelona", "madrid-sevilla", "madrid-málaga",
+    "madrid-valencia", "madrid-barcelona", "madrid-bilbao", "madrid-a coruña",
+]
+
+# Consultas especiales de Google News para keywords ambiguas.
+GOOGLE_QUERY_ESPECIAL = {
+    "AVE": '"AVE" (tren OR renfe OR ferrocarril OR adif OR "alta velocidad")',
+}
+
+
 def build_keyword_patterns(keywords):
-    """Patrones con límite de palabra para evitar falsos positivos (p. ej. AVE/aves)."""
-    patterns = []
+    """Patrones con límite de palabra. Las ambiguas exigen contexto ferroviario."""
+    normales, ambiguos = [], []
     for kw in keywords:
         kw_n = _norm(kw)
         if not kw_n:
             continue
-        patterns.append(re.compile(r"(?<!\w)" + re.escape(kw_n) + r"(?!\w)"))
-    return patterns
+        p = re.compile(r"(?<!\w)" + re.escape(kw_n) + r"(?!\w)")
+        (ambiguos if kw_n in PALABRAS_AMBIGUAS else normales).append(p)
+    contexto = [
+        re.compile(r"(?<!\w)" + re.escape(t) + r"(?!\w)") for t in CONTEXTO_FERROVIARIO
+    ]
+    return normales, ambiguos, contexto
 
 
 def matches_keywords(text, patterns):
+    normales, ambiguos, contexto = patterns
     text_n = _norm(text)
-    return any(p.search(text_n) for p in patterns)
+    if any(p.search(text_n) for p in normales):
+        return True
+    if any(p.search(text_n) for p in ambiguos) and any(
+        p.search(text_n) for p in contexto
+    ):
+        return True
+    return False
 
 
 def _entry_id(link, title):
@@ -117,9 +151,11 @@ def fetch_all(settings, date_from, date_to, log=print):
         if s.get("google_query"):
             feeds.append((s["nombre"], s["categoria"], google_news_feed(s["google_query"]), scoped))
 
-    # Red de seguridad: una búsqueda de Google News por palabra clave.
+    # Red de seguridad: una búsqueda de Google News por palabra clave
+    # (con consulta especial para términos ambiguos como "AVE").
     for kw in keywords:
-        feeds.append((f"Google News · {kw}", "BUSCADOR", google_news_feed(f'"{kw}"'), True))
+        query = GOOGLE_QUERY_ESPECIAL.get(kw, f'"{kw}"')
+        feeds.append((f"Google News · {kw}", "BUSCADOR", google_news_feed(query), True))
 
     items = []
     seen_urls = set()
@@ -152,12 +188,18 @@ def fetch_all(settings, date_from, date_to, log=print):
             if not scoped and not matches_keywords(f"{title} {summary}", patterns):
                 continue
 
+            # En feeds de Google News, el medio real viene en la etiqueta <source>.
+            medio_real = nombre
+            src = getattr(entry, "source", None)
+            if "news.google." in feed_url and src and getattr(src, "title", None):
+                medio_real = src.title
+
             seen_urls.add(link)
             items.append(
                 {
                     "id": _entry_id(link, title),
                     "titulo": title,
-                    "medio": nombre,
+                    "medio": medio_real,
                     "categoria": categoria,
                     "url": link,
                     "fecha": dt.strftime("%Y-%m-%d %H:%M") if dt else "",
@@ -170,10 +212,6 @@ def fetch_all(settings, date_from, date_to, log=print):
         f"noticias en ventana: {len(items)}"
     )
     items.sort(key=lambda i: i.get("fecha") or "", reverse=True)
-    cap = int(settings.get("max_news_per_report", 40))
-    if len(items) > cap:
-        log(f"  [fetch] Recorte a {cap} noticias (de {len(items)}).")
-        items = items[:cap]
     return items
 
 

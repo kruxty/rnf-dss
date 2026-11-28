@@ -40,7 +40,7 @@ def _scheduled_datetime(now, scheduled_time):
 
 def agrupar_por_hecho(items):
     """Agrupa noticias del mismo hecho informativo: una ficha por asunto,
-    con la lista de medios que lo han publicado (cada uno con su enlace)."""
+    conservando todas las versiones (medio + enlace + titular original)."""
     grupos = {}
     for it in items:
         clave = fetcher._norm(it.get("grupo", ""))[:70] or fetcher._norm(
@@ -51,12 +51,30 @@ def agrupar_por_hecho(items):
     for miembros in grupos.values():
         miembros.sort(key=lambda i: -int(i.get("prioridad", 0)))
         rep = miembros[0]
-        rep["medios_extra"] = [
-            {"medio": m.get("medio", ""), "url": m.get("url", "")} for m in miembros[1:]
+        rep["versiones"] = [
+            {"medio": m.get("medio", ""), "url": m.get("url", ""), "titulo": m.get("titulo", "")}
+            for m in miembros
         ]
         rep["num_fuentes"] = len(miembros)
         resultado.append(rep)
     return resultado
+
+
+# La sección internacional no sigue el semáforo: solo Renfe, Ouigo, Iryo,
+# Leo Express y el proyecto Aramain.
+OPERADORES_INTL = ("renfe", "ouigo", "iryo", "leo express", "aramain")
+
+
+def es_internacional_relevante(it):
+    if it.get("ambito") != "INTERNACIONAL":
+        return True
+    texto = fetcher._norm(
+        " ".join(
+            [it.get("titulo", ""), it.get("resumen_ejecutivo", ""), it.get("resumen", "")]
+            + [v.get("titulo", "") for v in it.get("versiones", [])]
+        )
+    )
+    return any(op in texto for op in OPERADORES_INTL)
 
 
 def main():
@@ -110,6 +128,10 @@ def main():
         log("No quedan noticias relevantes tras el filtro de relevancia. Sin informe.")
         return 0
     items = agrupar_por_hecho(items)
+    antes = len(items)
+    items = [it for it in items if es_internacional_relevante(it)]
+    if len(items) < antes:
+        log(f"Internacional: {antes - len(items)} asuntos fuera de ámbito (Renfe/Ouigo/Iryo/Leo Express/Aramain) descartados.")
     log(f"Asuntos tras agrupar por hecho informativo: {len(items)}")
 
     orden = {"ROJO": 0, "AMARILLO": 1, "VERDE": 2}
