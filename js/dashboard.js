@@ -3,7 +3,7 @@
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-const DOT = { ROJO: "🔴", AMARILLO: "🟡", VERDE: "🟢" };
+const DOT = { ROJO: "🔴", AMARILLO: "🟠", VERDE: "🟢" };
 
 async function fetchJSON(url, fallback) {
   try {
@@ -177,9 +177,12 @@ $("#token-guardar").addEventListener("click", () => {
   localStorage.setItem(TOKEN_KEY, token);
   $("#token-input").value = "";
   $("#token-panel").classList.add("hidden");
-  if (PENDING_SAVE_FUENTES) {
-    PENDING_SAVE_FUENTES = false;
+  if (PENDING_ACTION === "fuentes") {
+    PENDING_ACTION = null;
     guardarFuentes(token);
+  } else if (PENDING_ACTION === "config") {
+    PENDING_ACTION = null;
+    guardarConfig(token);
   } else if (!RUNNING) {
     generarInforme(token);
   }
@@ -496,7 +499,7 @@ async function writeRepoFile(path, obj, sha, token) {
   if (!r.ok) throw new Error(`GitHub API respondió ${r.status} al guardar ${path}`);
 }
 
-let PENDING_SAVE_FUENTES = false;
+let PENDING_ACTION = null; // "fuentes" | "config" | null (acción tras guardar el token)
 
 async function guardarFuentes(token) {
   const hint = $("#fuentes-hint");
@@ -531,20 +534,24 @@ $("#fuentes-guardar").addEventListener("click", () => {
   if (token) {
     guardarFuentes(token);
   } else {
-    PENDING_SAVE_FUENTES = true;
+    PENDING_ACTION = "fuentes";
     showTokenPanel();
   }
 });
 
 /* ------------------------------ Configuración ------------------------------ */
 function renderConfig(settings, status) {
+  $("#cfg-hora").value =
+    settings.scheduled_time || (status && status.scheduled_time) || "07:05";
+  $("#cfg-email").value = settings.admin_email || "";
+  $("#cfg-asunto").value =
+    settings.email_subject || "DOSSIER PARA PRESIDENCIA DE RENFE";
+  $("#cfg-email-enabled").checked = settings.email_enabled !== false;
+
   const filas = [
-    ["Hora programada (Europe/Madrid)", settings.scheduled_time || (status && status.scheduled_time) || "07:05"],
-    ["Email administrador", settings.admin_email || "—"],
-    ["Asunto del correo", settings.email_subject || "[DOSSIER PRESIDENCIA RENFE]"],
-    ["Envío de correo", settings.email_enabled === false ? "Desactivado" : "Activado"],
     ["Máx. noticias por informe", settings.max_news_per_report ?? 40],
     ["Palabras clave", (settings.keywords || []).join(", ")],
+    ["Modelo Gemini", settings.gemini_model || "gemini-3.6-flash"],
     ["Fuentes habilitadas",
       (settings.enabled_sources && settings.enabled_sources.length)
         ? settings.enabled_sources.join(", ")
@@ -556,5 +563,42 @@ function renderConfig(settings, status) {
     .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`)
     .join("");
 }
+
+async function guardarConfig(token) {
+  const hint = $("#cfg-hint");
+  $("#cfg-guardar").disabled = true;
+  hint.textContent = "Guardando en el repositorio…";
+  try {
+    const st = await readRepoFile("config/settings.json", token);
+    const settings = st.obj || {};
+    settings.scheduled_time = $("#cfg-hora").value || "07:05";
+    settings.admin_email = $("#cfg-email").value.trim();
+    settings.email_subject =
+      $("#cfg-asunto").value.trim() || "DOSSIER PARA PRESIDENCIA DE RENFE";
+    settings.email_enabled = $("#cfg-email-enabled").checked;
+    await writeRepoFile("config/settings.json", settings, st.sha, token);
+    hint.textContent =
+      "Configuración guardada. Se aplicará en la próxima ejecución del informe.";
+  } catch (e) {
+    if (String(e.message).includes("401") || String(e.message).includes("403")) {
+      localStorage.removeItem(TOKEN_KEY);
+      hint.textContent = "Token no válido. Vuelva a pulsar Guardar e introdúzcalo de nuevo.";
+    } else {
+      hint.textContent = "Error al guardar: " + e.message;
+    }
+  } finally {
+    $("#cfg-guardar").disabled = false;
+  }
+}
+
+$("#cfg-guardar").addEventListener("click", () => {
+  const token = getToken();
+  if (token) {
+    guardarConfig(token);
+  } else {
+    PENDING_ACTION = "config";
+    showTokenPanel();
+  }
+});
 
 init();

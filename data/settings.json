@@ -1,5 +1,5 @@
 {
-  "scheduled_time": "07:05",
+  "scheduled_time": "07:30",
   "admin_email": "",
   "gemini_model": "gemini-3.6-flash",
   "enabled_sources": [],
@@ -21,6 +21,6 @@
   ],
   "max_news_per_report": 40,
   "pages_url": "https://kruxty.github.io/rnf-dss/",
-  "email_subject": "[DOSSIER PRESIDENCIA RENFE]",
+  "email_subject": "DOSSIER PARA PRESIDENCIA DE RENFE",
   "email_enabled": true
 }

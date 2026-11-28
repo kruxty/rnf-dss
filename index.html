@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel Administrativo · Dossier Presidencia RENFE</title>
-<link rel="stylesheet" href="css/dashboard.css?v=5">
+<link rel="stylesheet" href="css/dashboard.css?v=8">
 </head>
 <body>
 
@@ -78,15 +78,15 @@
     </div>
 
     <div class="cards resumen">
-      <div class="card mini rojo"><div class="card-label">🔴 Críticas (último)</div><div class="card-value" id="kpi-rojo">—</div></div>
-      <div class="card mini amarillo"><div class="card-label">🟡 Relevantes (último)</div><div class="card-value" id="kpi-amarillo">—</div></div>
+      <div class="card mini rojo"><div class="card-label">🔴 Atención prioritaria (último)</div><div class="card-value" id="kpi-rojo">—</div></div>
+      <div class="card mini amarillo"><div class="card-label">🟠 A seguir (último)</div><div class="card-value" id="kpi-amarillo">—</div></div>
       <div class="card mini verde"><div class="card-label">🟢 Positivas (último)</div><div class="card-value" id="kpi-verde">—</div></div>
     </div>
 
     <h2 class="section-title">Últimos informes</h2>
     <table class="table" id="tabla-recientes">
       <thead>
-        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟡</th><th>🟢</th><th>Total</th><th></th></tr>
+        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟠</th><th>🟢</th><th>Total</th><th></th></tr>
       </thead>
       <tbody></tbody>
     </table>
@@ -105,7 +105,7 @@
     </div>
     <table class="table" id="tabla-historico">
       <thead>
-        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟡</th><th>🟢</th><th>Total</th><th>HTML</th><th>PDF</th></tr>
+        <tr><th>Tipo</th><th>Creado</th><th>Periodo</th><th>🔴</th><th>🟠</th><th>🟢</th><th>Total</th><th>HTML</th><th>PDF</th></tr>
       </thead>
       <tbody></tbody>
     </table>
@@ -119,7 +119,7 @@
       <select id="buscar-color">
         <option value="">Todos los colores</option>
         <option value="ROJO">🔴 Rojo</option>
-        <option value="AMARILLO">🟡 Amarillo</option>
+        <option value="AMARILLO">🟠 Ámbar</option>
         <option value="VERDE">🟢 Verde</option>
       </select>
       <button class="btn-secondary" id="buscar-limpiar">Limpiar</button>
@@ -173,11 +173,35 @@
   <!-- ==================== CONFIGURACIÓN ==================== -->
   <section id="tab-config" class="tab-content">
     <h2 class="section-title">Configuración del sistema</h2>
+
+    <div class="config-form">
+      <div class="cfg-row">
+        <label for="cfg-hora">Hora programada (Europe/Madrid)</label>
+        <input type="time" id="cfg-hora" value="07:05">
+      </div>
+      <div class="cfg-row">
+        <label for="cfg-email">Email destino del dossier</label>
+        <input type="email" id="cfg-email" placeholder="presidencia@example.com">
+      </div>
+      <div class="cfg-row">
+        <label for="cfg-asunto">Asunto del correo</label>
+        <input type="text" id="cfg-asunto" placeholder="DOSSIER PARA PRESIDENCIA DE RENFE">
+      </div>
+      <div class="cfg-row cfg-check">
+        <input type="checkbox" id="cfg-email-enabled" checked>
+        <label for="cfg-email-enabled">Envío de correo activado</label>
+      </div>
+      <div class="cfg-actions">
+        <button class="btn-primary" id="cfg-guardar" type="button">Guardar configuración</button>
+        <span class="hint" id="cfg-hint">Los cambios se guardan en el repositorio y se aplican en la próxima ejecución.</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Valores actuales (solo lectura)</h2>
     <table class="table config" id="tabla-config"><tbody></tbody></table>
     <div class="config-note">
-      <p><strong>Solo el administrador puede cambiar la hora programada.</strong>
-      Para modificarla, edite el fichero <code>config/settings.json</code> del repositorio
-      (campo <code>scheduled_time</code>, formato <code>HH:MM</code>, hora de Madrid).</p>
+      <p>La hora programada, el email destino y el asunto se pueden editar arriba.
+      El resto de parámetros se editan en <code>config/settings.json</code> del repositorio.</p>
       <p><a id="link-settings" href="#" target="_blank" rel="noopener">✎ Editar settings.json en GitHub</a></p>
     </div>
   </section>
@@ -189,6 +213,6 @@
   <span id="footer-updated"></span>
 </footer>
 
-<script src="js/dashboard.js?v=5"></script>
+<script src="js/dashboard.js?v=8"></script>
 </body>
 </html>

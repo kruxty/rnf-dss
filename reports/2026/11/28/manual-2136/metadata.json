@@ -1,0 +1,191 @@
+{
+  "tipo": "MANUAL",
+  "created": "2026-11-28 21:36",
+  "date_from": "2026-11-28 07:30",
+  "date_to": "2026-11-28 21:36",
+  "resumen_jornada": "La jornada presenta un balance mediático marcadamente adverso y un tono predominantemente crítico, determinando la existencia de un riesgo reputacional alto para la compañía. Entre los asuntos de mayor importancia para Presidencia destacan los retrasos reportados en el AVE Barcelona-Madrid del 28 de noviembre y la pieza sobre Renfe y el reloj suizo en La Vanguardia, informaciones que afectan directamente a la percepción de puntualidad del servicio. A nivel corporativo, sobresale la licitación de Renfe Viajeros para la creación de una sociedad mercantil, recogida por Diario de Transporte. El entorno informativo de mayor prioridad nacional se completa con sucesos de gravedad ajenos a la entidad, como el ingreso en prisión por la muerte de una mujer en Bilbao y la detención de dos hombres por un apuñalamiento en Barcelona. Por tanto, la acción directiva debe focalizarse en contener el impacto negativo sobre la marca en el corredor de alta velocidad.",
+  "counts": {
+    "ROJO": 6,
+    "AMARILLO": 1,
+    "VERDE": 15,
+    "TOTAL": 22
+  },
+  "noticias": [
+    {
+      "titulo": "AVE Barcelona-Madrid hoy: retrasos del 28 nov. - La Vanguardia",
+      "medio": "Google News · AVE",
+      "fecha": "2026-11-28 21:00",
+      "color": "ROJO",
+      "prioridad": 88,
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUWh5ZmRRckNuUy1FdXExVTd0T3RLZXZiUzdwbGk3ZHNZSjMwQ1RFc0hLN21GTGZSdXJpaHpVSC0yeEhhWnNoYlZkTHJZTHdlWlFPUFN5elZHa2MwZ2pJaXEyaDhBbnEzRmgtZGhFd0pUZnBRV1E5dllRUjZZdGEyWFZPQzZNQQ?oc=5"
+    },
+    {
+      "titulo": "Ingresa en prisión el varón detenido en Bilbao por la muerte de su expareja - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-28 18:54",
+      "color": "ROJO",
+      "prioridad": 80,
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQczlVR1N1NnlsRTVYV05XbmFyRUwyVnpsYWZJQlVVTmU1bTVhd3pBQXlWcjNoYS1tWWxtQldPOFdoZU0zcEVBZzdUMjlGRlZnSDI4azkzajhfYjNXaUVvUjFpQnRYX0dEZkk0WkR0Wk5LeDFGelZHTDZNVi1BbU5vRncxLXRQelMwa19nSjRvbGZlanlEaWo4SVVzTXlTRHNyMDFZSndOSU1rRU5FM29ocEZZbUU1Q00?oc=5"
+    },
+    {
+      "titulo": "Renfe y el reloj suizo - La Vanguardia",
+      "medio": "Google News · Renfe",
+      "fecha": "2026-11-28 21:06",
+      "color": "ROJO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMFlGbGRkOVN0b2lQWTlWSWEzbjdyaUhXeXRJR0VFMzNISmJhZVFBTVRSQTJRY0tOdmhCeHdBc0R3bjRacC10WS1xcWNBU1g3RmE2aWRZYXRxZF9LNEo3OTk0RjhYQkxMeFlsWFhvUTBiRENBRlN6SExSc1RQUWNzTGhRVDDSAYoBQVVfeXFMTWh3VDl0RmRHSk1EejRrY3JrMjgxZ3lkZ0ctSE00YVJ6MEpFTWpiU0RVREV1VE5iUUFNUk9RcnJMOE9ZQVExZDViMnBlOVdNM1RKaEItRXl2aUcwX1Y5QWx5NW1Nakg4M2FOaFNLeFFzaU95ZTFMOXJZcFdhYzJfak15YmpDSUFpd0Rn?oc=5"
+    },
+    {
+      "titulo": "Un incendio en una vivienda de Alfafar obliga a desalojar a los vecinos y moviliza a tres dotaciones de bomberos - Levante-EMV",
+      "medio": "Levante-EMV",
+      "fecha": "2026-11-28 20:01",
+      "color": "ROJO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMVpadXBnSG9vSnRJa1BoOHpKMms3RFRPbDh1ODN4alRYaUx5clZ3b1FsSkdFMHBfdDBRajFKbHhoQUEyUG5IbUFDcGh4ZmptbmljdV8zcFJGSmFmWHlNVThvbUVEV01YUk5YY3ZvU2VhTHloTEU0Z1F2WVdxdnA3eER1bHFucFVQVXZGZjkxQ3ZNbWFwLU9Mazk5S180Tk81dU9zU9IBqgFBVV95cUxQSC00TlJqSll4WEhNZjBhMFo2bndPbHZfd2NMNUNRTUJ3YThTcXhoRDNiVGJVZXhQeEc3c0ZkbUs4Um9EYmRkcEdhTDBnX3UyaS1jajd2XzEwNC1wX0oyN0ltQmZxUWk3dXlvbE13dDQybHR2U3EzYUJvdjR6c2JZNC1TVFJQa3RsQ3RKNEFBVlpXeUU3d2lhUGhFUEk1SmlPTmJTNlNLQ0JsZw?oc=5"
+    },
+    {
+      "titulo": "Detenidos dos hombres por el apuñalamiento de un niño de 11 años en una pelea en Barcelona - La Provincia",
+      "medio": "La Provincia",
+      "fecha": "2026-11-28 19:49",
+      "color": "ROJO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORC1tbzhkUjVHWEllSF83X2pXTHR6RUd5N09UQWdnSjFjU2RlYi1ERXJqUWgxQXVPRXVuUmlFdjU0NDAyZEQxR2xWTGNLWjYtZFQ0VW5aS25qd2NYZmIteHhyWURwTVhfcU5jNGhna25yd1JXYWxUSF9zVWREOTlMMWZJWXBwcm9FTkFuTGZGU0FDdHdwMzV0NG9tdGthalZ0NWfSAacBQVVfeXFMUElCT0N4N0ZWSlBjLWJWRzNvbGd4Qk1vdjIwUWx0LVFxOHhlTmdKZVQ4N0hWb1VVZDB2VTltR0JkWUN6SllwWHdQR3d3elF0Y2ZqUzNrbDRsdW5ucFRCMTg1VTM4cy1qYmNoZ244UjgyRmhkck9qUDI1TFo5OExhbmlQVzRxUEZvb2hqX1h3RWhKRDJJcl95M09CLVZxZVl6d3NtcVk3REU?oc=5"
+    },
+    {
+      "titulo": "Una rigurosa sanción arruina el último sprint de Marc Márquez - El Correo",
+      "medio": "El Correo",
+      "fecha": "2026-11-28 19:45",
+      "color": "ROJO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNVBDeTR2S0g3QnRERUhYZ2EzVW5iamJGWUhaSHdjTkhjdVBmdUhYYm9wUDQ5WkdFWXRhVkNsSjFiZjNxLWQyQzRhTFN2SUJiQXRwRUtacVNmLXk1bWJGTHdFQkV4eks5UHlHLU45ZFB1ZTYxMzNJN25JYXBHaDlDbXc5RGhmV0lZUWNhR0dzZUYyc3RiRmpwZEdCU081Y2IwaE9Kd1pQMFBzY2tyZEU4WW01b09HQ0t5SWJNUHQtaldrbXQzLVZUaNIBzgFBVV95cUxNOWxHYlpreHdET3JsTzNIYThVaU9BSGNweUcxWDBNamRkVGJRS2VNZElHN3FLdzA5SWdWMXRiZHRNTzYxZTdnRmtrRzFNZUk4ZTRoN1lOOVpkWXktcWdZLURzU3RXVzBieG9keXVkVkJ2a3djYVZKeEtpeHFkYTJ0T2QzX2ZYdXBEYjJNYkJwakI1SUkyY1hSd1ZEZGlPMjNraGVWRXVTZWRCOENkYzhkRVUya2N4VGFQWnB6MG15MkVBTkwtV3Q5Vjdxa1JmQQ?oc=5"
+    },
+    {
+      "titulo": "Licitación por Renfe Viajeros Sociedad Mercantil Estatal S.A., para la creación de una sociedad mercantil. Fernando J. Cascales - Diario de Transporte",
+      "medio": "Google News · Renfe",
+      "fecha": "2026-11-28 20:47",
+      "color": "AMARILLO",
+      "prioridad": 72,
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOelVQYzh2bG5GWUtMQTJ5dWtMUFFCVjE4b2p2NW5uUDBvWVV6eklFdlR5dmxlT01sdnEtYUVUU0ZIWjAySVh0bTQ4enJDMzVzVWltMG9PQUVtWnJ6MFlDQXpnaGVrRlBXYmtiUUFiX2pFQUhQcG5ucnF2N2JIaFBWZmxFbmF5WUg1QXBONnNKb1dyUG1UM3pCRUVreERhUy0xLVBkQTQ2Y3hpUDdSX2YyNGFyVDBPZGhlRk5hTXFkX0hJZlBfT0VEblNJdlhJblEtLVVRQUdDVnBFLXltZlVrVFlhajZ1YWlIX2E2Z3VYQVFsX2p3c2IwS0g0OA?oc=5"
+    },
+    {
+      "titulo": "Mariano, titular en el Bernabéu - El Correo",
+      "medio": "El Correo",
+      "fecha": "2026-11-28 19:56",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUWNta3FmZVgzN3RyYjlsUXl0RHhsSWJzcGlUQzIxUnpZcGNIZUN2YjZrbVVxcFJvb3lFbU9JOVhndW83WEplaFY2T1N1WVlFRkN6LTIzalQwTllfRHJ4X0NJM05TbmNtQ2hBbE9OYnItUU1TSWhDcEhtRDJHWkxkNEx6djFqd9IBiwFBVV95cUxPS1lDbm5BNklQZE41U19NN0JWSFVQNEM2STZzYlUxejloY1RIWW9vZWNXTklqZDRzR1YxcUROUWpqcEFlc3Jka3lDVm9ZNWc5VzdOaUJxV2RRUmZDTy1xRTd5N2p1ZHg2ZnJZdkdibldCNFRCd01kcGZlWk9ncEk2UVMwZHM3ZDRRMGx3?oc=5"
+    },
+    {
+      "titulo": "Vial Norte: 25 años de la Córdoba que derribó la barrera del tren - El Día de Córdoba",
+      "medio": "Google News · Ferrocarril",
+      "fecha": "2026-11-28 19:53",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeElTcGdnOWQySGpMV01nSFpEdVladC1SUXp3aXQ2OC1jXzdfVkxQb3JzbnJ3cVZfRFZFQmhDaTBuTmNrMWRZcmx5dERNY2lBdXlyMXB3emdQYnRCcWtNUWh5MjBMalg4enNiYm5QNm5kbFRvQW1yYXFqMDZxcXhhZzVxbkVrcXRxNkHSAY8BQVVfeXFMTnBZM1I4a1NiOXFvTGtrd0FWVnFYandsRDg2SlY3blQ3cFhLT1J4N1ZBMjdwU1FhNjg2S2tzc2lsZGY3SzVwUjBDelNueU11eWVEMV9KaGI5UmUxbEl3U182elZjdmp6SlJ2VGlJY05rSWJickxDY3dQcktUMHdHWkhabVFiT3pzYXlvTWdlRTg?oc=5"
+    },
+    {
+      "titulo": "Una concentración recuerda a las víctimas dana 25 meses después con carteles con sus nombres en la Plaza de la Virgen - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-28 19:43",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPOHZFUkxoNjEzVGZ2cGNVUmlYTHNVZExBZ1ZFQWtWUkdoLTVCaUtyaVhLRy0zUVRXZDVyZ19wbnFxYmNHZzhEWFFYNUhMaWxGdWVTRk5iZXVQcUhkWDA5N2I5Sy0tRzVBMnhva0JrWFNWemY0R0luNUtkRVUwZHRRZ0hNcktmNUlwYWM3U2dXbFk4R2JPbHNPZnY0VnRRNHBJV05relFac0xNWXNsNTJlTkc4TFhNWkFZZjhubjhNN1dBakg0Q0hFaUpvLURGb3NmNnhLVVp4YjVlaVpVemZoa3ZiLUMxbnQyX0dKWU1KQm4?oc=5"
+    },
+    {
+      "titulo": "Marina Mercante eligió Cartagena como \"la única solución viable\" para el 'Med Emre' ante el riesgo de hundimiento y vertido masivo",
+      "medio": "elDiario.es",
+      "fecha": "2026-11-28 19:35",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://www.eldiario.es/murcia/sociedad/marina-mercante-eligio-cartagena-unica-solucion-viable-med-emre-riesgo-hundimiento-vertido-masivo_1_13701734.html"
+    },
+    {
+      "titulo": "Un terremoto de magnitud 5 sacude Los Ángeles - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-28 19:27",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRFUwTmdJQWxXQjk0djN2Tm9sQXdjbzRqWHRrZHZJQ2lKLUJNUzBON0NvRk9oZDl3U0ZNdEZEcEtWNThQYkRSVG1NelItdS1OY19CNElwa1ltT1ZHbnYwWnpCQmtrdVM3TDgyTVpFSTNWdDMxdU1ab2J3VmVhZ1hMdHpZMjVDZlB5MUR0QVYyNmFMZkVUWERzZ0ZLOEtoT3lpNDZpUQ?oc=5"
+    },
+    {
+      "titulo": "Alcaraz y Jódar valen una final de Copa Davis - El Correo",
+      "medio": "El Correo",
+      "fecha": "2026-11-28 19:18",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMXkxWFhDN2NfTlkydFN0YWE4eFhkMHZteUJ2X2EwMXAtR2w0eHdlSlRJajY2XzJLcGhtWlV4eGhPOHQwWEFBRTd4ekNvd3hKaWdvMDI2Y052OV9CWHBJMzRqdi00UmpWTWlUYzdlLUpSbllPNzZwaV9haXhBSjJLNzlUU3piYmtfMTdpSDFLZ3hidjY3ZGpEcnhCSmlMQktEQjNXc1JEQU1yOHYwczBabTVn0gG3AUFVX3lxTE9hM3E0SU40aTZLWDR4cjFUcGhENkVOb1dRQ1pxTGprWTNmVnNUR2Zaazc3S2psR0VvelJybTZmTk1OQ3JHOUZOZ01yQkc0TVB5WUJMVURhbi1ETGE2REY5WEQ1LTYzWWxHeHFvWjZWNmlPRFNVcmtKQXI5a1VLRVZlMXNlQ25SVnBvZFNOanlXWFdOaTBHVnd3SGtKVjl1VjdxWTZnTWZNamtfeFl1bkh0cWhJV0ZrRQ?oc=5"
+    },
+    {
+      "titulo": "La viñeta de Ramón - Las Provincias",
+      "medio": "Las Provincias",
+      "fecha": "2026-11-28 19:15",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQW4wOURHaG55NzJjQXFNQUFDeEwxSVdiS0dRa3Flcm5HZ0Ewa3FCTTA0c0JlNkVYMTNBeTBlVDNfaldvNGtCTEk1UTJpRU1mUU04SHR5alRaZEZhZU16RjZUYXVPaUtab2xFZEZtT2RtWFBlUTBEeUdMQ3gzaURVemdQVmjSAYoBQVVfeXFMTU5hWUUweWdCMkxQM0JUMEg4RTNGY0NHMkRIdTFKbE9ZbEp6VFlHM0RCTEhGQU5xRk5Fc3BwWnNyLWJHSVdaS09WRVR6YURGRm9jYjZDZ3BIMjBKQUl3bF9Qc2l6MkVjcGQ2QmhvZVlVdFB3aTROTDZaRG94OWpxWm5NUnloZGVQVWNn?oc=5"
+    },
+    {
+      "titulo": "Colau votará mañana en Barcelona e Irene Montero en Galapagar - Servimedia",
+      "medio": "Servimedia",
+      "fecha": "2026-11-28 19:11",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaVRaZS1TRHFQVzhGWi1IY2RFTkxWQU4tUkxXQk9xT1RZOWFJZUd0enQ4TDZwTjdvT2pqOE9uNTVWTlp1OUx4clV6V3l1eEdhSkRHMW82Z2M4czNXVVdsWWFZVFQ1dUU1Sm40dFNOWlFRZldHcWpiUUlITXJGSTdfcjhvRFhsT2FMX1NLMHBIdHlsTE5KNThrWlIzTTc5VWRNNkh3?oc=5"
+    },
+    {
+      "titulo": "La pista de hielo abre las puertas de la Navidad en Valencia - Las Provincias",
+      "medio": "Las Provincias",
+      "fecha": "2026-11-28 19:07",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNLWJRdGFzSkUxNllJZW5kZEhBWXphMUZPdjk1bVk5RTN4bHBnbkxhZUd0Zzd2Q2l2Q1dwWGdnTDg5SkZ4SDdKdjYwZnFVd25sNXRUZ1BNUVFZWTlkV3R1TGlKbGdOeWI4am1SRFBYZEpZVzRCOFEzdGwxQk1DUlZVdklOWmNELW9jSXpKekRWaWZiOTU5WkQ4RThOVzlSTlNXN0JUSlBvNHF0X29uU0HSAbMBQVVfeXFMUHpucnNqR0dFXzFqMTZ4cDRiU1ROV1BHRVNaLUVZQ09XMkUtTnRMRlUtTVJ2VEowZWZmTjdGZEQ1UnVLSXV0cnd5OXZiTDZ2S3NjZE1FTFhtZ3dKR0ktRkdpbU5MWnE0ZDFfYTBZUmdPbjJkUGV0d0Vob3M1MGdYcWVJWk51VnVpSUlReHZPX2R4b1dlUnI5UXdsZnpzS0NYUzRDdlZOa2o3cXhLUEt5VzNONmM?oc=5"
+    },
+    {
+      "titulo": "La jueza decreta prisión provisional para el asesino de Biansi Nadieska - El Correo",
+      "medio": "El Correo",
+      "fecha": "2026-11-28 19:00",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNExsOGpEWWt0djNZeEtUTTR5bkc2Q3pDeGdRcUZIcGdYT1dRVXZkX3pYUHVaMFloVmcwdkE3T2V4NHAyMUJITEpRZmNULVF1ZUEyZzJRdk5mcnQyYUd1ZEJRMWJGcUZHcGVwSzlPY1ZjMDA1VjZ1SVYtUlpzLWQ0d2lvLXJCaFNoWjlkT1NXQWVTMnZvS3JCSzVqbXR6N0E0cVRHVUF6WnY1d25OWGlRRkJXSdIBuAFBVV95cUxPZmowb2lWYmJEZGxxRzRMbkNwcjZJSDRZSlJUSGJHTVN4RXUyTFo0M19VMlB0WVBSbHRzVXB1NXhWdlJaZWhuYnRzcEZUNklYTU1yaklXenlTNS1RcEVXVzM5OFlscmtCUGNneFBwNF9RaUNlWHdKM29sS1hZS2pVdWJIV1pKMGxENEpWMjlyQlFQVU03TGlYbzJ6YTc0T0twUVA5Sl8wNlptcHJEYXNsemx1cXd2SjBp?oc=5"
+    },
+    {
+      "titulo": "Nico Terol recuerda el Mundial que luchó con Marc Márquez: \"Iba al límite donde yo me lo pensaba dos veces\" - Levante-EMV",
+      "medio": "Levante-EMV",
+      "fecha": "2026-11-28 19:00",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPenY1X3lNWFpwTHY5RHhSUjZMS3JZaXhlLTF1WFVDMTN4Qkp6Z2d5Q0lRdnkxb1U0RFItYzJlWGRTVkdLaUVOQXBoOGIwT1JocG1QaHI3cWN4MXlnZUpNZnYxY0NtZHVaamQxRkN1ZDUwUGE0ZWs5QUFQNTFUY243LUY3MXBXb2dzV1I3MjNTZlE2STlzUWpTRzU3S1HSAaIBQVVfeXFMT180RWNickdTUUVKZlQyWUU2a3pxQlp0c2hrU3pSc1RVUlAwdmw3YXpIVjloR1FKMVB4cWlnR3ZIby1tTGxlLWswUnEyY1dWWW4zaTRfVS02cFlHYTNsNmREcGp1OTdGTjZ1ZDZORUhIalUwSXl3LUVBRjF4T2Y0NUFoeGlnM3FCaENVWHVtclFJYWJCQlc3YUt0TjNBQmlNdEt3?oc=5"
+    },
+    {
+      "titulo": "Netanyahu ofrece a Eisenkot cederle el primer lugar en un gobierno con primer ministro rotatorio - Europa Press",
+      "medio": "Europa Press",
+      "fecha": "2026-11-28 18:55",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPaTVQZGFDX1FsTXBLUFJlbmo0djBIcHNmZFVzOG56YWdjem8zdmVUcXFsSlEyeU1LRnQzYmMyTFZ6MzZlOGs2RG4tT0VUMWhEUWRTYkVOMWZPZXEwYlEzTVpnVjkxVnpON2ZzN2h1WE5saHppMTNrem82Snp2VnFLczYxdzkzMEY1WVVaRnowX1I5RU9LTzUzZ0d0YTMxSkg1dFNObzJVX2doV1RWYUhkelFXS0ItSkUySFBmbEduVjV3NDFqbE1hdlBXZUVhX3kxUEFMc1ZFTkdFQ3d1dG1Zd09SRWk?oc=5"
+    },
+    {
+      "titulo": "El precio del aceite de oliva virgen extra desde hoy 28 de noviembre en los supermercados: de Mercadona a Carrefour, Consum, Alcampo, Dia o Eroski - Las Provincias",
+      "medio": "Las Provincias",
+      "fecha": "2026-11-28 18:47",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcEk0Q1Jxb1NTVGRZSzVFNldwZmcxbXJEWEVDNHJlLWMwQmhtcXIxbFBNbDU1SjFOdDBoQUF2N0VhZ2FJZ29jczdhNUhFdUdPa1VZMWFxTjVpSnZVV0FBZHFIR2hpLWxib0ZpMnBkamI2MGlkLU5mQjF0aENUWHEyX1Jod0RoOUpkNm5wMllVSXlsand2RlFjOUdxMEVVUkx1Y29xY3FwcDdsQk3SAbABQVVfeXFMTXU0Z2NieHk1WTZvWjFubldMSDhkV21RaDZyalFBR0Vzczh2X0RiandZNVJpQnFmc2IwMHozcHd1dVNva3ZFeVowLVpmSk5LMmE1ZVpZOTVsNDZlVkR6LURLcEdjclJyX3Zlcjc2RHJZdUtxeFhKUk5NOWd2c0QwSVcwYUVxelh4WXF0R1gzNTZ3TlJOTEVUMW9sMHV1RU9CRnNENGFleGt0OXQ1TXBrdnE?oc=5"
+    },
+    {
+      "titulo": "Muere a los 38 años Bronson Reed, estrella de la WWE, por «complicaciones médicas» tras lesionarse en su última pelea - Las Provincias",
+      "medio": "Las Provincias",
+      "fecha": "2026-11-28 18:47",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaUNsSW8tdnBkdGVXbnl1bXo1N0hLVXExUWZfdXlXWTNRZEo4Q3hpOHVHdzhCZXNzbkswdF9xb2pjV1RfaTB3T0xDUjFXZzZNZzRXNWo4dWRTUlNKbno0UURlUmRUZVlYWW1yRTNiR1JoMVR0NGMwZ2k0UmlTa1E3aHo0R0p3R1VLazZ6LWdxbFVoRnRacEVvZ3RRUlZXa3ZpTTJzZm5mVkrSAa4BQVVfeXFMTWJDd3hJaEdpUW9YSEpnUzlLMnRpNF9GdXRhUFl4WFlSZjRDZU16UUJUakRkSHBBZkxsWHROWWtrd1RxRUNRaW1NbW9UTlZBYmdBMzFkc0h1RFVxZXZRYkd0SkJxcUwzWWhPelA5QTJieWZfcHNEVXJQbXNKM09iQW4zNG1kQVZFWk5kOFpUU1FNd3pFS1Y2OGdrVHdwQ0NjQXhQbXRiN0hEcDRnN1hR?oc=5"
+    },
+    {
+      "titulo": "El PP denuncia al síndic y al 'dos' del PSPV ante la Junta Electoral por difundir \"propaganda electoral\" y \"posibles sondeos encubiertos\" - Levante-EMV",
+      "medio": "Levante-EMV",
+      "fecha": "2026-11-28 18:45",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPT1RyUkxRZGZEeFF0VWR0SmdkbW1NSVl1bl9ZNW01NTlaZTVqTlNQaklwRE83Wk1yRFpJcWZoNk9IQnJVNENrMFRpUVRsWWtlTmhabm93NHlNcDlRSjVEOEJ4S0V1UmU5ZHB4SW8xSzFva0ZiUEFyNzk4QUt2R0toVGNMdjN0VHRaVjVxN0h5RmxONTBlRXh3TmxFWTBHeE9RWkIwbHVvMHZGLXfSAbABQVVfeXFMTm9ycTktYTFtRmFYUWZnblVGUWdLeldFNTVMOTNiMC1VMjJ0QmdrUTh0bUNDSi1nRmxRX01uRWZnb0tKSTEyRnpid0JRVS04c0ppR2JGQnI3RjIwd25zdHdzY19zblJsR1J0ejhqR2ViZ1JvX21kN0pSMm1HQjVPcWtxYkN5eHV4b1dienNuWEJjQ1JfOHZaX1RGb3d1SzlDUmRGNXNxc0tQV0hLa056ODI?oc=5"
+    }
+  ]
+}
