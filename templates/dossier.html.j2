@@ -6,7 +6,7 @@
 <title>Dossier Ejecutivo de Medios · Presidencia RENFE · {{ meta.created }}</title>
 <style>
   :root{
-    --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
+    --navy:#5e2a7a; --navy-soft:#7d3ba4; --ink:#2b2f36; --muted:#6b7280;
     --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
     --rojo:#c62828; --rojo-bg:#fdeaea;
     --amarillo:#d9930d; --amarillo-bg:#fdf3d8;
@@ -78,6 +78,9 @@
              letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
   .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
   .enlace a{color:var(--navy-soft); word-break:break-all;}
+  .resumen-jornada{border:1px solid var(--line); border-left:4px solid var(--navy);
+                   background:var(--bg-soft); padding:18px 22px; font-size:14.5px;
+                   font-style:italic; line-height:1.7;}
 
   /* ---------- Anexo ---------- */
   .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
@@ -127,9 +130,9 @@
     </div>
     <div class="disclaimer">
       <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
-      a partir de fuentes públicas disponibles en Internet.</p>
-      <p>La clasificación, priorización y resúmenes tienen carácter asistencial y no sustituyen
-      la revisión de las fuentes originales.</p>
+      a partir de fuentes públicas disponibles en Internet (medios contrastados).</p>
+      <p>La clasificación, priorización, agrupación y resúmenes tienen carácter asistencial y no
+      sustituyen la revisión de las fuentes originales, que se citan en cada asunto.</p>
       <p>Documento de uso interno.</p>
     </div>
   </header>
@@ -138,10 +141,10 @@
   <section class="seccion">
     <h3>Resumen Ejecutivo</h3>
     <div class="resumen-grid">
-      <div class="kpi rojo"><div class="num">{{ counts.ROJO }}</div><div class="lbl">Críticas</div></div>
-      <div class="kpi amarillo"><div class="num">{{ counts.AMARILLO }}</div><div class="lbl">Relevantes</div></div>
-      <div class="kpi verde"><div class="num">{{ counts.VERDE }}</div><div class="lbl">Positivas</div></div>
-      <div class="kpi total"><div class="num">{{ counts.TOTAL }}</div><div class="lbl">Total noticias</div></div>
+      <div class="kpi rojo"><div class="num">{{ counts.ROJO }}</div><div class="lbl">🔴 Atención prioritaria</div></div>
+      <div class="kpi amarillo"><div class="num">{{ counts.AMARILLO }}</div><div class="lbl">🟠 A seguir</div></div>
+      <div class="kpi verde"><div class="num">{{ counts.VERDE }}</div><div class="lbl">🟢 Positivas</div></div>
+      <div class="kpi total"><div class="num">{{ counts.TOTAL }}</div><div class="lbl">Total asuntos</div></div>
     </div>
   </section>
 
@@ -168,7 +171,7 @@
 
   <!-- ===================== FICHAS ===================== -->
   <section class="seccion">
-    <h3>Análisis de Noticias</h3>
+    <h3>Análisis de Asuntos</h3>
     {% for it in items %}
     <article class="ficha" id="noticia-{{ it.idx }}">
       <div class="ficha-head {{ it.color }}">
@@ -176,6 +179,7 @@
         <div class="ficha-meta">
           {{ it.medio }} · {{ it.fecha or meta.created }} ·
           Prioridad <span class="prio">{{ it.prioridad }}/100</span>
+          {% if it.num_fuentes and it.num_fuentes > 1 %} · {{ it.num_fuentes }} fuentes{% endif %}
         </div>
       </div>
       <div class="ficha-body">
@@ -186,11 +190,48 @@
           <div class="impacto"><b>Impacto Operativo</b>{{ it.impacto_operativo }}</div>
           <div class="impacto"><b>Impacto Político</b>{{ it.impacto_politico }}</div>
         </div>
-        <div class="enlace">Fuente original: <a href="{{ it.url }}">{{ it.url }}</a></div>
+        <div class="enlace">
+          Fuente: <a href="{{ it.url }}">{{ it.medio }}</a>
+          {% if it.medios_extra %}
+          · También en:
+          {% for m in it.medios_extra %}<a href="{{ m.url }}">{{ m.medio }}</a>{{ ", " if not loop.last else "" }}{% endfor %}
+          {% endif %}
+        </div>
       </div>
     </article>
     {% endfor %}
   </section>
+
+  <!-- ===================== NOTICIAS INTERNACIONALES ===================== -->
+  {% if internacionales %}
+  <section class="seccion">
+    <h3>Noticias Internacionales</h3>
+    <p style="font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted); margin-bottom:14px;">
+      Asuntos de medios internacionales contrastados sobre Renfe o aspectos destacados del ferrocarril mundial.
+    </p>
+    {% for it in internacionales %}
+    <article class="ficha" id="internacional-{{ it.idx }}">
+      <div class="ficha-head {{ it.color }}">
+        <h4><span class="dot {{ it.color }}"></span> {{ it.idx }}. {{ it.titulo }}</h4>
+        <div class="ficha-meta">{{ it.medio }} · {{ it.fecha or meta.created }} · Prioridad <span class="prio">{{ it.prioridad }}/100</span></div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>{{ it.resumen_ejecutivo }}</p>
+        <div class="enlace">Fuente: <a href="{{ it.url }}">{{ it.medio }}</a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- ===================== RESUMEN EJECUTIVO DE LA JORNADA ===================== -->
+  {% if resumen_jornada %}
+  <section class="seccion">
+    <h3>Resumen Ejecutivo de la Jornada</h3>
+    <div class="resumen-jornada">{{ resumen_jornada }}</div>
+  </section>
+  {% endif %}
 
   <!-- ===================== ANEXO I ===================== -->
   <section class="seccion">

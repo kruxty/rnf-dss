@@ -34,19 +34,30 @@ PALABRAS_VERDE = [
     "crece", "crecimiento", "alianza", "contrato", "modernización", "hidrógeno",
 ]
 
-PROMPT_TEMPLATE = """Eres el analista senior de medios de la Presidencia de Renfe.
-Analiza las siguientes noticias y clasifícalas.
+MEDIOS_INTERNACIONALES = {
+    "Railway Gazette", "International Railway Journal",
+    "Global Railway Review", "Railway-News", "RailTech",
+}
 
-CRITERIOS DE CLASIFICACIÓN:
-- ROJO: accidentes, investigaciones, crisis, ciberataques, descarrilamientos, huelgas, sanciones, incidentes graves.
-- AMARILLO: competencia, retrasos, infraestructuras, reclamaciones, regulación.
-- VERDE: innovación, resultados, premios, nuevos servicios, sostenibilidad, acuerdos.
+PROMPT_TEMPLATE = """Eres el analista senior de medios de la Presidencia de Renfe (agente "Hot Top News Renfe").
+Analiza las siguientes noticias y clasifícalas según el criterio editorial del dossier diario de Presidencia.
+
+RELEVANCIA (muy importante):
+- Marca "relevante": false si la noticia NO guarda relación con Renfe, el sector ferroviario o asuntos que puedan afectar a Renfe (p. ej. "ave" como animal, movilidad urbana no ferroviaria, deportes, contenido genérico sin vínculo ferroviario). Sé estricto: ante una duda razonable, marca false.
+
+SEMÁFORO:
+- ROJO (riesgo reputacional, operativo, institucional o económico relevante): accidentes y seguridad; incidencias relevantes; huelgas/conflictos laborales; críticas directas a Renfe o a su Presidencia; Rodalies/Cercanías de elevado impacto; puntualidad o fiabilidad; CNMC y cuestiones regulatorias; problemas con material rodante; crisis de atención al viajero; asuntos políticos con repercusión directa sobre Renfe.
+- AMBAR (asunto que requiere seguimiento): competencia (Iryo, Ouigo, etc.); Adif y Ministerio de Transportes; inversiones; nuevas licitaciones; liberalización; proyectos europeos; modificaciones del servicio; decisiones autonómicas con impacto ferroviario; sindicatos; contratos y fabricantes.
+- VERDE (información positiva u oportunidad de posicionamiento): crecimiento de viajeros; buenos resultados; nuevas conexiones; inversiones y nueva flota; innovación; accesibilidad; sostenibilidad; premios; internacionalización; acuerdos institucionales; iniciativas sociales.
 
 Para CADA noticia devuelve un objeto JSON con EXACTAMENTE estos campos:
 - "id": el id numérico de la noticia (sin comillas).
+- "relevante": true o false.
 - "color": "ROJO", "AMARILLO" o "VERDE".
-- "prioridad": entero entre 1 y 100 (100 = máxima relevancia para Presidencia).
-- "resumen_ejecutivo": 2-3 frases claras y directas, en español.
+- "prioridad": entero entre 1 y 100. Prioriza: seguridad ferroviaria, incidencias, puntualidad, fiabilidad, viajeros, Cercanías, Rodalies, Alta Velocidad, Larga Distancia, Adif, Ministerio de Transportes, competencia, CNMC, sindicatos, material rodante, fabricantes, inversiones, internacionalización, accesibilidad, innovación, sostenibilidad y reputación corporativa.
+- "grupo": identificador corto y estable del hecho informativo en español (2-5 palabras, sin fechas ni medios). Las noticias sobre el MISMO hecho informativo deben compartir exactamente el mismo "grupo".
+- "ambito": "NACIONAL" o "INTERNACIONAL".
+- "resumen_ejecutivo": párrafo objetivo de 3-5 líneas explicando qué ha ocurrido y por qué importa para Renfe. No inventes datos ni hagas inferencias no respaldadas por la fuente.
 - "impacto_reputacional": 1 frase.
 - "impacto_operativo": 1 frase.
 - "impacto_politico": 1 frase.
@@ -56,6 +67,16 @@ Responde ÚNICAMENTE con un array JSON válido, sin texto adicional ni markdown.
 NOTICIAS:
 {noticias}
 """
+
+PROMPT_RESUMEN_JORNADA = """Eres el analista senior de medios de la Presidencia de Renfe.
+Redacta el "Resumen ejecutivo de la jornada": un único párrafo de 5-8 líneas con el balance del día,
+destacando los 3-5 asuntos de mayor importancia para Presidencia, el tono predominante de la información
+y si existe o no riesgo reputacional alto. Sin listas, sin markdown, en español, en tono ejecutivo sobrio.
+No inventes datos: apóyate únicamente en estos asuntos (ya ordenados por prioridad):
+
+{asuntos}
+
+Responde ÚNICAMENTE con el párrafo, sin título ni texto adicional."""
 
 
 def _fallback_one(item):
@@ -77,6 +98,9 @@ def _fallback_one(item):
         {
             "color": color,
             "prioridad": prioridad,
+            "relevante": True,
+            "grupo": " ".join(item.get("titulo", "").lower().split()[:5]),
+            "ambito": "INTERNACIONAL" if item.get("medio") in MEDIOS_INTERNACIONALES else "NACIONAL",
             "resumen_ejecutivo": resumen[:400],
             "impacto_reputacional": "Valoración automática pendiente de revisión.",
             "impacto_operativo": "Valoración automática pendiente de revisión.",
@@ -134,10 +158,15 @@ def _apply_result(item, result):
         prioridad = max(1, min(100, int(result.get("prioridad", 50))))
     except (TypeError, ValueError):
         prioridad = 50
+    ambito = str(result.get("ambito", "")).upper().strip()
     item.update(
         {
             "color": color,
             "prioridad": prioridad,
+            "relevante": bool(result.get("relevante", True)),
+            "grupo": str(result.get("grupo", "")).strip()
+            or " ".join(item.get("titulo", "").lower().split()[:5]),
+            "ambito": ambito if ambito in ("NACIONAL", "INTERNACIONAL") else "NACIONAL",
             "resumen_ejecutivo": str(result.get("resumen_ejecutivo", "")).strip()
             or item.get("resumen", "")[:400],
             "impacto_reputacional": str(result.get("impacto_reputacional", "")).strip(),
@@ -186,5 +215,37 @@ def classify(items, settings, log=print):
                 continue
             _fallback_one(it)
 
-    log(f"  [classifier] {len(items)} noticias clasificadas.")
-    return items
+    relevantes = [it for it in items if it.get("relevante", True)]
+    log(
+        f"  [classifier] {len(items)} noticias clasificadas; "
+        f"{len(items) - len(relevantes)} descartadas por no ser ferroviarias."
+    )
+    return relevantes
+
+
+def resumen_jornada(items, settings, log=print):
+    """Genera el 'Resumen ejecutivo de la jornada' (párrafo final del dossier)."""
+    api_key = settings.get("gemini_api_key", "")
+    if not api_key or not items:
+        return ""
+    preferido = settings.get("gemini_model", "")
+    modelos = ([preferido] if preferido else []) + [
+        m for m in MODELOS_FALLBACK if m != preferido
+    ]
+    try:
+        modelo = _resolver_modelo("Responde solo: OK", api_key, modelos, log)
+        if not modelo:
+            return ""
+        asuntos = "\n".join(
+            f"- [{it.get('color')}] {it.get('titulo')} ({it.get('medio')})"
+            for it in items[:8]
+        )
+        raw = _gemini_call(
+            PROMPT_RESUMEN_JORNADA.replace("{asuntos}", asuntos), api_key, modelo
+        )
+        texto = raw.strip().strip('"')
+        log("  [classifier] Resumen ejecutivo de la jornada generado.")
+        return texto
+    except Exception as exc:
+        log(f"  [classifier] No se pudo generar el resumen de la jornada: {exc}")
+        return ""

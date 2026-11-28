@@ -25,14 +25,18 @@ def _env():
 
 def render_report(settings, meta, items, site_dir, log=print):
     """Genera index.html + metadata.json + dossier.pdf del informe y actualiza /latest."""
-    for idx, it in enumerate(items, start=1):
+    nacionales = [i for i in items if i.get("ambito") != "INTERNACIONAL"]
+    internacionales = [i for i in items if i.get("ambito") == "INTERNACIONAL"]
+    for idx, it in enumerate(nacionales, start=1):
+        it["idx"] = idx
+    for idx, it in enumerate(internacionales, start=1):
         it["idx"] = idx
 
     counts = {
-        "ROJO": sum(1 for i in items if i.get("color") == "ROJO"),
-        "AMARILLO": sum(1 for i in items if i.get("color") == "AMARILLO"),
-        "VERDE": sum(1 for i in items if i.get("color") == "VERDE"),
-        "TOTAL": len(items),
+        "ROJO": sum(1 for i in nacionales if i.get("color") == "ROJO"),
+        "AMARILLO": sum(1 for i in nacionales if i.get("color") == "AMARILLO"),
+        "VERDE": sum(1 for i in nacionales if i.get("color") == "VERDE"),
+        "TOTAL": len(nacionales),
     }
 
     created = datetime.strptime(meta["created"], "%Y-%m-%d %H:%M")
@@ -54,7 +58,9 @@ def render_report(settings, meta, items, site_dir, log=print):
     template = _env().get_template("dossier.html.j2")
     html = template.render(
         meta=meta,
-        items=items,
+        items=nacionales,
+        internacionales=internacionales,
+        resumen_jornada=meta.get("resumen_jornada", ""),
         counts=counts,
         sources=active_sources,
         total_sources=len(active_sources),

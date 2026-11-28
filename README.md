@@ -43,8 +43,8 @@ Genera: dossier **HTML ejecutivo**, **PDF** (WeasyPrint), **histórico** de info
 
 | Tipo | Disparo | Periodo |
 |---|---|---|
-| **PROGRAMADO** | Diario a la hora configurada (por defecto **07:05**, hora de Madrid) | Desde las 07:05 del día anterior hasta las 07:05 del día actual |
-| **MANUAL** | Botón del dashboard → *Run workflow* en Actions | Desde las 07:05 del día actual hasta la hora de ejecución |
+| **PROGRAMADO** | Diario a la hora configurada (por defecto **07:30**, hora de Madrid) | Desde las 07:30 del día anterior hasta las 07:30 del día actual |
+| **MANUAL** | Botón del dashboard → *Run workflow* en Actions | Desde las 07:30 del día actual hasta la hora de ejecución |
 
 > El informe manual **nunca repite** noticias ya incluidas en informes anteriores
 > (deduplicación persistente en `data/seen.json` de la rama `gh-pages`).
@@ -54,9 +54,9 @@ Metadatos de cada informe (`metadata.json`):
 ```json
 {
   "tipo": "PROGRAMADO",
-  "created": "2026-11-27 07:05",
-  "date_from": "2026-11-26 07:05",
-  "date_to": "2026-11-27 07:05"
+  "created": "2026-11-27 07:30",
+  "date_from": "2026-11-26 07:30",
+  "date_to": "2026-11-27 07:30"
 }
 ```
 
@@ -91,7 +91,7 @@ La rama `gh-pages` la crea automáticamente el primer workflow. La web quedará 
 
 ```json
 {
-  "scheduled_time": "07:05",
+  "scheduled_time": "07:30",
   "admin_email": "presidencia@example.com",
   "gemini_api_key": "",
   "enabled_sources": []

@@ -38,6 +38,27 @@ def _scheduled_datetime(now, scheduled_time):
     return now.replace(hour=hh, minute=mm, second=0, microsecond=0)
 
 
+def agrupar_por_hecho(items):
+    """Agrupa noticias del mismo hecho informativo: una ficha por asunto,
+    con la lista de medios que lo han publicado (cada uno con su enlace)."""
+    grupos = {}
+    for it in items:
+        clave = fetcher._norm(it.get("grupo", ""))[:70] or fetcher._norm(
+            it.get("titulo", "")
+        )[:70]
+        grupos.setdefault(clave, []).append(it)
+    resultado = []
+    for miembros in grupos.values():
+        miembros.sort(key=lambda i: -int(i.get("prioridad", 0)))
+        rep = miembros[0]
+        rep["medios_extra"] = [
+            {"medio": m.get("medio", ""), "url": m.get("url", "")} for m in miembros[1:]
+        ]
+        rep["num_fuentes"] = len(miembros)
+        resultado.append(rep)
+    return resultado
+
+
 def main():
     parser = argparse.ArgumentParser(description="Generador del Dossier Presidencia RENFE")
     parser.add_argument("--mode", choices=["scheduled", "manual"], default="scheduled")
@@ -85,6 +106,11 @@ def main():
 
     items = fetcher.dedupe(items)
     items = classifier.classify(items, settings, log)
+    if not items:
+        log("No quedan noticias relevantes tras el filtro de relevancia. Sin informe.")
+        return 0
+    items = agrupar_por_hecho(items)
+    log(f"Asuntos tras agrupar por hecho informativo: {len(items)}")
 
     orden = {"ROJO": 0, "AMARILLO": 1, "VERDE": 2}
     items.sort(key=lambda i: (orden.get(i.get("color", "VERDE"), 3), -int(i.get("prioridad", 0))))
@@ -95,6 +121,7 @@ def main():
         "date_from": date_from.strftime("%Y-%m-%d %H:%M"),
         "date_to": date_to.strftime("%Y-%m-%d %H:%M"),
     }
+    meta["resumen_jornada"] = classifier.resumen_jornada(items, settings, log)
 
     report = renderer.render_report(settings, meta, items, SITE_DIR, log)
     history.register_report(SITE_DIR, settings, meta, report, items, REPO_URL, log)

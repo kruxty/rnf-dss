@@ -4,22 +4,22 @@
 <body style="margin:0; padding:0; background:#f4f6f9; font-family:'Segoe UI',Arial,sans-serif;">
   <div style="max-width:640px; margin:0 auto; background:#ffffff; border:1px solid #d8dde6;">
 
-    <div style="background:#1b2a4a; padding:24px 32px;">
+    <div style="background:#5e2a7a; padding:24px 32px;">
       <div style="color:#ffffff; font-size:22px; letter-spacing:6px; font-weight:bold;">RENFE</div>
-      <div style="color:#b9c4d8; font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-top:4px;">
+      <div style="color:#d9c6e8; font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-top:4px;">
         Dossier Ejecutivo de Medios · Presidencia
       </div>
     </div>
 
     <div style="padding:28px 32px;">
       <p style="font-size:13px; color:#6b7280; margin:0 0 4px;">
-        Informe <strong style="color:#1b2a4a;">{{ meta.tipo }}</strong> · {{ meta.created }}
+        Informe <strong style="color:#5e2a7a;">{{ meta.tipo }}</strong> · {{ meta.created }}
       </p>
       <p style="font-size:12px; color:#6b7280; margin:0 0 20px;">
         Periodo analizado: {{ meta.date_from }} — {{ meta.date_to }}
       </p>
 
-      <h3 style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#1b2a4a;
+      <h3 style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#5e2a7a;
                  border-bottom:1px solid #d8dde6; padding-bottom:6px;">Resumen Ejecutivo</h3>
       <table style="width:100%; border-collapse:collapse; margin:12px 0 24px; font-size:13px;">
         <tr>
@@ -27,7 +27,7 @@
           <td style="text-align:right; font-weight:bold; color:#c62828;">{{ counts.ROJO }}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;">🟡 Relevantes</td>
+          <td style="padding:8px 0;">🟠 A seguir</td>
           <td style="text-align:right; font-weight:bold; color:#d9930d;">{{ counts.AMARILLO }}</td>
         </tr>
         <tr>
@@ -36,11 +36,11 @@
         </tr>
         <tr style="border-top:1px solid #d8dde6;">
           <td style="padding:8px 0;">📰 Total noticias</td>
-          <td style="text-align:right; font-weight:bold; color:#1b2a4a;">{{ counts.TOTAL }}</td>
+          <td style="text-align:right; font-weight:bold; color:#5e2a7a;">{{ counts.TOTAL }}</td>
         </tr>
       </table>
 
-      <h3 style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#1b2a4a;
+      <h3 style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#5e2a7a;
                  border-bottom:1px solid #d8dde6; padding-bottom:6px;">Top 5 Noticias</h3>
       <ol style="padding-left:20px; font-size:13px; color:#2b2f36;">
         {% for it in top5 %}
@@ -54,10 +54,18 @@
         {% endfor %}
       </ol>
 
+      {% if meta.resumen_jornada %}
+      <h3 style="font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#5e2a7a;
+                 border-bottom:1px solid #d8dde6; padding-bottom:6px;">Resumen Ejecutivo de la Jornada</h3>
+      <p style="font-size:13px; color:#2b2f36; font-style:italic; line-height:1.6;">
+        {{ meta.resumen_jornada }}
+      </p>
+      {% endif %}
+
       {% if dossier_url %}
       <div style="text-align:center; margin:28px 0 8px;">
         <a href="{{ dossier_url }}"
-           style="display:inline-block; background:#1b2a4a; color:#ffffff; text-decoration:none;
+           style="display:inline-block; background:#5e2a7a; color:#ffffff; text-decoration:none;
                   font-size:13px; letter-spacing:1px; padding:12px 32px;">
           Abrir Dossier HTML
         </a>

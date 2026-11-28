@@ -9,7 +9,7 @@ SETTINGS_PATH = os.path.join(ROOT_DIR, "config", "settings.json")
 SOURCES_PATH = os.path.join(ROOT_DIR, "config", "sources.json")
 
 DEFAULTS = {
-    "scheduled_time": "07:05",
+    "scheduled_time": "07:30",
     "admin_email": "",
     "gemini_api_key": "",
     "gemini_model": "gemini-3.6-flash",

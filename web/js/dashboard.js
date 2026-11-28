@@ -3,7 +3,7 @@
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-const DOT = { ROJO: "🔴", AMARILLO: "🟡", VERDE: "🟢" };
+const DOT = { ROJO: "🔴", AMARILLO: "🟠", VERDE: "🟢" };
 
 async function fetchJSON(url, fallback) {
   try {
