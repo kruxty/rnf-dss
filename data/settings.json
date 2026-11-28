@@ -16,10 +16,10 @@
     "Ouigo",
     "Iryo",
     "Ferrocarril",
-    "Transporte ferroviario",
-    "Movilidad"
+    "Feve",
+    "Tren",
+    "Transporte ferroviario"
   ],
-  "max_news_per_report": 40,
   "pages_url": "https://kruxty.github.io/rnf-dss/",
   "email_subject": "DOSSIER PARA PRESIDENCIA DE RENFE",
   "email_enabled": true
