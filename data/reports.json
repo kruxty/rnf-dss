@@ -1,5 +1,18 @@
 [
   {
+    "id": "manual-0047",
+    "tipo": "MANUAL",
+    "created": "2026-11-29 00:47",
+    "date_from": "2026-11-28 07:30",
+    "date_to": "2026-11-29 00:47",
+    "total": 12,
+    "rojo": 9,
+    "amarillo": 2,
+    "verde": 1,
+    "url_html": "reports/2026/11/29/manual-0047/index.html",
+    "url_pdf": "reports/2026/11/29/manual-0047/dossier.pdf"
+  },
+  {
     "id": "manual-0036",
     "tipo": "MANUAL",
     "created": "2026-11-29 00:36",
