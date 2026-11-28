@@ -97,7 +97,8 @@
   {
     "nombre": "Agencia EFE",
     "categoria": "AGENCIA",
-    "google_query": "site:efe.com Renfe OR ferrocarril"
+    "google_query": "site:efe.com Renfe OR ferrocarril",
+    "scoped": true
   },
   {
     "nombre": "Europa Press",
@@ -182,66 +183,79 @@
   {
     "nombre": "Vía Libre",
     "categoria": "FERROVIARIO",
-    "google_query": "site:vialibre-ffe.com"
+    "google_query": "site:vialibre-ffe.com",
+    "scoped": true
   },
   {
     "nombre": "Transporte XXI",
     "categoria": "FERROVIARIO",
-    "google_query": "site:transportexxi.com"
+    "google_query": "site:transportexxi.com",
+    "scoped": true
   },
   {
     "nombre": "Railway Gazette",
     "categoria": "FERROVIARIO",
-    "google_query": "site:railwaygazette.com"
+    "google_query": "site:railwaygazette.com",
+    "scoped": true
   },
   {
     "nombre": "International Railway Journal",
     "categoria": "FERROVIARIO",
-    "google_query": "site:railjournal.com"
+    "google_query": "site:railjournal.com",
+    "scoped": true
   },
   {
     "nombre": "Global Railway Review",
     "categoria": "FERROVIARIO",
-    "google_query": "site:globalrailwayreview.com"
+    "google_query": "site:globalrailwayreview.com",
+    "scoped": true
   },
   {
     "nombre": "Railway-News",
     "categoria": "FERROVIARIO",
-    "url": "https://railway-news.com/feed/"
+    "url": "https://railway-news.com/feed/",
+    "scoped": true
   },
   {
     "nombre": "RailTech",
     "categoria": "FERROVIARIO",
-    "google_query": "site:railtech.com"
+    "google_query": "site:railtech.com",
+    "scoped": true
   },
   {
     "nombre": "Renfe (corporativo)",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:renfe.com"
+    "google_query": "site:renfe.com",
+    "scoped": true
   },
   {
     "nombre": "ADIF",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:adif.es"
+    "google_query": "site:adif.es",
+    "scoped": true
   },
   {
     "nombre": "ADIF Alta Velocidad",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:adifaltavelocidad.es"
+    "google_query": "site:adifaltavelocidad.es",
+    "scoped": true
   },
   {
     "nombre": "Ministerio de Transportes",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:transportes.gob.es OR site:mitma.gob.es"
+    "google_query": "site:transportes.gob.es OR site:mitma.gob.es",
+    "scoped": true
   },
   {
     "nombre": "CNMC",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:cnmc.gob.es ferroviario OR Renfe"
+    "google_query": "site:cnmc.gob.es ferroviario OR Renfe",
+    "scoped": true
   },
   {
     "nombre": "ERA (Agencia Ferroviaria Europea)",
     "categoria": "INSTITUCIONAL",
-    "google_query": "site:era.europa.eu Spain"
+    "google_query": "site:era.europa.eu Spain",
+    "scoped": true
   }
 ]

@@ -2,16 +2,16 @@
   "scheduled_time": "07:30",
   "last_run": {
     "tipo": "MANUAL",
-    "created": "2026-11-28 21:36",
-    "total": 22,
-    "rojo": 6,
-    "amarillo": 1,
-    "verde": 15,
-    "url": "reports/2026/11/28/manual-2136/index.html"
+    "created": "2026-11-28 21:56",
+    "total": 13,
+    "rojo": 1,
+    "amarillo": 0,
+    "verde": 12,
+    "url": "reports/2026/11/28/manual-2156/index.html"
   },
   "next_run": "2026-11-29 07:30",
-  "total_reports": 6,
+  "total_reports": 7,
   "repo_url": "https://github.com/kruxty/rnf-dss",
   "pages_url": "https://kruxty.github.io/rnf-dss/",
-  "generated_at": "2026-11-28 21:42"
+  "generated_at": "2026-11-28 22:04"
 }

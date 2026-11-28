@@ -1,0 +1,119 @@
+{
+  "tipo": "MANUAL",
+  "created": "2026-11-28 21:56",
+  "date_from": "2026-11-28 07:30",
+  "date_to": "2026-11-28 21:56",
+  "resumen_jornada": "",
+  "counts": {
+    "ROJO": 1,
+    "AMARILLO": 0,
+    "VERDE": 12,
+    "TOTAL": 13
+  },
+  "noticias": [
+    {
+      "titulo": "Andalucía, desconectada por tren y sin fecha de apertura - Canal Sur",
+      "medio": "Google News · Alta Velocidad",
+      "fecha": "2026-11-28 15:06",
+      "color": "ROJO",
+      "prioridad": 95,
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRVVxQ0w2NHpFSEtGSzlPWlJIRkduTGVKZktVQ0xKd0tPR1JkZndMMm1rSVMxLTFtLXhUQ2ttYUxBSzdOOEJFNlJzdHVfMUhfc3QyTVhMVFgwY3ZuVnZ4cFBGR0ZXcWp1WXFTcV9xRGV6UjRuN3A0X1FqWEV0OUlzdXo2UEQxbnlubExWU25faEVPZFE2WE9Wc0paR0tJUURVa1E?oc=5"
+    },
+    {
+      "titulo": "El BMW iX3 alcanza 1.016 km, pero el récord tiene matices - www.movilidadelectrica.es",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-28 21:43",
+      "color": "VERDE",
+      "prioridad": 20,
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVWlmN3oyRHNhbU5BUmE5eHNKRkw3QXR1MzRXWlk4OUFyeWpqaU9ub2tOYmN3SUM0cUdPcVN5ZG1uYkUzVlVlc0x6VVBVS0tBd3ZPWEtlX1JheWN4NE53ZmtlX1o3eVZSY1c4SVBPMzhwYzdsRm9OMG9Zc1hpdUJjUnBSTUdIN0ZHekJkZFdDel95VGx3dU9ITE9IWWs3VUE?oc=5"
+    },
+    {
+      "titulo": "La primera promoción de viviendas junto a la intermodal de A Coruña ya empieza a ser una realidad - El Ideal Gallego",
+      "medio": "Google News · Ferrocarril",
+      "fecha": "2026-11-28 21:36",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPMTBlYkg3VmlGZHNvbUVPQTBCeHJtZFFJTEdsLXdFZmtUc0JTRGthSG9mRFRhM0VHRjdkcnFZdExqU3M5TzNuYWZkU29DQnhCWEExRDVTR0ZEODBadFMxRHdHczd0a0JqX1BfcXNKSEgzeGNQWFgyWmVJa0cwZTJfS25QelN0N1lRR2kyVUVYNkRBU2Q5S0FrQUZDX0JYaGRwWk81LTFEamd4aGs0NEdobDRFcHc2REo5dldmR2s5eWVqd181LU5Xak1waVBMZ0lkX3JCZFFpVmFSLXZrN1VwRlBIeThFTUx5UnVBVGFVZl9aQQ?oc=5"
+    },
+    {
+      "titulo": "Casi 100 personas reflexionan en Treviana entre pucheras ferroviarias - NueveCuatroUno",
+      "medio": "Google News · Ferrocarril",
+      "fecha": "2026-11-28 21:18",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcVJhMUJVRzNyaWZoUHNUeU1STW9LQUpiUlVwZzJ0X1N0eXBpa2RMeS1LY2F5ZFF2WTFDdDhKbUV1N0xCQVI5Vm1JYUpLdFFKaEdXMzAtZkhXTmIyY3hYcnZlWVBDbVQyZlgwMDRzXzZQbmM2bHE2ZWRlN1JqWldOSFNuMC1kQktKQkVxNTJ4VjdIdDJLM3RKSnN0eXRxeUpFMzNzejlvcDNteVJG?oc=5"
+    },
+    {
+      "titulo": "Nio ET5 Touring: el familiar de mayor tamaño debutará en diciembre - www.movilidadelectrica.es",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-28 21:15",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSGEtRTdCNTlYak9iYjVYcmlaZWthOEJlNmpTaEtEQnBaRWRRSU1sZUFFNGo0SFBvTnlSVS1oZ2ZobzR6alAtNU9LRm1PWFVTa0xyZkZ0c2dPRTJaNFJPUkdrYVV3dVpsd01xaWxVMUNnQXZ3RWs4bkQ1Q2VKWWdRMVBEN2twZUNnWnhXenpVWWtHejR5T1B3TVNmQ3FXdC1jNGsyYXZfWXpmY2dm?oc=5"
+    },
+    {
+      "titulo": "Gobernación del Magdalena fortalece capacidades de la Fuerza Pública y prioriza movilidad, tecnología y recompensas para combatir la criminalidad - Howl.Link",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-28 20:59",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9PTm1zZ1dqcldfV19laFdSejRUZFlrNFJwODl4MlRJcVpXeDdIaE0yY3gtQnFNQTJmdHAw?oc=5"
+    },
+    {
+      "titulo": "114 mesas, 80 policías y traslado para personas con movilidad reducida: así será el domingo electoral en Rivas - Diario de Rivas",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-28 20:52",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rTVEyWXo3RDRUbUtldU43SkVmZkdnSDlVMGV1dXBNZzRhTEVTLUZ4dk5qUmlSMFpmNHRiSXBhYUphSDk5eU1FOUJad0VMLXpZblJzN1FweURwVlNQNXR0Q3MtcllOQThINFc4bFczNVU2Zw?oc=5"
+    },
+    {
+      "titulo": "Automóviles chinos: por qué su diseño resulta tan familiar en Europa - www.movilidadelectrica.es",
+      "medio": "Google News · Movilidad",
+      "fecha": "2026-11-28 20:17",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWjRVb2NzalBqVkhUVlRMSlhlV0NuWkxTX0RwdmY3YzUxelZBTkFBbWRfTTN4eGpEdjVzQTdLa0pUSTV6SHhnaTRLMmR2elc4VVRCamNQcnl6MmY3UjZBYWVJM05SVlZSNDdwTzdUcXJSeG9uYm1vNTZQYXg2QTF4M0FzM19ETE5sdlhpY21rUnNJaFhlUWQ5OVNwbC1KWlBXZVBnZlk2TnZ3cF9LWVA0?oc=5"
+    },
+    {
+      "titulo": "El Museo del Ferrocarril se convertirá este mes de diciembre en ‘La Estación de la Navidad’ - Noticias para Municipios",
+      "medio": "Google News · Ferrocarril",
+      "fecha": "2026-11-28 17:00",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNTZFY3JnSFo0VzNOcERnSFRnVkcwZHpmTTJxeTZBRFNielpuY1hlczZQWHpPZWFqWlMtRVNxTzRmeGZfLTF4Q1NyNTNlZFpBUmhId0RSaEJFeWJpbnRDMS1tNW9IZElXRElxLWNBR3FNRmNPUVpkaFh5dWdZU0o3ZTZDSFJJNHJIVUFXM3U4NmFRZkRFa3VEb0Nfd3RqZkJM?oc=5"
+    },
+    {
+      "titulo": "La Plataforma de Feve vuelve a cortar el tráfico en León y reclama que la próxima legislatura sea la de los «compromisos serios» - León 24 Horas",
+      "medio": "Google News · Ferrocarril",
+      "fecha": "2026-11-28 16:50",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOTXBuYVBFcEhycFljTVhCeVNFZi1uekNITlk5c3Z6dlp1UmpYenN2YnluZUxTVk1DOHZVMjRnaF9EcjM5bjlMSkdoT0poQlc0aHFjZ2FacHpFVHJVYnN5MEx2ejQyOGFjRlM3UFpkNVRzaC1qM2t3R1g1VEZZMXY0MXFYbVVNZVdCYkVQYzFCanpkRWhPY3F5LU8tamdxRTNpR0ZtY3dmNm9GbDhpbjR5anZvc1lOWHNCNlZaVzBQa2JRZnlST2dia0NNS19SdXpRNjA1YmNnZUlVY0loM0xIVlNIcHN1ODhOcE9GQg?oc=5"
+    },
+    {
+      "titulo": "Arouca 0-0 Rio Ave: resultado, resumen y goles - Diario AS",
+      "medio": "Google News · AVE",
+      "fecha": "2026-11-28 16:37",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOENQVGdXN0ItSlNoNWlsLTJvVTJKdVE1XzA4Vk9JcU1EZ1JRcTRJWHhjZTFHQWYyS0NiWjIyd0poNGhNWV9WYjNSN3dnbkRlc0h4dl9vMy1aV3dTZjNTemxiQVYwRGtlc2dvTlcySWpqNWhoME5hM0VidGdUeEl6VUFpX0xNUDdUeGptTkxlOGdkWWs?oc=5"
+    },
+    {
+      "titulo": "Arouca 0-0 Rio Ave (28 de Nov., 2026) Estadísticas del equipo - ESPN Deportes",
+      "medio": "Google News · AVE",
+      "fecha": "2026-11-28 16:32",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaG13ZjdXZWdMYVdaWHlEekZ4X3AtdmJIOWl1bjQzVk04ZTFLVWczWmUyOW9NTGRvNTZXSjVRLW1kME9sdEpYNlg5UDI2Y1pjYUR0bTBMdGVFWHpkZnVWa3lfNzFOMTdROXpPbHJTai1CaFRZajh0SDlqT3VzNFVyaFVyTmU0WnViUlJQcUF6MV9Kdw?oc=5"
+    },
+    {
+      "titulo": "La Plataforma en Defensa de Feve confía en que la próxima legislatura sea la de “los compromisos serios” para el regreso del tren al centro de León - Palencia en la Red",
+      "medio": "Google News · Renfe",
+      "fecha": "2026-11-28 15:44",
+      "color": "VERDE",
+      "prioridad": 15,
+      "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPNDRWWVVCSHU2Ykt6My16U3NYYkxMWl9vZHBCM0g0UGhfX1BHZ19nTnNKdkZDWng0VFduQ0FaUXpaVFF1ZkFlXzZCTG9rOTdLS2EweHpTeXZJZmZqa1RIaEtDcEJkaTJscUpzWS1ic0pySnZmLW1IQnZpeHJuNXV3bVRDMm1QdkcxYkxCejA0b0RYTS11d21xWnczMU9VbjFKdWVuMEw5Q2pzOFRoY3cwcDE1T2NpR19jWFU4ckRwMDVUWkZBMncxbDZXZXVvNWgtdEM5c2U3Q3FqQnF1bEQyTjlyM1BoVlMyV2FwTUZWY1FXWk1iNElDaXJxa3NndTJp?oc=5"
+    }
+  ]
+}

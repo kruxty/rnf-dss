@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Ejecutivo de Medios · Presidencia RENFE · 2026-11-28 21:56</title>
+<style>
+  :root{
+    --navy:#5e2a7a; --navy-soft:#7d3ba4; --ink:#2b2f36; --muted:#6b7280;
+    --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
+    --rojo:#c62828; --rojo-bg:#fdeaea;
+    --amarillo:#d9930d; --amarillo-bg:#fdf3d8;
+    --verde:#1e8e4a; --verde-bg:#e5f6ec;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
+       font-size:15px; line-height:1.55;}
+  .page{max-width:920px; margin:0 auto; padding:48px 40px 64px;}
+
+  /* ---------- Portada ---------- */
+  .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
+  .marca{font-size:30px; letter-spacing:8px; font-weight:bold; color:var(--navy);}
+  .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
+             color:var(--muted); text-transform:uppercase; margin-top:6px;}
+  .titulo-doc{margin-top:34px;}
+  .titulo-doc h1{font-size:26px; color:var(--navy); font-weight:normal; letter-spacing:1px;}
+  .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
+                 font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
+  .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
+  .meta-line strong{color:var(--ink);}
+  .badge-tipo{display:inline-block; font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px;
+              letter-spacing:2px; padding:3px 10px; border:1px solid var(--navy);
+              color:var(--navy); text-transform:uppercase; margin-left:8px;}
+  .disclaimer{margin-top:30px; background:var(--bg-soft); border-left:3px solid var(--navy);
+              padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .disclaimer p{margin-bottom:6px;}
+
+  /* ---------- Resumen ejecutivo ---------- */
+  .seccion{margin-top:42px;}
+  .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                padding-bottom:8px; margin-bottom:18px;}
+  .resumen-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:150px; border:1px solid var(--line); padding:16px 18px; background:#fff;}
+  .kpi .num{font-size:30px; font-family:'Segoe UI',Arial,sans-serif; font-weight:600;}
+  .kpi .lbl{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; color:var(--muted); margin-top:4px;}
+  .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
+  .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
+
+  /* ---------- Índice ---------- */
+  table.indice{width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  table.indice th{text-align:left; font-size:10.5px; letter-spacing:2px; text-transform:uppercase;
+                  color:var(--muted); border-bottom:2px solid var(--navy); padding:8px 10px;}
+  table.indice td{border-bottom:1px solid var(--line); padding:8px 10px; vertical-align:top;}
+  table.indice a{color:var(--navy-soft); text-decoration:none;}
+  table.indice a:hover{text-decoration:underline;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%;}
+  .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
+
+  /* ---------- Fichas ---------- */
+  .ficha{border:1px solid var(--line); margin-bottom:22px; page-break-inside:avoid;}
+  .ficha-head{padding:14px 20px; border-bottom:1px solid var(--line);}
+  .ficha-head.ROJO{background:var(--rojo-bg); border-left:4px solid var(--rojo);}
+  .ficha-head.AMARILLO{background:var(--amarillo-bg); border-left:4px solid var(--amarillo);}
+  .ficha-head.VERDE{background:var(--verde-bg); border-left:4px solid var(--verde);}
+  .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
+  .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
+  .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .ficha-body{padding:16px 20px;}
+  .ficha-body h5{font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px; letter-spacing:2px;
+                 text-transform:uppercase; color:var(--muted); margin:12px 0 4px;}
+  .ficha-body h5:first-child{margin-top:0;}
+  .ficha-body p{font-size:14px;}
+  .impactos{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .impacto{flex:1; min-width:200px; background:var(--bg-soft); padding:10px 14px; font-size:13px;}
+  .impacto b{display:block; font-family:'Segoe UI',Arial,sans-serif; font-size:10px;
+             letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .enlace{margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .enlace a{color:var(--navy-soft); word-break:break-all;}
+  .resumen-jornada{border:1px solid var(--line); border-left:4px solid var(--navy);
+                   background:var(--bg-soft); padding:18px 22px; font-size:14.5px;
+                   font-style:italic; line-height:1.7;}
+
+  /* ---------- Anexo ---------- */
+  .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .anexo-lista div{break-inside:avoid; padding:3px 0; border-bottom:1px dotted var(--line);}
+  .anexo-cat{color:var(--muted); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+         font-family:'Segoe UI',Arial,sans-serif; font-size:11px; color:var(--muted);
+         display:flex; justify-content:space-between;}
+
+  @media print{
+    .page{padding:0; max-width:none;}
+    .ficha{page-break-inside:avoid;}
+  }
+  @media (max-width: 720px){
+    .page{padding:24px 16px 40px;}
+    .marca{font-size:24px; letter-spacing:5px;}
+    .titulo-doc h1{font-size:20px;}
+    .badge-tipo{display:block; width:fit-content; margin:8px 0 0;}
+    .resumen-grid{flex-direction:column;}
+    .kpi{min-width:0;}
+    .impactos{flex-direction:column;}
+    .impacto{min-width:0;}
+    .anexo-lista{columns:1;}
+    table.indice{font-size:11.5px;}
+    table.indice th:nth-child(3), table.indice td:nth-child(3){width:auto;}
+    .ficha-head h4{font-size:14.5px;}
+    footer{flex-direction:column; gap:4px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="marca">RENFE</div>
+    <div class="marca-sub">Presidencia</div>
+    <div class="titulo-doc">
+      <h1>Dossier Ejecutivo de Medios<span class="badge-tipo">MANUAL</span></h1>
+      <h2>Presidencia · Gabinete de Comunicación</h2>
+    </div>
+    <div class="meta-line">
+      Fecha: <strong>2026-11-28</strong> &nbsp;·&nbsp;
+      Hora: <strong>21:56</strong> &nbsp;·&nbsp;
+      Periodo analizado: <strong>2026-11-28 07:30</strong> — <strong>2026-11-28 21:56</strong>
+    </div>
+    <div class="disclaimer">
+      <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
+      a partir de fuentes públicas disponibles en Internet (medios contrastados).</p>
+      <p>La clasificación, priorización, agrupación y resúmenes tienen carácter asistencial y no
+      sustituyen la revisión de las fuentes originales, que se citan en cada asunto.</p>
+      <p>Documento de uso interno.</p>
+    </div>
+  </header>
+
+  <!-- ===================== RESUMEN EJECUTIVO ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo</h3>
+    <div class="resumen-grid">
+      <div class="kpi rojo"><div class="num">1</div><div class="lbl">🔴 Atención prioritaria</div></div>
+      <div class="kpi amarillo"><div class="num">0</div><div class="lbl">🟠 A seguir</div></div>
+      <div class="kpi verde"><div class="num">12</div><div class="lbl">🟢 Positivas</div></div>
+      <div class="kpi total"><div class="num">13</div><div class="lbl">Total asuntos</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÍNDICE ===================== -->
+  <section class="seccion">
+    <h3>Índice</h3>
+    <table class="indice">
+      <thead>
+        <tr><th style="width:36px;">Color</th><th>Titular</th><th style="width:170px;">Medio</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dot ROJO" title="ROJO"></span></td>
+          <td><a href="#noticia-1">Andalucía, desconectada por tren y sin fecha de apertura - Canal Sur</a></td>
+          <td>Google News · Alta Velocidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-2">El BMW iX3 alcanza 1.016 km, pero el récord tiene matices - www.movilidadelectrica.es</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-3">La primera promoción de viviendas junto a la intermodal de A Coruña ya empieza a ser una realidad - El Ideal Gallego</a></td>
+          <td>Google News · Ferrocarril</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-4">Casi 100 personas reflexionan en Treviana entre pucheras ferroviarias - NueveCuatroUno</a></td>
+          <td>Google News · Ferrocarril</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-5">Nio ET5 Touring: el familiar de mayor tamaño debutará en diciembre - www.movilidadelectrica.es</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-6">Gobernación del Magdalena fortalece capacidades de la Fuerza Pública y prioriza movilidad, tecnología y recompensas para combatir la criminalidad - Howl.Link</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-7">114 mesas, 80 policías y traslado para personas con movilidad reducida: así será el domingo electoral en Rivas - Diario de Rivas</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-8">Automóviles chinos: por qué su diseño resulta tan familiar en Europa - www.movilidadelectrica.es</a></td>
+          <td>Google News · Movilidad</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-9">El Museo del Ferrocarril se convertirá este mes de diciembre en ‘La Estación de la Navidad’ - Noticias para Municipios</a></td>
+          <td>Google News · Ferrocarril</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-10">La Plataforma de Feve vuelve a cortar el tráfico en León y reclama que la próxima legislatura sea la de los «compromisos serios» - León 24 Horas</a></td>
+          <td>Google News · Ferrocarril</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-11">Arouca 0-0 Rio Ave: resultado, resumen y goles - Diario AS</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-12">Arouca 0-0 Rio Ave (28 de Nov., 2026) Estadísticas del equipo - ESPN Deportes</a></td>
+          <td>Google News · AVE</td>
+        </tr>
+        <tr>
+          <td><span class="dot VERDE" title="VERDE"></span></td>
+          <td><a href="#noticia-13">La Plataforma en Defensa de Feve confía en que la próxima legislatura sea la de “los compromisos serios” para el regreso del tren al centro de León - Palencia en la Red</a></td>
+          <td>Google News · Renfe</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== FICHAS ===================== -->
+  <section class="seccion">
+    <h3>Análisis de Asuntos</h3>
+    <article class="ficha" id="noticia-1">
+      <div class="ficha-head ROJO">
+        <h4><span class="dot ROJO"></span> 1. Andalucía, desconectada por tren y sin fecha de apertura - Canal Sur</h4>
+        <div class="ficha-meta">
+          Google News · Alta Velocidad · 2026-11-28 15:06 ·
+          Prioridad <span class="prio">95/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Canal Sur informa sobre la interrupción total de las conexiones ferroviarias con Andalucía, destacando que actualmente no existe una fecha prevista para la reapertura de la circulación. La paralización afecta a los servicios de Alta Velocidad y Larga Distancia, dejando a la comunidad desconectada por tren. La incertidumbre sobre la recuperación del servicio genera malestar e incertidumbre entre los viajeros y actores locales.</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Elevado riesgo reputacional negativo ante la percepción de falta de fiabilidad y el deterioro de la imagen de marca de Renfe.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Impacto operativo muy grave por la suspensión de trenes y la necesidad de organizar planes alternativos de transporte por carretera.</div>
+          <div class="impacto"><b>Impacto Político</b>Alto impacto político con previsible presión del Gobierno autonómico andaluz sobre el Ministerio de Transportes y Renfe.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPRVVxQ0w2NHpFSEtGSzlPWlJIRkduTGVKZktVQ0xKd0tPR1JkZndMMm1rSVMxLTFtLXhUQ2ttYUxBSzdOOEJFNlJzdHVfMUhfc3QyTVhMVFgwY3ZuVnZ4cFBGR0ZXcWp1WXFTcV9xRGV6UjRuN3A0X1FqWEV0OUlzdXo2UEQxbnlubExWU25faEVPZFE2WE9Wc0paR0tJUURVa1E?oc=5">Google News · Alta Velocidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-2">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 2. El BMW iX3 alcanza 1.016 km, pero el récord tiene matices - www.movilidadelectrica.es</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-28 21:43 ·
+          Prioridad <span class="prio">20/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El BMW iX3 alcanza 1.016 km, pero el récord tiene matices www.movilidadelectrica.es</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOVWlmN3oyRHNhbU5BUmE5eHNKRkw3QXR1MzRXWlk4OUFyeWpqaU9ub2tOYmN3SUM0cUdPcVN5ZG1uYkUzVlVlc0x6VVBVS0tBd3ZPWEtlX1JheWN4NE53ZmtlX1o3eVZSY1c4SVBPMzhwYzdsRm9OMG9Zc1hpdUJjUnBSTUdIN0ZHekJkZFdDel95VGx3dU9ITE9IWWs3VUE?oc=5">Google News · Movilidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-3">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 3. La primera promoción de viviendas junto a la intermodal de A Coruña ya empieza a ser una realidad - El Ideal Gallego</h4>
+        <div class="ficha-meta">
+          Google News · Ferrocarril · 2026-11-28 21:36 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La primera promoción de viviendas junto a la intermodal de A Coruña ya empieza a ser una realidad El Ideal Gallego</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxPMTBlYkg3VmlGZHNvbUVPQTBCeHJtZFFJTEdsLXdFZmtUc0JTRGthSG9mRFRhM0VHRjdkcnFZdExqU3M5TzNuYWZkU29DQnhCWEExRDVTR0ZEODBadFMxRHdHczd0a0JqX1BfcXNKSEgzeGNQWFgyWmVJa0cwZTJfS25QelN0N1lRR2kyVUVYNkRBU2Q5S0FrQUZDX0JYaGRwWk81LTFEamd4aGs0NEdobDRFcHc2REo5dldmR2s5eWVqd181LU5Xak1waVBMZ0lkX3JCZFFpVmFSLXZrN1VwRlBIeThFTUx5UnVBVGFVZl9aQQ?oc=5">Google News · Ferrocarril</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-4">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 4. Casi 100 personas reflexionan en Treviana entre pucheras ferroviarias - NueveCuatroUno</h4>
+        <div class="ficha-meta">
+          Google News · Ferrocarril · 2026-11-28 21:18 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Casi 100 personas reflexionan en Treviana entre pucheras ferroviarias NueveCuatroUno</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOcVJhMUJVRzNyaWZoUHNUeU1STW9LQUpiUlVwZzJ0X1N0eXBpa2RMeS1LY2F5ZFF2WTFDdDhKbUV1N0xCQVI5Vm1JYUpLdFFKaEdXMzAtZkhXTmIyY3hYcnZlWVBDbVQyZlgwMDRzXzZQbmM2bHE2ZWRlN1JqWldOSFNuMC1kQktKQkVxNTJ4VjdIdDJLM3RKSnN0eXRxeUpFMzNzejlvcDNteVJG?oc=5">Google News · Ferrocarril</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-5">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 5. Nio ET5 Touring: el familiar de mayor tamaño debutará en diciembre - www.movilidadelectrica.es</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-28 21:15 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Nio ET5 Touring: el familiar de mayor tamaño debutará en diciembre www.movilidadelectrica.es</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQSGEtRTdCNTlYak9iYjVYcmlaZWthOEJlNmpTaEtEQnBaRWRRSU1sZUFFNGo0SFBvTnlSVS1oZ2ZobzR6alAtNU9LRm1PWFVTa0xyZkZ0c2dPRTJaNFJPUkdrYVV3dVpsd01xaWxVMUNnQXZ3RWs4bkQ1Q2VKWWdRMVBEN2twZUNnWnhXenpVWWtHejR5T1B3TVNmQ3FXdC1jNGsyYXZfWXpmY2dm?oc=5">Google News · Movilidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-6">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 6. Gobernación del Magdalena fortalece capacidades de la Fuerza Pública y prioriza movilidad, tecnología y recompensas para combatir la criminalidad - Howl.Link</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-28 20:59 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Gobernación del Magdalena fortalece capacidades de la Fuerza Pública y prioriza movilidad, tecnología y recompensas para combatir la criminalidad Howl.Link</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTE9PTm1zZ1dqcldfV19laFdSejRUZFlrNFJwODl4MlRJcVpXeDdIaE0yY3gtQnFNQTJmdHAw?oc=5">Google News · Movilidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-7">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 7. 114 mesas, 80 policías y traslado para personas con movilidad reducida: así será el domingo electoral en Rivas - Diario de Rivas</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-28 20:52 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>114 mesas, 80 policías y traslado para personas con movilidad reducida: así será el domingo electoral en Rivas Diario de Rivas</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9rTVEyWXo3RDRUbUtldU43SkVmZkdnSDlVMGV1dXBNZzRhTEVTLUZ4dk5qUmlSMFpmNHRiSXBhYUphSDk5eU1FOUJad0VMLXpZblJzN1FweURwVlNQNXR0Q3MtcllOQThINFc4bFczNVU2Zw?oc=5">Google News · Movilidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-8">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 8. Automóviles chinos: por qué su diseño resulta tan familiar en Europa - www.movilidadelectrica.es</h4>
+        <div class="ficha-meta">
+          Google News · Movilidad · 2026-11-28 20:17 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Automóviles chinos: por qué su diseño resulta tan familiar en Europa www.movilidadelectrica.es</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxPWjRVb2NzalBqVkhUVlRMSlhlV0NuWkxTX0RwdmY3YzUxelZBTkFBbWRfTTN4eGpEdjVzQTdLa0pUSTV6SHhnaTRLMmR2elc4VVRCamNQcnl6MmY3UjZBYWVJM05SVlZSNDdwTzdUcXJSeG9uYm1vNTZQYXg2QTF4M0FzM19ETE5sdlhpY21rUnNJaFhlUWQ5OVNwbC1KWlBXZVBnZlk2TnZ3cF9LWVA0?oc=5">Google News · Movilidad</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-9">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 9. El Museo del Ferrocarril se convertirá este mes de diciembre en ‘La Estación de la Navidad’ - Noticias para Municipios</h4>
+        <div class="ficha-meta">
+          Google News · Ferrocarril · 2026-11-28 17:00 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>El Museo del Ferrocarril se convertirá este mes de diciembre en ‘La Estación de la Navidad’ Noticias para Municipios</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPNTZFY3JnSFo0VzNOcERnSFRnVkcwZHpmTTJxeTZBRFNielpuY1hlczZQWHpPZWFqWlMtRVNxTzRmeGZfLTF4Q1NyNTNlZFpBUmhId0RSaEJFeWJpbnRDMS1tNW9IZElXRElxLWNBR3FNRmNPUVpkaFh5dWdZU0o3ZTZDSFJJNHJIVUFXM3U4NmFRZkRFa3VEb0Nfd3RqZkJM?oc=5">Google News · Ferrocarril</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-10">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 10. La Plataforma de Feve vuelve a cortar el tráfico en León y reclama que la próxima legislatura sea la de los «compromisos serios» - León 24 Horas</h4>
+        <div class="ficha-meta">
+          Google News · Ferrocarril · 2026-11-28 16:50 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La Plataforma de Feve vuelve a cortar el tráfico en León y reclama que la próxima legislatura sea la de los «compromisos serios» León 24 Horas</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxOTXBuYVBFcEhycFljTVhCeVNFZi1uekNITlk5c3Z6dlp1UmpYenN2YnluZUxTVk1DOHZVMjRnaF9EcjM5bjlMSkdoT0poQlc0aHFjZ2FacHpFVHJVYnN5MEx2ejQyOGFjRlM3UFpkNVRzaC1qM2t3R1g1VEZZMXY0MXFYbVVNZVdCYkVQYzFCanpkRWhPY3F5LU8tamdxRTNpR0ZtY3dmNm9GbDhpbjR5anZvc1lOWHNCNlZaVzBQa2JRZnlST2dia0NNS19SdXpRNjA1YmNnZUlVY0loM0xIVlNIcHN1ODhOcE9GQg?oc=5">Google News · Ferrocarril</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-11">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 11. Arouca 0-0 Rio Ave: resultado, resumen y goles - Diario AS</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-28 16:37 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Arouca 0-0 Rio Ave: resultado, resumen y goles Diario AS</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQOENQVGdXN0ItSlNoNWlsLTJvVTJKdVE1XzA4Vk9JcU1EZ1JRcTRJWHhjZTFHQWYyS0NiWjIyd0poNGhNWV9WYjNSN3dnbkRlc0h4dl9vMy1aV3dTZjNTemxiQVYwRGtlc2dvTlcySWpqNWhoME5hM0VidGdUeEl6VUFpX0xNUDdUeGptTkxlOGdkWWs?oc=5">Google News · AVE</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-12">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 12. Arouca 0-0 Rio Ave (28 de Nov., 2026) Estadísticas del equipo - ESPN Deportes</h4>
+        <div class="ficha-meta">
+          Google News · AVE · 2026-11-28 16:32 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>Arouca 0-0 Rio Ave (28 de Nov., 2026) Estadísticas del equipo ESPN Deportes</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOaG13ZjdXZWdMYVdaWHlEekZ4X3AtdmJIOWl1bjQzVk04ZTFLVWczWmUyOW9NTGRvNTZXSjVRLW1kME9sdEpYNlg5UDI2Y1pjYUR0bTBMdGVFWHpkZnVWa3lfNzFOMTdROXpPbHJTai1CaFRZajh0SDlqT3VzNFVyaFVyTmU0WnViUlJQcUF6MV9Kdw?oc=5">Google News · AVE</a>
+        </div>
+      </div>
+    </article>
+    <article class="ficha" id="noticia-13">
+      <div class="ficha-head VERDE">
+        <h4><span class="dot VERDE"></span> 13. La Plataforma en Defensa de Feve confía en que la próxima legislatura sea la de “los compromisos serios” para el regreso del tren al centro de León - Palencia en la Red</h4>
+        <div class="ficha-meta">
+          Google News · Renfe · 2026-11-28 15:44 ·
+          Prioridad <span class="prio">15/100</span>
+        </div>
+      </div>
+      <div class="ficha-body">
+        <h5>Resumen Ejecutivo</h5>
+        <p>La Plataforma en Defensa de Feve confía en que la próxima legislatura sea la de “los compromisos serios” para el regreso del tren al centro de León Palencia en la Red</p>
+        <div class="impactos">
+          <div class="impacto"><b>Impacto Reputacional</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Operativo</b>Valoración automática pendiente de revisión.</div>
+          <div class="impacto"><b>Impacto Político</b>Valoración automática pendiente de revisión.</div>
+        </div>
+        <div class="enlace">
+          Fuente: <a href="https://news.google.com/rss/articles/CBMigAJBVV95cUxPNDRWWVVCSHU2Ykt6My16U3NYYkxMWl9vZHBCM0g0UGhfX1BHZ19nTnNKdkZDWng0VFduQ0FaUXpaVFF1ZkFlXzZCTG9rOTdLS2EweHpTeXZJZmZqa1RIaEtDcEJkaTJscUpzWS1ic0pySnZmLW1IQnZpeHJuNXV3bVRDMm1QdkcxYkxCejA0b0RYTS11d21xWnczMU9VbjFKdWVuMEw5Q2pzOFRoY3cwcDE1T2NpR19jWFU4ckRwMDVUWkZBMncxbDZXZXVvNWgtdEM5c2U3Q3FqQnF1bEQyTjlyM1BoVlMyV2FwTUZWY1FXWk1iNElDaXJxa3NndTJp?oc=5">Google News · Renfe</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== NOTICIAS INTERNACIONALES ===================== -->
+
+  <!-- ===================== RESUMEN EJECUTIVO DE LA JORNADA ===================== -->
+
+  <!-- ===================== ANEXO I ===================== -->
+  <section class="seccion">
+    <h3>Anexo I · Fuentes Monitorizadas (49)</h3>
+    <div class="anexo-lista">
+      <div>El País <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Mundo <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>ABC <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Razón <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Vanguardia <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Confidencial <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Español <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>elDiario.es <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Público <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>20minutos <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Vozpópuli <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>HuffPost <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>OKDiario <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>infoLibre <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Expansión <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Cinco Días <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>El Economista <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Invertia <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Bolsamanía <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Agencia EFE <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Europa Press <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Servimedia <span class="anexo-cat">· AGENCIA</span></div>
+      <div>La Voz de Galicia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Faro de Vigo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Correo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario Vasco <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Levante-EMV <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Las Provincias <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Información <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Heraldo de Aragón <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Nueva España <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Canarias7 <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Provincia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario de Mallorca <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Ara <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Periódico <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Vía Libre <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Transporte XXI <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway Gazette <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>International Railway Journal <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Global Railway Review <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway-News <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>RailTech <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Renfe (corporativo) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF Alta Velocidad <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>Ministerio de Transportes <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>CNMC <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ERA (Agencia Ferroviaria Europea) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+    </div>
+    <p style="margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);">
+      Total fuentes monitorizadas: 49 (incluye búsquedas automatizadas por palabra clave).
+    </p>
+  </section>
+
+  <footer>
+    <span>Generado automáticamente mediante IA.</span>
+    <span>Uso interno Presidencia RENFE.</span>
+  </footer>
+</div>
+</body>
+</html>
