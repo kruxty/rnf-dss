@@ -108,10 +108,14 @@ def fetch_all(settings, date_from, date_to, log=print):
     for s in sources:
         if s["nombre"] not in enabled:
             continue
+        # "scoped": true solo para medios especializados/institucionales cuyo
+        # contenido es ferroviario por definición (se saltan el filtro de keywords).
+        # Los medios generalistas SIEMPRE pasan por el filtro de palabras clave.
+        scoped = bool(s.get("scoped", False))
         if s.get("url"):
-            feeds.append((s["nombre"], s["categoria"], s["url"], False))
+            feeds.append((s["nombre"], s["categoria"], s["url"], scoped))
         if s.get("google_query"):
-            feeds.append((s["nombre"], s["categoria"], google_news_feed(s["google_query"]), True))
+            feeds.append((s["nombre"], s["categoria"], google_news_feed(s["google_query"]), scoped))
 
     # Red de seguridad: una búsqueda de Google News por palabra clave.
     for kw in keywords:
@@ -125,11 +129,11 @@ def fetch_all(settings, date_from, date_to, log=print):
         entries = _fetch_entries(feed_url, log)
         if entries is None and not scoped:
             # Fallback: si el RSS directo falla (WAF, 404...), usar Google News por dominio.
+            # OJO: se mantiene el filtro de palabras clave (medios generalistas).
             dominio = _dominio(feed_url)
             if dominio:
                 log(f"  [fetch] {nombre}: RSS directo falló; probando Google News site:{dominio}")
                 entries = _fetch_entries(google_news_feed(f"site:{dominio}"), log)
-                scoped = True  # la query ya acota al medio
         if entries is None:
             errores += 1
             continue

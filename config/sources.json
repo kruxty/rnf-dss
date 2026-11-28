@@ -1,51 +1,261 @@
 [
-  { "nombre": "El País",                "categoria": "GENERALISTA",     "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada" },
-  { "nombre": "El Mundo",               "categoria": "GENERALISTA",     "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml" },
-  { "nombre": "ABC",                    "categoria": "GENERALISTA",     "url": "https://www.abc.es/rss/2.0/portada/" },
-  { "nombre": "La Razón",               "categoria": "GENERALISTA",     "google_query": "site:larazon.es" },
-  { "nombre": "La Vanguardia",          "categoria": "GENERALISTA",     "url": "https://www.lavanguardia.com/rss/home.xml" },
-  { "nombre": "El Confidencial",        "categoria": "GENERALISTA",     "url": "https://rss.elconfidencial.com/espana/" },
-  { "nombre": "El Español",             "categoria": "GENERALISTA",     "url": "https://www.elespanol.com/rss/" },
-  { "nombre": "elDiario.es",            "categoria": "GENERALISTA",     "url": "https://www.eldiario.es/rss/" },
-  { "nombre": "Público",                "categoria": "GENERALISTA",     "google_query": "site:publico.es" },
-  { "nombre": "20minutos",              "categoria": "GENERALISTA",     "url": "https://www.20minutos.es/rss/" },
-  { "nombre": "Vozpópuli",              "categoria": "GENERALISTA",     "google_query": "site:vozpopuli.com" },
-  { "nombre": "HuffPost",               "categoria": "GENERALISTA",     "url": "https://www.huffingtonpost.es/feeds/index.xml" },
-  { "nombre": "OKDiario",               "categoria": "GENERALISTA",     "url": "https://okdiario.com/feed" },
-  { "nombre": "infoLibre",              "categoria": "GENERALISTA",     "url": "https://www.infolibre.es/rss/" },
-  { "nombre": "Expansión",              "categoria": "ECONOMICO",       "url": "https://e00-expansion.uecdn.es/rss/portada.xml" },
-  { "nombre": "Cinco Días",             "categoria": "ECONOMICO",       "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada" },
-  { "nombre": "El Economista",          "categoria": "ECONOMICO",       "google_query": "site:eleconomista.es" },
-  { "nombre": "Invertia",               "categoria": "ECONOMICO",       "google_query": "site:invertia.com" },
-  { "nombre": "Bolsamanía",             "categoria": "ECONOMICO",       "google_query": "site:bolsamania.com" },
-  { "nombre": "Agencia EFE",            "categoria": "AGENCIA",         "google_query": "site:efe.com Renfe OR ferrocarril" },
-  { "nombre": "Europa Press",           "categoria": "AGENCIA",         "google_query": "site:europapress.es" },
-  { "nombre": "Servimedia",             "categoria": "AGENCIA",         "google_query": "site:servimedia.es" },
-  { "nombre": "La Voz de Galicia",      "categoria": "REGIONAL",        "google_query": "site:lavozdegalicia.es" },
-  { "nombre": "Faro de Vigo",           "categoria": "REGIONAL",        "google_query": "site:farodevigo.es" },
-  { "nombre": "El Correo",              "categoria": "REGIONAL",        "google_query": "site:elcorreo.com" },
-  { "nombre": "Diario Vasco",           "categoria": "REGIONAL",        "google_query": "site:diariovasco.com" },
-  { "nombre": "Levante-EMV",            "categoria": "REGIONAL",        "google_query": "site:levante-emv.com" },
-  { "nombre": "Las Provincias",         "categoria": "REGIONAL",        "google_query": "site:lasprovincias.es" },
-  { "nombre": "Información",            "categoria": "REGIONAL",        "google_query": "site:diarioinformacion.com" },
-  { "nombre": "Heraldo de Aragón",      "categoria": "REGIONAL",        "google_query": "site:heraldo.es" },
-  { "nombre": "La Nueva España",        "categoria": "REGIONAL",        "google_query": "site:lne.es" },
-  { "nombre": "Canarias7",              "categoria": "REGIONAL",        "google_query": "site:canarias7.es" },
-  { "nombre": "La Provincia",           "categoria": "REGIONAL",        "google_query": "site:laprovincia.es" },
-  { "nombre": "Diario de Mallorca",     "categoria": "REGIONAL",        "google_query": "site:diariodemallorca.es" },
-  { "nombre": "Ara",                    "categoria": "REGIONAL",        "url": "https://www.ara.cat/rss/" },
-  { "nombre": "El Periódico",           "categoria": "REGIONAL",        "google_query": "site:elperiodico.com" },
-  { "nombre": "Vía Libre",              "categoria": "FERROVIARIO",     "google_query": "site:vialibre-ffe.com" },
-  { "nombre": "Transporte XXI",         "categoria": "FERROVIARIO",     "google_query": "site:transportexxi.com" },
-  { "nombre": "Railway Gazette",        "categoria": "FERROVIARIO",     "google_query": "site:railwaygazette.com" },
-  { "nombre": "International Railway Journal", "categoria": "FERROVIARIO", "google_query": "site:railjournal.com" },
-  { "nombre": "Global Railway Review",  "categoria": "FERROVIARIO",     "google_query": "site:globalrailwayreview.com" },
-  { "nombre": "Railway-News",           "categoria": "FERROVIARIO",     "url": "https://railway-news.com/feed/" },
-  { "nombre": "RailTech",               "categoria": "FERROVIARIO",     "google_query": "site:railtech.com" },
-  { "nombre": "Renfe (corporativo)",    "categoria": "INSTITUCIONAL",   "google_query": "site:renfe.com" },
-  { "nombre": "ADIF",                   "categoria": "INSTITUCIONAL",   "google_query": "site:adif.es" },
-  { "nombre": "ADIF Alta Velocidad",    "categoria": "INSTITUCIONAL",   "google_query": "site:adifaltavelocidad.es" },
-  { "nombre": "Ministerio de Transportes", "categoria": "INSTITUCIONAL", "google_query": "site:transportes.gob.es OR site:mitma.gob.es" },
-  { "nombre": "CNMC",                   "categoria": "INSTITUCIONAL",   "google_query": "site:cnmc.gob.es ferroviario OR Renfe" },
-  { "nombre": "ERA (Agencia Ferroviaria Europea)", "categoria": "INSTITUCIONAL", "google_query": "site:era.europa.eu Spain" }
+  {
+    "nombre": "El País",
+    "categoria": "GENERALISTA",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+  },
+  {
+    "nombre": "El Mundo",
+    "categoria": "GENERALISTA",
+    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"
+  },
+  {
+    "nombre": "ABC",
+    "categoria": "GENERALISTA",
+    "url": "https://www.abc.es/rss/2.0/portada/"
+  },
+  {
+    "nombre": "La Razón",
+    "categoria": "GENERALISTA",
+    "google_query": "site:larazon.es"
+  },
+  {
+    "nombre": "La Vanguardia",
+    "categoria": "GENERALISTA",
+    "url": "https://www.lavanguardia.com/rss/home.xml"
+  },
+  {
+    "nombre": "El Confidencial",
+    "categoria": "GENERALISTA",
+    "url": "https://rss.elconfidencial.com/espana/"
+  },
+  {
+    "nombre": "El Español",
+    "categoria": "GENERALISTA",
+    "url": "https://www.elespanol.com/rss/"
+  },
+  {
+    "nombre": "elDiario.es",
+    "categoria": "GENERALISTA",
+    "url": "https://www.eldiario.es/rss/"
+  },
+  {
+    "nombre": "Público",
+    "categoria": "GENERALISTA",
+    "google_query": "site:publico.es"
+  },
+  {
+    "nombre": "20minutos",
+    "categoria": "GENERALISTA",
+    "url": "https://www.20minutos.es/rss/"
+  },
+  {
+    "nombre": "Vozpópuli",
+    "categoria": "GENERALISTA",
+    "google_query": "site:vozpopuli.com"
+  },
+  {
+    "nombre": "HuffPost",
+    "categoria": "GENERALISTA",
+    "url": "https://www.huffingtonpost.es/feeds/index.xml"
+  },
+  {
+    "nombre": "OKDiario",
+    "categoria": "GENERALISTA",
+    "url": "https://okdiario.com/feed"
+  },
+  {
+    "nombre": "infoLibre",
+    "categoria": "GENERALISTA",
+    "url": "https://www.infolibre.es/rss/"
+  },
+  {
+    "nombre": "Expansión",
+    "categoria": "ECONOMICO",
+    "url": "https://e00-expansion.uecdn.es/rss/portada.xml"
+  },
+  {
+    "nombre": "Cinco Días",
+    "categoria": "ECONOMICO",
+    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada"
+  },
+  {
+    "nombre": "El Economista",
+    "categoria": "ECONOMICO",
+    "google_query": "site:eleconomista.es"
+  },
+  {
+    "nombre": "Invertia",
+    "categoria": "ECONOMICO",
+    "google_query": "site:invertia.com"
+  },
+  {
+    "nombre": "Bolsamanía",
+    "categoria": "ECONOMICO",
+    "google_query": "site:bolsamania.com"
+  },
+  {
+    "nombre": "Agencia EFE",
+    "categoria": "AGENCIA",
+    "google_query": "site:efe.com Renfe OR ferrocarril",
+    "scoped": true
+  },
+  {
+    "nombre": "Europa Press",
+    "categoria": "AGENCIA",
+    "google_query": "site:europapress.es"
+  },
+  {
+    "nombre": "Servimedia",
+    "categoria": "AGENCIA",
+    "google_query": "site:servimedia.es"
+  },
+  {
+    "nombre": "La Voz de Galicia",
+    "categoria": "REGIONAL",
+    "google_query": "site:lavozdegalicia.es"
+  },
+  {
+    "nombre": "Faro de Vigo",
+    "categoria": "REGIONAL",
+    "google_query": "site:farodevigo.es"
+  },
+  {
+    "nombre": "El Correo",
+    "categoria": "REGIONAL",
+    "google_query": "site:elcorreo.com"
+  },
+  {
+    "nombre": "Diario Vasco",
+    "categoria": "REGIONAL",
+    "google_query": "site:diariovasco.com"
+  },
+  {
+    "nombre": "Levante-EMV",
+    "categoria": "REGIONAL",
+    "google_query": "site:levante-emv.com"
+  },
+  {
+    "nombre": "Las Provincias",
+    "categoria": "REGIONAL",
+    "google_query": "site:lasprovincias.es"
+  },
+  {
+    "nombre": "Información",
+    "categoria": "REGIONAL",
+    "google_query": "site:diarioinformacion.com"
+  },
+  {
+    "nombre": "Heraldo de Aragón",
+    "categoria": "REGIONAL",
+    "google_query": "site:heraldo.es"
+  },
+  {
+    "nombre": "La Nueva España",
+    "categoria": "REGIONAL",
+    "google_query": "site:lne.es"
+  },
+  {
+    "nombre": "Canarias7",
+    "categoria": "REGIONAL",
+    "google_query": "site:canarias7.es"
+  },
+  {
+    "nombre": "La Provincia",
+    "categoria": "REGIONAL",
+    "google_query": "site:laprovincia.es"
+  },
+  {
+    "nombre": "Diario de Mallorca",
+    "categoria": "REGIONAL",
+    "google_query": "site:diariodemallorca.es"
+  },
+  {
+    "nombre": "Ara",
+    "categoria": "REGIONAL",
+    "url": "https://www.ara.cat/rss/"
+  },
+  {
+    "nombre": "El Periódico",
+    "categoria": "REGIONAL",
+    "google_query": "site:elperiodico.com"
+  },
+  {
+    "nombre": "Vía Libre",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:vialibre-ffe.com",
+    "scoped": true
+  },
+  {
+    "nombre": "Transporte XXI",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:transportexxi.com",
+    "scoped": true
+  },
+  {
+    "nombre": "Railway Gazette",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:railwaygazette.com",
+    "scoped": true
+  },
+  {
+    "nombre": "International Railway Journal",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:railjournal.com",
+    "scoped": true
+  },
+  {
+    "nombre": "Global Railway Review",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:globalrailwayreview.com",
+    "scoped": true
+  },
+  {
+    "nombre": "Railway-News",
+    "categoria": "FERROVIARIO",
+    "url": "https://railway-news.com/feed/",
+    "scoped": true
+  },
+  {
+    "nombre": "RailTech",
+    "categoria": "FERROVIARIO",
+    "google_query": "site:railtech.com",
+    "scoped": true
+  },
+  {
+    "nombre": "Renfe (corporativo)",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:renfe.com",
+    "scoped": true
+  },
+  {
+    "nombre": "ADIF",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:adif.es",
+    "scoped": true
+  },
+  {
+    "nombre": "ADIF Alta Velocidad",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:adifaltavelocidad.es",
+    "scoped": true
+  },
+  {
+    "nombre": "Ministerio de Transportes",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:transportes.gob.es OR site:mitma.gob.es",
+    "scoped": true
+  },
+  {
+    "nombre": "CNMC",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:cnmc.gob.es ferroviario OR Renfe",
+    "scoped": true
+  },
+  {
+    "nombre": "ERA (Agencia Ferroviaria Europea)",
+    "categoria": "INSTITUCIONAL",
+    "google_query": "site:era.europa.eu Spain",
+    "scoped": true
+  }
 ]
