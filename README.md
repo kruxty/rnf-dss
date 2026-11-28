@@ -132,7 +132,7 @@ reputacional, operativo y político.
 
 ## 6. Correo electrónico
 
-Asunto: `[DOSSIER PRESIDENCIA RENFE] <TIPO> · <fecha>` — plantilla corporativa con el
+Asunto: `DOSSIER PARA PRESIDENCIA DE RENFE - DD/MM/AAAA` — plantilla corporativa con el
 resumen ejecutivo (🔴/🟡/🟢), el **Top 5** de noticias, botón **Abrir Dossier HTML**
 y el **PDF adjunto**.
 

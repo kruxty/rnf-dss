@@ -71,12 +71,16 @@ def main():
     items = fetcher.fetch_all(settings, date_from, date_to, log)
     log(f"Noticias candidatas: {len(items)}")
 
-    if args.mode == "manual":
+    forzar = os.environ.get("FORZAR", "").lower() in ("1", "true", "yes")
+    if args.mode == "manual" and forzar:
+        log("Modo FORZADO: se incluyen también noticias ya publicadas (sin deduplicación).")
+    elif args.mode == "manual":
         antes = len(items)
         items = [it for it in items if not history.is_seen(seen, it)]
         log(f"Excluidas {antes - len(items)} noticias ya publicadas en informes anteriores.")
         if not items:
             log("No hay noticias nuevas desde el último informe. No se genera informe manual.")
+            log("Sugerencia: relanza con la opción 'forzar' para generarlo igualmente.")
             return 0
 
     items = fetcher.dedupe(items)

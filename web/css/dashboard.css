@@ -2,7 +2,7 @@
 :root{
   --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
   --line:#e2e6ee; --bg:#f4f6f9; --card:#ffffff;
-  --rojo:#8f2d2d; --amarillo:#8a6d1f; --verde:#2f6b3f;
+  --rojo:#c62828; --amarillo:#d9930d; --verde:#1e8e4a;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 body{font-family:'Segoe UI',system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink);}
@@ -120,3 +120,40 @@ main{max-width:1100px; margin:28px auto; padding:0 24px;}
 .btn-link:hover{color:#5c1d1d;}
 .f-origen{font-size:11.5px; color:var(--muted); word-break:break-all;}
 .fuente-activa{width:16px; height:16px; accent-color:var(--navy); cursor:pointer;}
+
+/* ---------- Formulario de configuración ---------- */
+.config-form{background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy);
+             padding:20px 24px; margin-bottom:24px;}
+.cfg-row{display:flex; align-items:center; gap:16px; margin-bottom:14px; flex-wrap:wrap;}
+.cfg-row label{width:260px; font-size:13px; font-weight:600; color:var(--navy); flex:none;}
+.cfg-row input[type="time"], .cfg-row input[type="email"], .cfg-row input[type="text"]{
+  flex:1; min-width:220px; padding:10px 12px; border:1px solid var(--line); font-size:13.5px;}
+.cfg-check label{width:auto; font-weight:normal; color:var(--ink);}
+.cfg-check input{width:16px; height:16px; accent-color:var(--navy);}
+.cfg-actions{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:6px;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px){
+  .cards{grid-template-columns:repeat(2, 1fr);}
+}
+@media (max-width: 720px){
+  .topbar{padding:0 14px; flex-direction:column; align-items:stretch;}
+  .brand{padding:12px 0 4px;}
+  .tabs{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .tab{padding:14px 12px; font-size:11.5px; white-space:nowrap; flex:1;}
+  main{margin:16px auto; padding:0 14px;}
+  .cards{grid-template-columns:1fr;}
+  .card-value{font-size:22px;}
+  .actions-row .btn-primary{width:100%; text-align:center;}
+  .actions-row .btn-secondary{flex:1; text-align:center;}
+  .table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .filters input, .filters select, .filters button{width:100%; min-width:0;}
+  .cfg-row{flex-direction:column; align-items:stretch; gap:6px;}
+  .cfg-row label{width:auto;}
+  .token-panel input{max-width:100%;}
+  .footer{flex-direction:column; gap:4px;}
+}
+@media (max-width: 420px){
+  .brand-name{font-size:18px;}
+  .brand-sub{font-size:9.5px;}
+}

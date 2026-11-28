@@ -2,6 +2,7 @@
 """Envío del dossier por correo electrónico (SMTP corporativo o Gmail)."""
 import os
 import smtplib
+from datetime import datetime
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -57,7 +58,9 @@ def send_report(settings, meta, report, items, log=print):
         dossier_url=dossier_url,
     )
 
-    subject = f"{settings.get('email_subject', '[DOSSIER PRESIDENCIA RENFE]')} {meta['tipo']} · {meta['created']}"
+    base = settings.get("email_subject", "DOSSIER PARA PRESIDENCIA DE RENFE")
+    fecha = datetime.strptime(meta["created"], "%Y-%m-%d %H:%M").strftime("%d/%m/%Y")
+    subject = f"{base} - {fecha}"
 
     msg = MIMEMultipart("mixed")
     msg["Subject"] = subject

@@ -8,9 +8,9 @@
   :root{
     --navy:#1b2a4a; --navy-soft:#24406e; --ink:#2b2f36; --muted:#6b7280;
     --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
-    --rojo:#8f2d2d; --rojo-bg:#f7ecec;
-    --amarillo:#8a6d1f; --amarillo-bg:#f8f3e4;
-    --verde:#2f6b3f; --verde-bg:#edf5ef;
+    --rojo:#c62828; --rojo-bg:#fdeaea;
+    --amarillo:#d9930d; --amarillo-bg:#fdf3d8;
+    --verde:#1e8e4a; --verde-bg:#e5f6ec;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
@@ -91,6 +91,21 @@
   @media print{
     .page{padding:0; max-width:none;}
     .ficha{page-break-inside:avoid;}
+  }
+  @media (max-width: 720px){
+    .page{padding:24px 16px 40px;}
+    .marca{font-size:24px; letter-spacing:5px;}
+    .titulo-doc h1{font-size:20px;}
+    .badge-tipo{display:block; width:fit-content; margin:8px 0 0;}
+    .resumen-grid{flex-direction:column;}
+    .kpi{min-width:0;}
+    .impactos{flex-direction:column;}
+    .impacto{min-width:0;}
+    .anexo-lista{columns:1;}
+    table.indice{font-size:11.5px;}
+    table.indice th:nth-child(3), table.indice td:nth-child(3){width:auto;}
+    .ficha-head h4{font-size:14.5px;}
+    footer{flex-direction:column; gap:4px;}
   }
 </style>
 </head>
