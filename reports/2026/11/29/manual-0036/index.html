@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Top News Renfe · Dirección Gabinete de Presidencia · 2026-11-29 00:36</title>
+<style>
+  :root{
+    --navy:#5e2a7a; --navy-soft:#7d3ba4; --ink:#2b2f36; --muted:#6b7280;
+    --line:#d8dde6; --bg:#ffffff; --bg-soft:#f4f6f9;
+    --rojo:#c62828; --rojo-bg:#fdeaea;
+    --amarillo:#d9930d; --amarillo-bg:#fdf3d8;
+    --verde:#1e8e4a; --verde-bg:#e5f6ec;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg);
+       font-size:15px; line-height:1.55;}
+  .page{max-width:1200px; margin:0 auto; padding:48px 40px 64px;}
+
+  /* ---------- Portada ---------- */
+  .portada{border-bottom:3px solid var(--navy); padding-bottom:28px; margin-bottom:28px;}
+  .marca{font-size:30px; letter-spacing:8px; font-weight:bold; color:var(--navy);}
+  .marca-sub{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:4px;
+             color:var(--muted); text-transform:uppercase; margin-top:6px;}
+  .titulo-doc{margin-top:34px;}
+  .titulo-doc h1{font-size:28px; color:var(--navy); font-weight:normal; letter-spacing:2px;}
+  .titulo-doc h2{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; color:var(--muted);
+                 font-weight:normal; letter-spacing:3px; text-transform:uppercase; margin-top:8px;}
+  .meta-line{font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:16px;}
+  .meta-line strong{color:var(--ink);}
+  .badge-tipo{display:inline-block; font-family:'Segoe UI',Arial,sans-serif; font-size:10.5px;
+              letter-spacing:2px; padding:3px 10px; border:1px solid var(--navy);
+              color:var(--navy); text-transform:uppercase; margin-left:8px;}
+  .disclaimer{margin-top:30px; background:var(--bg-soft); border-left:3px solid var(--navy);
+              padding:16px 20px; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .disclaimer p{margin-bottom:6px;}
+
+  /* ---------- Código de clasificación ---------- */
+  .codigo{display:flex; gap:18px; flex-wrap:wrap; margin-top:22px;
+          font-family:'Segoe UI',Arial,sans-serif; font-size:12.5px;}
+  .codigo span{display:flex; align-items:center; gap:8px;}
+  .codigo b{letter-spacing:1px;}
+
+  /* ---------- Resumen ejecutivo (KPIs) ---------- */
+  .seccion{margin-top:42px;}
+  .seccion > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                padding-bottom:8px; margin-bottom:18px;}
+  .resumen-grid{display:flex; gap:14px; flex-wrap:wrap;}
+  .kpi{flex:1; min-width:150px; border:1px solid var(--line); padding:16px 18px; background:#fff;}
+  .kpi .num{font-size:30px; font-family:'Segoe UI',Arial,sans-serif; font-weight:600;}
+  .kpi .lbl{font-family:'Segoe UI',Arial,sans-serif; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; color:var(--muted); margin-top:4px;}
+  .kpi.rojo .num{color:var(--rojo);} .kpi.amarillo .num{color:var(--amarillo);}
+  .kpi.verde .num{color:var(--verde);} .kpi.total .num{color:var(--navy);}
+
+  /* ---------- Resumen ejecutivo inicial (top asuntos) ---------- */
+  .top-asuntos{list-style:none;}
+  .top-asuntos li{border:1px solid var(--line); border-left:4px solid var(--navy);
+                  padding:12px 18px; margin-bottom:10px;}
+  .top-asuntos li.ROJO{border-left-color:var(--rojo);}
+  .top-asuntos li.AMARILLO{border-left-color:var(--amarillo);}
+  .top-asuntos li.VERDE{border-left-color:var(--verde);}
+  .top-asuntos .t{font-weight:bold; font-size:15px;}
+  .top-asuntos .m{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px;
+                  color:var(--muted); margin-top:4px;}
+  .top-asuntos a{color:var(--ink); text-decoration:none;}
+  .top-asuntos a:hover{color:var(--navy-soft);}
+
+  /* ---------- Layout con índice lateral ---------- */
+  .layout{display:flex; gap:36px; align-items:flex-start; margin-top:42px;}
+  .indice-lateral{width:280px; flex:none; position:sticky; top:24px; align-self:flex-start;}
+  .indice-lateral h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                     text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                     padding-bottom:8px; margin-bottom:12px;}
+  .indice-lateral ol{list-style:none; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .indice-lateral li{padding:6px 0; border-bottom:1px dotted var(--line);
+                     display:flex; gap:8px; align-items:baseline;}
+  .indice-lateral a{color:var(--navy-soft); text-decoration:none; line-height:1.35;}
+  .indice-lateral a:hover{text-decoration:underline;}
+  .contenido{flex:1; min-width:0;}
+  .contenido > h3{font-family:'Segoe UI',Arial,sans-serif; font-size:13px; letter-spacing:3px;
+                  text-transform:uppercase; color:var(--navy); border-bottom:1px solid var(--line);
+                  padding-bottom:8px; margin-bottom:18px;}
+
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%; flex:none;}
+  .dot.ROJO{background:var(--rojo);} .dot.AMARILLO{background:var(--amarillo);} .dot.VERDE{background:var(--verde);}
+
+  /* ---------- Fichas ---------- */
+  .ficha{border:1px solid var(--line); margin-bottom:22px; page-break-inside:avoid;}
+  .ficha-head{padding:14px 20px; border-bottom:1px solid var(--line);}
+  .ficha-head.ROJO{background:var(--rojo-bg); border-left:4px solid var(--rojo);}
+  .ficha-head.AMARILLO{background:var(--amarillo-bg); border-left:4px solid var(--amarillo);}
+  .ficha-head.VERDE{background:var(--verde-bg); border-left:4px solid var(--verde);}
+  .ficha-head h4{font-size:16.5px; color:var(--ink); font-weight:bold;}
+  .ficha-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted); margin-top:6px;}
+  .ficha-meta .prio{color:var(--navy); font-weight:600;}
+  .versiones{font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);
+             margin-top:10px; line-height:1.6;}
+  .versiones b{color:var(--navy); letter-spacing:1px; text-transform:uppercase; font-size:10.5px;}
+  .versiones a{color:var(--navy-soft); text-decoration:none;}
+  .versiones a:hover{text-decoration:underline;}
+  .versiones .sep{color:var(--line); margin:0 6px;}
+  .ficha-body{padding:16px 20px;}
+  .ficha-body p{font-size:14px;}
+
+  /* ---------- Internacional ---------- */
+  .intl{border:1px solid var(--line); margin-bottom:14px; padding:12px 18px; page-break-inside:avoid;}
+  .intl h4{font-size:15px;}
+  .intl h4 a{color:var(--ink); text-decoration:none;}
+  .intl h4 a:hover{color:var(--navy-soft); text-decoration:underline;}
+  .intl .i-meta{font-family:'Segoe UI',Arial,sans-serif; font-size:11.5px; color:var(--muted);
+                margin:4px 0 8px;}
+  .intl p{font-size:13.5px;}
+
+  .resumen-jornada{border:1px solid var(--line); border-left:4px solid var(--navy);
+                   background:var(--bg-soft); padding:18px 22px; font-size:14.5px;
+                   font-style:italic; line-height:1.7;}
+
+  /* ---------- Anexo ---------- */
+  .anexo-lista{columns:3; column-gap:28px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px;}
+  .anexo-lista div{break-inside:avoid; padding:3px 0; border-bottom:1px dotted var(--line);}
+  .anexo-cat{color:var(--muted); font-size:10px; letter-spacing:1px; text-transform:uppercase;}
+
+  footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line);
+         font-family:'Segoe UI',Arial,sans-serif; font-size:11px; color:var(--muted);
+         display:flex; justify-content:space-between;}
+
+  @media print{
+    .page{padding:0; max-width:none;}
+    .ficha{page-break-inside:avoid;}
+    .indice-lateral{position:static; width:100%;}
+    .layout{display:block;}
+  }
+  @media (max-width: 900px){
+    .layout{display:block;}
+    .indice-lateral{position:static; width:100%; margin-bottom:28px;}
+  }
+  @media (max-width: 720px){
+    .page{padding:24px 16px 40px;}
+    .marca{font-size:24px; letter-spacing:5px;}
+    .titulo-doc h1{font-size:20px;}
+    .badge-tipo{display:block; width:fit-content; margin:8px 0 0;}
+    .resumen-grid{flex-direction:column;}
+    .kpi{min-width:0;}
+    .anexo-lista{columns:1;}
+    .ficha-head h4{font-size:14.5px;}
+    footer{flex-direction:column; gap:4px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="marca">RENFE</div>
+    <div class="marca-sub">Presidencia</div>
+    <div class="titulo-doc">
+      <h1>Hot Top News Renfe<span class="badge-tipo">MANUAL</span></h1>
+      <h2>Dirección Gabinete de Presidencia</h2>
+    </div>
+    <div class="meta-line">
+      Fecha: <strong>2026-11-29</strong> &nbsp;·&nbsp;
+      Hora: <strong>00:36</strong>
+    </div>
+    <div class="codigo">
+      <span><span class="dot ROJO"></span><b>ROJO:</b> Crítica</span>
+      <span><span class="dot AMARILLO"></span><b>ÁMBAR:</b> Relevante</span>
+      <span><span class="dot VERDE"></span><b>VERDE:</b> Positiva</span>
+    </div>
+    <div class="disclaimer">
+      <p>Este informe ha sido generado automáticamente mediante sistemas de Inteligencia Artificial
+      a partir de fuentes públicas disponibles en Internet (medios contrastados).</p>
+      <p>La clasificación, priorización, agrupación y resúmenes tienen carácter asistencial y no
+      sustituyen la revisión de las fuentes originales, que se citan en cada asunto.</p>
+      <p>Documento de uso interno.</p>
+    </div>
+  </header>
+
+  <!-- ===================== RESUMEN EJECUTIVO (KPIs) ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo</h3>
+    <div class="resumen-grid">
+      <div class="kpi rojo"><div class="num">9</div><div class="lbl">🔴 Críticas</div></div>
+      <div class="kpi amarillo"><div class="num">4</div><div class="lbl">🟠 Relevantes</div></div>
+      <div class="kpi verde"><div class="num">0</div><div class="lbl">🟢 Positivas</div></div>
+      <div class="kpi total"><div class="num">13</div><div class="lbl">Total asuntos</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== LO MÁS RELEVANTE ===================== -->
+  <section class="seccion">
+    <h3>Lo más relevante de la jornada</h3>
+    <ul class="top-asuntos">
+      <li class="ROJO">
+        <div class="t"><a href="#noticia-1"><span class="dot ROJO"></span> Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - El Confidencial</a></div>
+        <div class="m">El Confidencial · también en 6 medio(s) más · Prioridad 95/100</div>
+      </li>
+      <li class="ROJO">
+        <div class="t"><a href="#noticia-2"><span class="dot ROJO"></span> La caja negra del Iryo descarta fallos previos como causa del accidente de Adamuz - Revista Capital</a></div>
+        <div class="m">Revista Capital · también en 5 medio(s) más · Prioridad 95/100</div>
+      </li>
+      <li class="ROJO">
+        <div class="t"><a href="#noticia-3"><span class="dot ROJO"></span> Evacúan a 84 pasajeros de un tren detenido en Navarra tras detectar un fuerte olor a humo - The Objective</a></div>
+        <div class="m">The Objective · también en 5 medio(s) más · Prioridad 95/100</div>
+      </li>
+      <li class="ROJO">
+        <div class="t"><a href="#noticia-4"><span class="dot ROJO"></span> La caja negra del Iryo siniestrado en Adamuz descarta fallos previos en el tren - Las Provincias</a></div>
+        <div class="m">Las Provincias · también en 3 medio(s) más · Prioridad 95/100</div>
+      </li>
+      <li class="ROJO">
+        <div class="t"><a href="#noticia-7"><span class="dot ROJO"></span> Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - Telecinco</a></div>
+        <div class="m">Telecinco · también en 2 medio(s) más · Prioridad 85/100</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== ÍNDICE LATERAL + FICHAS ===================== -->
+  <div class="layout">
+    <aside class="indice-lateral">
+      <h3>Índice</h3>
+      <ol>
+        <li><span class="dot ROJO"></span><a href="#noticia-1">Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - El Confidencial</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-2">La caja negra del Iryo descarta fallos previos como causa del accidente de Adamuz - Revista Capital</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-3">Evacúan a 84 pasajeros de un tren detenido en Navarra tras detectar un fuerte olor a humo - The Objective</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-4">La caja negra del Iryo siniestrado en Adamuz descarta fallos previos en el tren - Las Provincias</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-5">La Alta Velocidad Madrid-Andalucía sigue suspendida un mes después de Urda y Ouigo aleja que reabra en el puente de diciembre</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-6">Rodalies R13 y el R14 entre Lleida-Pirineos y Les Borges Blanques da el servicio por carretera - La Vanguardia</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-7">Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - Telecinco</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-8">El aeropuerto incrementa más de un 100 % las rotaciones diarias con Madrid tras la interrupción de la alta velocidad - Málaga Hoy</a></li>
+        <li><span class="dot ROJO"></span><a href="#noticia-9">El caos de Rodalies colapsa los autobuses: "Vamos como sardinas en lata" - Libertad Digital</a></li>
+        <li><span class="dot AMARILLO"></span><a href="#noticia-10">La caja negra del Iryo descarta fallos previos en el tren que supongan "precursores del accidente" de Adamuz - Noticias de Gipuzkoa</a></li>
+        <li><span class="dot AMARILLO"></span><a href="#noticia-11">Abonos de transporte en 2027: Cercanías a 20 euros, descuentos en autobuses, Media Distancia y Abono Único - 20 Minutos</a></li>
+        <li><span class="dot AMARILLO"></span><a href="#noticia-12">Galería de fotos | Concentración de la Plataforma en Defensa de de Feve - Heraldo de León</a></li>
+        <li><span class="dot AMARILLO"></span><a href="#noticia-13">Ayudas de 100.000 € para el transporte de mercancías en Castilla-La Mancha - Cadena de Suministro</a></li>
+      </ol>
+    </aside>
+
+    <div class="contenido">
+      <h3>Análisis de Asuntos</h3>
+      <article class="ficha" id="noticia-1">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 1. Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - El Confidencial</h4>
+          <div class="ficha-meta">
+            El Confidencial · 2026-11-28 17:52 ·
+            Prioridad <span class="prio">95/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQdm5NcEJocUJyZlZ6T3FiNlo3b3hLM1dPcnNFLXAzZWd1dXFtRjdRREhxNTN5NU9oWW9MQVhFeWRRaHA2d3VIU2xmalk2UlZuM09kRk1aZ3duUldfZlNLQzF6VkxnZ3pyR29jTmZRdloxOEtYUUROVi1BY01hRS1IYUtuZDVXa3A5U0pCd0t3blJzRG82bUNFLTF6WWVESlZEaHFV?oc=5" title="Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - El Confidencial">El Confidencial</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPMERrS3NnY3JCRVVRR2R0ay1HRVYwZU5DcGV3cl85SXdCb01iUmZZSk0wc2ROd0xyWXdyZzgtQ0dWSkt6RzJLWk1aUkljVVlrUkNtaldZQlRvQ3BFc3hNcW1qYUNaQlFvMTJpeHdCdWRYRUR3VEdVNUcxbjhib0MzTVFuV2ljTjdRRUgwbFpHV0ZIQ3poY2RmUEdLVmEyYjhzbU15ODJzR2NlSVpxZzR6TnVlNmM0elB6S21iaUpHQdIBxAFBVV95cUxPclpDTy1Td1dLeF9CUWtxUm9kWHRySVQ4eEVhaXN1RllzTDQ3V2lVSDhQYVByeDYzTDdWNjlaMTRmVjMyR0ktUEtUVmtVckhwS0VMdHFielM1a2gyUnJKcWlqWlBpT1JQZERlVF9vSTFrMGxic3d3NXd2b013NE9kY0VsRG5vWHJzeVhHNzI2V3ZfVE9fRDR4OFZuSGMzdVIxb1N4a1NKS1VJeFhQYm5LRmo4bUx4SUtGYk85OTUtc1k4UW1k?oc=5" title="Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Aldaba - naiz:">naiz:</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQdnBlbFZVUWp5SjhwMDJHLVk3OTFuTGpHTXM0MVdMeThwV2FXa2VndFhkVUl5RFp4Um5BdE9iTHN5WXF1V1FlLWZyTEZMLWJVR3h5c19ET284alpiQkdXd29qdWxtYkZtV0N5UGNmNnE5ektJQ1BQdFNCeVJHcUtjVkxiSE1TVXpUQWxpTmp2N1g2dUdBNml1cGROa1FmRHNMaG1qdE9CbkI5bnF0S2VtUkozZ1JERnE1SHFRdXZ6V0I0Ni1LYk16RWl4SC1GaHhQZXptVXlWX3VRVUxINXFVWXVVVdIB4wFBVV95cUxOXy1fWTY2RjhiV0NncTA1bGR2cC1zMU9tUWYyT3lsM1BPRGtpZXMtRlJmeEtzVnI5R3BLdFlhUUFiaUw2dkxvOGYtRFZram8zb3gzVS0wR042QWNSd1RXamIzQzBqSTBTVEJhYVlvbmhKLU9wT3ZMR045eHZwY1NlM0FqQV9ERm8yR3pRdVFEQW1rVjdNcU5IUVVQZUxSSjJfMnVqQ3llZlZBQkI3aVk4emN4TFVhSDNkSDRSc0NtYjFrX0ZmbmVqd2NhRUd1UnpPMFpqcndmSXdTYmFWRERXUHJoVQ?oc=5" title="Evacuados los pasajeros de un tren en Aldaba (Navarra) tras detectarse olor a humo en su interior - LaSexta">LaSexta</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPZjI1WXJuOHpBSkIyY1QybnZBWElDaXBCa3gyQVJucEhRcWVoQ0dSSnZ5NEdMVlZWeVBnaE9QVmpJZkhKQU5sb29CYlQxME16T1ZXeDRLNnpIZDVPV2ZUX0NNZHhDVGMxaWJFMWIwMnE3ODZ0bmlRTGN0bEFJRkxzTjBUNTlmODB3anhySTZUSFhoN1lTeVdLbUpOc1RpVHdoOF9wWTZyb3IzY3QzVGplSGlxemVDdUk4alFHbUhyaFFRSUhN0gHfAUFVX3lxTE0yZm9DWGdDYTkwUFlwTTZFMXl2dEZQQTBVWThWRTd6SFNfNE5vbFFGeEhIaWtUQU4wenJwQkJPT3hyZGlwM1ViUU5nMTA4elk5eW9SYkFmV0FYaVpiRTM1eXJfbjJfNldka19DTzFFSE9SNUpTd01Ec1pwZVFxdkdZRFJQYTNFUVBkRWoydE9LU090SkYySnljZDdJUnp4Q1JYTWpqc01EQWlSSlFTNUVBT2pDYUtiTkJfejBaRWo5eEV6bnhmajFmNkxJR3pLUE5MUzQzSGNWM1JYMGJGYTQ?oc=5" title="Evacúan a 84 personas de un tren inmovilizado y sin suministro eléctrico en Navarra: detectaron un ligero olor a humo - Infobae">Infobae</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQa3dabVZVdEJuSkF4YXFYc0phWkprOFlVSXMtcmhIS1JHQkNPWVJBOTRfd2RRek1IYjF2eTNhYkFUY01rODhiRGhYZmtHMTYzNFFfSW56YkczMkJlLTdsZXFjTk0ycVB3WXpPQS1WV0lrWDJuUTcxT2pnbWdPOE4tYjNVN3dKZzdDcU1KaGRyd3lvYVo4YlY3ZW5nQzVkUm5qajNOZmVLUDRzUFY1dHh2OElnUWhMdmVJMU9GanFhWQ?oc=5" title="Evacuados 84 pasajeros de un tren que quedó detenido y sin electricidad en Navarra - Diario de Santiago">Diario de Santiago</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNMzdaRXkyckRXUU5NRU1ZVVpPcS1tbEo5TnJuSTlMVXU5QS1LRHRjSDBXcENWMjRCTklKQ194THdZdFluWUJ2Xy1reVNYUU1nbm9KSUNnZTYybDhTZFhaTGVySlR6QWFYWE9LYTlRNl8tcWFfdjEyRE5HUEMzYmRST1ptaVZodEtkZFVOYndabkRVQ0VNOVlNU2Nwd3NRdjVM?oc=5" title="Evacúan a 84 pasajeros de un tren en Navarra tras quedar detenido y detectar olor a humo - La Región">La Región</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxQampRZ2dPWEZSVjcwM1pDeGdxd2sxZmp6U0Z5VUR3WUptSFFHRG1xeHpCWFY4NE1hX2ktaGtGMV9TVnQyNEgydUdhTm9zU0FNYzZGUlJueFBZdWphWlRhVlZJdXdzQ3VRZHU5bE4yWjJnUl9ZVWsxbS03NDFPekZzRTdBY0NRSngxWm8tR1JJMjczMnhtdVQ2djdQZnNEXzJNbUFweDRXV2IzdWEzMkZDOENqMmxtUVp0UUtkckVSdkpEQy1vWjdzdnh0MWw3cjJYRVBHSDZZWjI5VUxxYUJjaDBYUmpOeE9rSENv0gHrAUFVX3lxTE9GNzFKVlI3REpVRFBBZy1sWVh0QXJJTmlKMkZheTVDQm9kNGI4WVRoQUN3WG9FYklWeGVtZV9NSjJFN3Y0QUdUeTRpbWlSb2ZYLTRFd3NGZnAtN2k1NVlqNDMtbGJLbnlxQkQ1Y2Z5b3hYeDFuNGJtZklfS2Vpd2FCNkZ0U1M4UDVlQk5uOVFiWThEYnR3d1Nsci1hMERMWFdGOHFVcVQ4bU1sc3dUNFI3ZkwxLU41ODIwamRvdlVyUGptVUNPb1NLX2VseWxrQ2pIX0VFR3NpYmxvcnZXRjNrWGp6bW5aVXFsUEk?oc=5" title="Evacuados 84 pasajeros de un tren detenido en Aldaba, Navarra, en el que se ha detectado olor a humo - Antena 3 Noticias">Antena 3 Noticias</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Ochenta y cuatro pasajeros han sido evacuados de un tren detenido y sin suministro eléctrico en Navarra tras detectarse olor a humo en su interior. La incidencia afecta directamente a la operativa ferroviaria y a la seguridad de los viajeros, generando riesgo reputacional y operativo para la compañía operadora.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-2">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 2. La caja negra del Iryo descarta fallos previos como causa del accidente de Adamuz - Revista Capital</h4>
+          <div class="ficha-meta">
+            Revista Capital · 2026-11-28 11:03 ·
+            Prioridad <span class="prio">95/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVW1QeXJHTDFZeUxEeDI3YmhHNU5oVUJ6TnE1VmhpdGYzMzR1MERBbFNNU2w3NUxyYnNTQTJVLVY1ZUZHbDVZU2NkV014ZDFvdlJNM0hoLVFfVEo4SUI4a01YMFlfR1lWS2tNMllHVDhEZndIZEtHNVNiV001MHM2TEV0cmN0MmFTUzBDTW92T0dub25Zd1M4WjJ1bG1tdWx2cWtMZnJmd1o0VWhlLUd4UFZmcG5rX2EtdXQ0?oc=5" title="La caja negra del Iryo descarta fallos previos como causa del accidente de Adamuz - Revista Capital">Revista Capital</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMFhWLXdqRjdCYlpvMGtDU0J4WjlkRW1nYklTQkM1d1VHVlp4RlRER0Fwbjk5eVhHdUhGd3BGS09SVFdzTkx5dXN3ZG9PS2d4TTUyY2xMb05CbjU2cEpWdldaV1ZaaGdjLTNzQ2tqUl95ZWp6bEJuUjBxamZsUF90cG9mZ3I5SThKQ2RqTFdWZ1RwR3hERVJrcGtSNFprckU5cTFBWnU3QUlYSzJOZ1V0RTFHem9XaFVRelZTSkZKd0lNaUVOcDl6Y0lVYTBZYi1EVzNwVEF0eDlaYzZrYU9Ma0tWSTlKd9IB6wFBVV95cUxQMFJHMXpZUVVOejRYYXBZLXFOWU1nOGxzSjA3YmU3eDhjN1VZaEEwTGRlMXd0cTJiZUF1LU45VC1yUjVMcXNXbTFHNXY5RjFTSmRkYzdVSnlnQ0NoZFd1MlYxNzh2T1JNdFB2T2dhaTA0Q0d6TWdyLVVaeVdlM3VPclRmSWJhdVY0SFpSbzF4RS1RcHFjRy1lbzc5YTIxbE9iMHdQZmtYbTVaZUVJOGZfVnJqSTNLMTVObllRNGk1RG9mN2Uxc2RfV184UDV6X3BvaFBvemV6VXdFeGRWdjVSS1hPMnU1NGNnYkVn?oc=5" title="La caja negra del Iryo no registra fallos anteriores que anticipen el accidente - Córdoba Buenas Noticias">Córdoba Buenas Noticias</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQQ2pybmh5VDNaWDAwdGo0YWxRaHdlUHJqSVo2T3B4T3FkUFBqb0RPT01IRFJOWmlRWWlZelRRSjVKWkhZOFhhSW5jQjNZN1gxeUFFYVZZYUFZOGhsamY1MUVPMXZjcGF6WHBpM2JTM3dqUEZpWkdNUUowUTJKVHdWY0hpdUpVTGNUcl95cnU2NUd5VlI2WmpGejZVaXBCSWfSAaQBQVVfeXFMTThUQ0h2bE1VV3ljUFdvSVJESTcyMVJnY1g1S0JHckhZUm4yWWFPbk5GaVVKWkZZcGlIV09pVWlnUm5fM01WVk1VVWpicEZnVU1EcDVhUGcxVnBxd29CNFY5bF96X1FDN3MxbndMR3I2WU96Y2ZHNmZBZE5TNTc5V3RSdzBNWmpHeml4M1NnTmZDSTZ5TDV3Z0pZa19PRWlBRUw0ejA?oc=5" title="Los registros de Iryo no muestran fallos previos al accidente de Adamuz - el boletin">el boletin</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOU1piY2Y4ampNRzRRMVl1ZWZMVUZxU3lfMDdQb3kxSTR0dU9nbU5KMGFUNlRMcEIycU5YaW5ERHA4bFhfYkxvZGEzckxYN0tDRll0em9mRHpaUTNVcUJFWXg2cm5xRmFFZXNOQVlIT3c3MXJvSWNXUDl0NXdVMmxCOHhOT0RNdFJ3UWNsdVhVcDJ5Nmc2TGV5a0RNRGlXNGppU1V0MEdORUVvRTFaZmFaMnlhS0lobGhhMVpaQjFsYWdPSFdIcmVISU1sODNreGNUTHY1ME1ZM3LSAd4BQVVfeXFMUHMxckxaUFNvWFBmb3ZreXVySkZqb1VaMl9IUmJnbnQ2YlNzdTNqT1FvWl9FUTNKcFFOcFpIN1dGdURtYTVJRm1wQ01JVzNFam8tZExPQ3A1WmpNTUdxd3JES3p5RXpSUEJHQWJwMFNuVGVkZkxlNXpodG1KZjZjTjg5RHVUcVVZR2ZidVdTRnN1UzFEYzBtbXlOd1NOLUlobjQ5bU1fMGJkcHk4Z1FEcVBzYzJ5TnY1aDJtLURTWW9aQlpBOTEzWFJMWlktbUlWRXBaN3VPdW1UTUZoU2NR?oc=5" title="La caja negra de Iryo descarta fallos previos en el tren como posibles precursores del accidente de Adamuz - Demócrata">Demócrata</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWGRFQkZ0QmViNUFkTmh2Vy1GVzhzMTV2NTQ5MEJnM3ctYmNoVzdCaWVBZHRtSGppQ2p3bWhLaW5TZmk1NnZZY19ZbWVVd0w5ZjRLaWRidnBfSjBuc0llVzVQRWZWbHQ5dHVPLUdwaHgwYjlrNUxVS1pjU1Vib0NzRHo5cVdOMUZMaGZsR0V1QldXRVVGaVdremZUZzJRZHg0WDVCNVBhclhGVHU3SktDOFJOdzJDRUpHb1ZiSmRSRGFsT2fSAcgBQVVfeXFMTzRDQ1hWSjZ5dzQ0cGtaZm1ZRm5QTkZZMFhaYnNzOFhQM09oNXhHa2VQQ2ZKX3RQbC1wVEtadU1kUVF6UGJoZ29uZmVtclBQc3ZBekpsNjBlczBQRURDaGZaUHFCRHBSM3pGbGd4N2cxeDgzQm84TmJrc1U0ZHlTT2hIZVZLeG9EcUdUQmQxbElyeWRld3FCSEM2SEJKcENMZ3p4Y1ZJREhtVXhaN3UxT2ZvT2k1ZEwzYlRSVkpjS3AzbXA1Vng2eTQ?oc=5" title="La caja negra de Iryo descarta averías previas en el tren como precursores del siniestro - Demócrata">Demócrata</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMimgJBVV95cUxOaDc2Tkx0YVhRNTBuSU9yNTRYNkZVSTd2cWZsUGxaNnhYSlQyMTZvV1NHNVN6dm4zaG5JWTNHMjVzWWJJM3lpc3dKcXNLNDktT2Y2eklMenFqTTZMRm54S0ltZW5mSDV1YzkzQkdoRlREUjNZWTJqWWc4WktHRVFmSWVfQUZsYm42bFdBT0t2T29tQWQwcktfZVV1dGp4bnl0a1htaEw5VWppOU5RZkoxSU5Nd0lLWVJiTER2YktlNUVFcncyQ25zU0luM2VtVUlPYzlwdFpLMWRYdnVzRnZZd182UFR6ZEkzQ1A0TkRwMFM0aTJaYU9zZkNfQ2o1TGpKZ2NZajU4RXZTcHFFYzY4X040ZnhpbEJnZGfSAZoCQVVfeXFMTmg3Nk5MdGFYUTUwbklPcjU0WDZGVUk3dnFmbFBsWjZ4WEpUMjE2b1dTRzVTenZuM2huSVkzRzI1c1liSTN5aXN3SnFzSzQ5LU9mNnpJTHpxak02TEZueEtJbWVuZkg1dWM5M0JHaEZURFIzWVkyallnOFpLR0VRZkllX0FGbGJuNmxXQU9Ldk9vbUFkMHJLX2VVdXRqeG55dGtYbWhMOVVqaTlOUWZKMUlOTXdJS1lSYkxEdmJLZTVFRXJ3MkNuc1NJbjNlbVVJT2M5cHRaSzFkWHZ1c0Z2WXdfNlBUemRJM0NQNE5EcDBTNGkyWmFPc2ZDX0NqNUxqSmdjWWo1OEV2U3BxRWM2OF9ONGZ4aWxCZ2Rn?oc=5" title="La caja negra del Iryo descarta fallos previos en el tren que sean «precursores del accidente» de Adamuz - La Voz de Galicia">La Voz de Galicia</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>La lectura de la caja negra del tren de Iryo involucrado en el accidente de Adamuz descarta la existencia de fallos previos en el vehículo como causa del siniestro. Esta información es crucial para la seguridad ferroviaria general y afecta al sector de alta velocidad en competencia con Renfe.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-3">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 3. Evacúan a 84 pasajeros de un tren detenido en Navarra tras detectar un fuerte olor a humo - The Objective</h4>
+          <div class="ficha-meta">
+            The Objective · 2026-11-28 15:06 ·
+            Prioridad <span class="prio">95/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPaXRqWG15MVZhWmtEX0FhYjdvanlFenBjODVVVjJ5b0VaOWNiN3Rub0xVaGRhZnJXc2NBSFJJVEpzUkkwekpIT3ZpZWJFS0RUd3J1VEpEeThTQlZBVG9PTk9HODF2bnNxanU0YlpxWVlZbk5rd1pwRWNQQzIzejF4QVNxdWNLRE8wWnZpVC15UnJtVWpzNzZ30gGcAUFVX3lxTE52Ym9sY0ZYaFNPRlp2c1JDV3lYZUxrMVoxTUFIWmI2OEMtQ3dhRGViMVVXTFVrQU96VlBuT2txUzBMeHdDQUx0TUR1R0xfeEZsei1YR1o5eVJQTFgwQ3pYSVVNa0pjVnZGSV9WZW9XazVJU0pEUjgzaTRidGs4RXZuSHZURmxfRTBCUkxCNnBxQmRRWHA2ZkE4QklLRw?oc=5" title="Evacúan a 84 pasajeros de un tren detenido en Navarra tras detectar un fuerte olor a humo - The Objective">The Objective</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFA3Y2FBRVIxYUFnNURCZ1RWUWpYbXJGdmtkUjNRbi1GNHFTNHlkdzV4d0F3Q2Fpa3NGYlZRQzZLckJtM1hnWmlDY2ZtSDQwYmdybTl3MndEdHlnMUdhZE9PSmNCTk9KNFBrN3ppbzFhM01iMHhvUUN2UGZR0gF6QVVfeXFMTzNacU5ETzhpVmRNUkNhbzkyT0JCNlRGX0RrblhXYjRqSDdXOVozOHVrSy1jbnhWNER5ZHNhVkN4SE93WXdpUHRiQUw4MnFSTEpRVWFQM2VMLXlWckUtdDAyTHJUdnR4LTI1V3BnLTF1Ym41TFZSaWExNGc?oc=5" title="Evacuados 84 pasajeros de un tren detenido en Aldaba (Navarra) tras detectarse olor a humo en su interior - El Mundo">El Mundo</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxQZWl2b1dxSzJ6S3hzSFUzSE1fYWNtQXpiX2ZIVGk1YUVsaF9lUlN6T1NseFhPZW1HVmlxVHk0SzVEaGNHLXpyLUFXUGJtM1hBWDl6RTZvY3pEZ0pYQmZpUlJVaG9EX2FRQ2NpTHpITkdWUzU0WjRmYnVjQ0dIM2xGdjZsczFBdnBFWlJhNWhkYnBhQTlZMGxjVm5MVk1XMDFIMGZYcDdqOHlZbUhEOVBMVF8yenU5SFJjRDNNVldFdXJKMzBsTEFmRjIzQ1B5QUE?oc=5" title="Evacuados 84 pasajeros de un tren detenido en Aldaba, que ha cortado la circulación sentido Vitoria - Diario de Navarra">Diario de Navarra</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxORllFbHQ4OVhuVnI4R2NJTHVyY0h5NFZZNkRBSmpqczluWjlweFhXOVcyaUNyTVB2ZlMyY3FiQjR0OHY4MWIwalNNQVRuZzVoYlh5MUlMTFZ1VFJkTllOUTBxcDRrTXoyalBZbzByZGptLU9kdDhPTk03REZCQ1BPTmhRZmNZSXRIbVp3UVN6ZHA1TmlzbGpzNHdwcElKZGV6c0RFTmpuTUlKQQ?oc=5" title="Evacuados 84 pasajeros de un tren detenido en Aldaba tras detectarse olor a humo en su interior - Europa Press">Europa Press</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOX3RUVG9DRkZLX0otTkkxemYtV3BGcWt4WUNIbExBVmt6eWx1NVFvMnFoV3JkdS1RY0pIcmtuSGxZVEUxWGRtN25JOHU2NkMwUGkwa2kyYTZJd2pGbHFLbWVaYVRQYVNsaHJGSHYxaFVmNHAxYUw4al84QWtMQ2NyRlZrVWUzUzFiTDJHWHJKRnRKVFFMWXR1dVF3SnhndmPSAaQBQVVfeXFMTWJ0bEFHRlBSSnJXeTJ6OF96OGhJalI1RGZwZzNQV0RxQV9lSHpnNk1WQnlHQW9PUHc2NmYtMmtuQVllR21iajlsUS1BQ251bkRURFdmZ0ZTVFRsRDhJSUIzS1RIeEFIMjhjamVCNDhfLVc5VEx1dGRoNldkeHhTWGRFeGtEdjcwQ0ZlYTZPa3NWYjZXTkNsX3lfWGd2X3M1b0lhSVI?oc=5" title="Evacuados 84 viajeros de un tren detenido en Aldaba y cortada la circulación hacia Vitoria tras detectarse olor a humo - Noticias de Navarra">Noticias de Navarra</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZFJiOGNsVkVESXVCcGhrZHRoYVJXeUdiVDZpMk1VQlhpVDBudE1GLWlGSXdmNS0zdWJPLS05aXV1U3VEOVVFRS1wckxrWWFVc0ZrS2JwVlRhdFpNMVdIbkdBY3VOYklxQXJlQ01weV8yRHYyRmwtUGJzalR4dmJwMHJhU09CQkFOMGNTb2JFRzRlWl96LTlDMDV5bm1lRlZ2MkEwQzdJMHRIU29ZbHpfdC1INzROYmlSc3NEcFRiRG0za3Zxelc5OFlSdUVmT3hHeFNPV3ZQZl9nb2RfYlRXN29TR0gxWUZDUEQ0NUZ3cS1YVHJkemZPTmktekFhamfSAYQCQVVfeXFMTmJxZUlEWW5nbFBHanNEWHpkVHNZTjRFTWVzQVEyTkhtN0tVajNMX1MwQkQ4eHRySExMaktxLXZxaWl0dEJlWGhmM2NnTG4ydWRmZENNYTJ3MmlkMHpOOHpqREtfcHMzbnNIVGNCYXZLQmxxM1NzbndHSUthUVpTeTlhY3Y1LTFSRGppbUxJNDRHQVE5LVJleUppdTdRMWY2TDlCRzNfTmNrSFQ0d0trT1VIcGlrTmZRUjRQUkVkbzRKZ1ZzR0dNNEJjeG95eFVrcHBfV0p3Y1dnZjdqM2tzTXZ3Y1EzNUFmX2xsQk9mZVFqdlR0SjB2amlDRUlBNWhfZXJ3X1E?oc=5" title="Nuevo incidente ferroviario en Navarra: evacúan a 84 viajeros de un tren que ha quedado detenido cerca de Pamplona, en Cendea de Iza - Navarra.com">Navarra.com</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Un total de 84 pasajeros han sido evacuados de un tren detenido en Navarra tras detectarse un fuerte olor a humo en su interior. Este tipo de incidencias operativas y de seguridad afecta directamente a la fiabilidad del servicio y genera riesgo reputacional para Renfe.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-4">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 4. La caja negra del Iryo siniestrado en Adamuz descarta fallos previos en el tren - Las Provincias</h4>
+          <div class="ficha-meta">
+            Las Provincias · 2026-11-28 13:25 ·
+            Prioridad <span class="prio">95/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNT1RmUEE3RGxJU3BIWVM1bUlpQTA0Mk1LMmlwTGdMa1RjSEVucHh6Z2g3XzRWQlBPWTBSLWhsSWFLWkdaOVpxRm5rbWE2WnV3ZjZZYWtwaXVlMzludXhLQVcydnh3SzgxOTVMbmR1TEdRMk4xWUhad1d4QmVlem93US1keU0tV3BQelpCWVowZzcxNHVxRmYyd3AyUVMyRFM4Qy1SSHRlQi1Qd2Y1bFZj0gG0AUFVX3lxTE5ua1l2dC1Yd1haN1JjS0V3RHhsNEd3SWFNZ2JuUC1JakRJYnFvTzNqVlhYMm1IeFZ4Vnp3c1g5WmlEZmFkVUNqd2JfeExUTEQ3R080VTNWRFlBSUJvX0JhdDBTZDFQMjU5UHgzN0F6NTJyWk8yRGtDYlE3Sy13N3VSQzlUQnRiWHFMNlJxQnNpZ2I2czlIMGxEMUQ3dGQzQVk0bGU3ek5LRmxxbGZQclNha3pZcQ?oc=5" title="La caja negra del Iryo siniestrado en Adamuz descarta fallos previos en el tren - Las Provincias">Las Provincias</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMizAJBVV95cUxPZ2tfWXQ2dkpkMm1ZMWFBanFuaEcxN051NVgwdm8zc2FMZVBVX2p2cVdIdV9HVmU4bEdoSFlSMWpvYU1WZWM1UHdaYUFxX3oxcERSbmNpR1BIcF9IWTRQczJFU1pYbjktY2xaTkxZQlZmOHZqeHotc3ZwV3lFTWF4TUl1a2FVaHN5VzRtUmM2ZmY1Yi1lU08zUDAybWF5Q1BFanFidnlnUlA0bVF0RGE4ODQ4YmhnVkNaYnlBa2QzNnpibTBxeUJlc2MxWmhNMldXbGVRZUNRV21rcUNwdG1DaDBrdWpJMUtGY3hMUGRxQzZ3X2laZ2RfR3FxVmpUTkZLZHdJNjV4NFBZMTlHemFlaXY5TmVaaVg2NDZid2djbUhaR1RjMllLTTZ3V2lyQm1zSU1HY3pGbGktWkdrTmpLd3d5Q1B6WWU4XzJCWNIB5wJBVV95cUxPM1c5UFJNRklRYW5POThjeWZlWGRwS2EzdlhpRmpkeDE5ME1iVWNQNTBRUXBKdkNqQXpQS21od2MxMFpmZmNFX2lON3ZJRk56U3JYWU9GUlBvN2hfa095dEFRdzAxVnBiZ1RlbGhRVXBGeDgwaE91UEJQNlc5dFl3TmdJZF9Tak1rNGdPZ0dGNW1iWWYtQm1BNEVvWFFGWjJDeFNhTmswZTZFdmpUUklxOFpGcGJGNmxoQU14WnhROTdpUnk5aVdrSUJ6Y1RNLUdncS1oTkcyYXJkZW4xUEFDNmxsWVFBR0tVV2Nqd19CdDlRNy1UTXYzcTg3WjFHZ29jMDFfLWtWNkNudkMyVFVkMVpPQVNmSWNablZSaWl2Y2JSdXRKdndHdVJ2ZHJTLS15Y0NoMWVucVJSaUdhZ0Iza3JlX1B3WkY2eHJCMW1vcWlkeU9RUHV5SElHSEhUUkg0VVo3Tm5ubw?oc=5" title="La caja negra del tren Iryo descarta que hubiera fallos previos que puedan considerarse “precursores del accidente” de Adamuz: las anomalías registradas son posteriores al descarrilamiento - Infobae">Infobae</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxPV0Eydm9WeEMxMUVuMzJPN25qRE01Z2YxVHI1RkcyLXZSM0VqeGptMVlIZW12TDZCNnRmdlR5X3dwOEp4SnpURFN5ZE5YRER3UXprV1JPTE15aXk1MjNjU3RXa0toWmhFOXZwcXYyQ09Zb1g0NGhyb1BTMExEVnRkRXdhMktVVWV6ZWtHb3cyLUNzaWEzQU5FZ0tfcENWOUJHWDZSbldpbTVfSmt5ZFYwYmtzQjZGeTRGbU8yQy1wOVhwcGQxVm1KakFVT0lTZ0U4RDFEWk1ENndMYk9leFpBVE9yRGlMNUpHdmpwa0YtWFXSAfYBQVVfeXFMTkNWRHZtNzhQMWVybUJVMnNoLVdxZHJfS0Zmd01tdk1wV2NRcnJ6WjFLVFllZTZkb3E0U0Jjb3lUcUVUR1dWLXp4RzVoY3cycjJOYzVFSy05QVpvcTI4UUlNTHc3TmlZSkNBOGJDUTJJQkt2LTdBNFROZWU4SEJESU5WSGZHM1JnSmI0VjB0N3p6ZjBHOE9lU2dtM2E0bmw1QmdrNXpzeHl2czhrMGM0bVV2dzN3dkVfa2tFU1VEM0YxT0xJQU5EVlhNNUZKNW5abTN5MXdVc1hUQ3NmdF9YT2h4dUM3UGs1UDhLcFltRi0ya3FreU5R?oc=5" title="La caja negra del Iryo de Adamuz apuntala como causa la vía rota responsabilidad de ADIF al desvelar que no hubo fallos previos - El Debate">El Debate</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQaTI0azdoTmtwbXRGcWVkOWR5b3MzMDZieElqaFFQRGduejluSHJvWHdhcFpSUU5rNjJLc1h4ZTdIekF4RmdpZFJqQWNXLThiU0I1X2JkTkI2cXh5UTBVbGdpanN4WWNpWFN5eFA3Wl9WTDVJc3FLQS13RzFYMEpZUElrZmFEUW1KNUgyd0swdERDUFU4ZVZpeTBkY24zZFY3blhFSGFnRElObkQ4NTUyZWVRblBtcU82bmfSAb8BQVVfeXFMT1JsVGNXVzZzSjAyOU56Z05sS0NGNHhrMmpDT1o5dE01LV9vR1plTUlEVkw1d1FqZUgwWk1zckY1NS1pVkNXMzR4YWZlUFE2QUVWNDg4SnF3Y2EzR1dSZEhDYktQODhzeG5jeS1pLUllNVhPQXFRZlZZS1FsRUVMS044bHY1bVE0ZDhKTnBLSzRIMHV2YjduN1FZLU80QUxvd1hQbm5TOHF0YUdQS0luWFVKeEgwMV9VVWtwcHpkVjg?oc=5" title="La caja negra del Iryo descarta fallos previos anteriores al descarrilamiento en el accidente de Adamuz - ABC">ABC</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>El análisis de la caja negra del tren de la operadora Iryo siniestrado en Adamuz descarta la existencia de fallos mecánicos previos al descarrilamiento. Este informe técnico es de máxima relevancia para el sector ferroviario español al esclarecer las causas del accidente e incidir en las responsabilidades sobre la infraestructura.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-5">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 5. La Alta Velocidad Madrid-Andalucía sigue suspendida un mes después de Urda y Ouigo aleja que reabra en el puente de diciembre</h4>
+          <div class="ficha-meta">
+            20minutos · 2026-11-28 07:59 ·
+            Prioridad <span class="prio">92/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://www.20minutos.es/nacional/alta-velocidad-madrid-andalucia-sigue-suspendida-un-mes-despues-urda-ouigo-aleja-que-reabra-puente-diciembre_7065793_0.html" title="La Alta Velocidad Madrid-Andalucía sigue suspendida un mes después de Urda y Ouigo aleja que reabra en el puente de diciembre">20minutos</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRUhEUXd2ZUdra3otVm93RGliR0huZFB1VzAzTVNEdlQ3dUR2SXNuczNwQ2czbno3dnNsVXlsdUgwZWpwNjBmSGJGNG9sUi14QTQ3YzUyYXFwc3RVcDdhbm1JUDdiNjBPWE1BdzdZTGkzUVE2aE44MjlxSk1BcVYzdDk1R2ZiaXpoaktN?oc=5" title="Ouigo prolonga al 12 de diciembre la cancelación de sus trenes entre Madrid y Andalucía y deja el puente sin AVE - Merca2.es">Merca2.es</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>La Alta Velocidad entre Madrid y Andalucía continúa suspendida un mes después de la incidencia en Urda, requiriendo pruebas de seguridad adicionales tras la reparación de la vía por parte de Adif. Mientras Ouigo aplaza su regreso al 12 de diciembre, Renfe consulta a sus pasajeros sobre alternativas de transporte, evidenciando un problema operativo y reputacional de primer orden para el corredor.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-6">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 6. Rodalies R13 y el R14 entre Lleida-Pirineos y Les Borges Blanques da el servicio por carretera - La Vanguardia</h4>
+          <div class="ficha-meta">
+            La Vanguardia · 2026-11-28 11:12 ·
+            Prioridad <span class="prio">90/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZnpXU2U5N05wSUhVNEd4MGdoUVlVQkJzOUVMdjIyZHRFSGRIQ2tRd2dRRDNSSUw4Zjg5SVh4OHVFTXRmbnN2TF9LZ3JoSU1TRmhaQi1JX2FDUEY5VWVfR1ZNYnVOZnJzY240RHd4anhkQXA3b05ObzRBVUdBaDF4NDlZam9NRlY3amNZcExrdVk5YkVsYmhhczRHVW1MZTJpMHRNYjRHUVVvQ0J3QkV5SU1LUExzNXRNTVBaTE1MSmNiTl85MmpzYWUxVXNwTlE1aGFGX3p30gHbAUFVX3lxTE04X0hZZWl2Z0RxdWlTeEpJT3RHekt3Z3lwMjRhV0VRQ2o4SEt6eUNQRUp5UDRFRi1IYS1LOFdrWEd1ZEwzMl9DQ010c1pGX3JFN2JwRWNZTXNtakx2bG1iZFBVLWpwUHJSemdSU2Q3a1VqcnJ5S3NZazVzaFMyUDZyaVBvbjdtRzNkZUNKUnYxc0tPMmtzdVF3VlktMmhkdW5xbFhrSE5rWnNyN0xMOE81aWpLWURRa2xsdDhTM21EWkhpUnJWWjN0eWM4QW9uQTl6RC1TYnVxR3ZhMA?oc=5" title="Rodalies R13 y el R14 entre Lleida-Pirineos y Les Borges Blanques da el servicio por carretera - La Vanguardia">La Vanguardia</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Se interrumpe el servicio ferroviario en las líneas R13 y R14 de Rodalies entre Lleida-Pirineos y Les Borges Blanques, estableciéndose un servicio alternativo por carretera. Esta incidencia afecta directamente a la fiabilidad del servicio de Cercanías gestionado por Renfe y genera un impacto operativo relevante.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-7">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 7. Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - Telecinco</h4>
+          <div class="ficha-meta">
+            Telecinco · 2026-11-28 18:46 ·
+            Prioridad <span class="prio">85/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNTHZ5MUYwcWlVR2JYd3RxTzJxc3owZHFVWmxnTmpKT2t5S3NMVVA0bGN2clJtalBtZDgxS2RIdHQ2eTc4dHJMdU5EZ1p2cFpDdmFSNXhWOHBVQ24yZlpvby1ENlNqYWUteDNLYW8tc2dVeWNJV2p6M2JvSmJDN1JUVkxwNnFWOEhtbW1UbDQwT0dJZGxFYnNvdkJFa0U5UlJfNEtvQzhxYWlOY0RFa3dHaEl6bXRaVzBITkVaZjFYWnhNRmxVNjBsc0lFRQ?oc=5" title="Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - Telecinco">Telecinco</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPaGZ5YXJxQ28tV0lvZmx2ME9oNW1qUWpSX2dGNkVsQ0U0N0hSR0I0RVY2VTZpaG9ZMmpjXy13RDZaV0VzRjByeUgyMHRhR0FxbXZiWGRCS2V3QWhjNnR3blVJWlQ5NkpWUVc5V0xhNWYxVEVtQThCSGJ2dEt2cElRZEUxZ0dQZ1dkZUZWcHVFRXk0NU1Jb1RkNll30gGfAUFVX3lxTE1UYVBySXVHWGstWElSR0RfX0ZXTGstYWR3S3dqUnBqOFg4X3diYndoNFlrUlozNFRqajI4aFB4QVNBTWNiZ1RGOWFtZWU3MlBPR0hLRFdIVTRKTm1kUkZFX3hWME9LTndYR2ZfbXNRN2NaUUp6Y3ZaakU5MjltVzhMei0zT3dnLWpuY1VWSVE0SFVXOWNmVFZjWnBabkpDVQ?oc=5" title="Evacúan a 84 pasajeros de un tren en Navarra tras detectarse olor a humo - Demócrata">Demócrata</a><span class='sep'>·</span><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNWmpQUnlCUjM0R1dUYk5maUQyMWVLbGswYUtRbWNJNlZsWEZXSGZhQVdoQ1N4VTJRTTNVV0taN0xFTGczQ1JUTEt6NFZsTjdUZi0zYnlOZUsxaURNU08zMDdEYzV2UVlRMmxGNTB2RjhnUzc5RDkwRTJzbTJoUWNMMU1oZlZ6Qy1ZZjgtXzh5NmVKSFNrNDF2NVkxdjZPeVBVanpiSk5wcFdxaXo4VVBaNl8xdGhKbG1HQ01ER3QxNTBSNWQzREFqdVVXZw?oc=5" title="Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Aldaba - ORAIN">ORAIN</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Ochenta y cuatro pasajeros han sido evacuados de un tren que quedó detenido y sin suministro eléctrico en Navarra. Esta incidencia operativa y de seguridad afecta directamente a la fiabilidad y percepción del servicio ferroviario.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-8">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 8. El aeropuerto incrementa más de un 100 % las rotaciones diarias con Madrid tras la interrupción de la alta velocidad - Málaga Hoy</h4>
+          <div class="ficha-meta">
+            Málaga Hoy · 2026-11-28 12:36 ·
+            Prioridad <span class="prio">85/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOcnp5a2xxREktMkRnVUE4TV9UdEtZT3VSdkpIRjdoQWo1cFFYcnJUdnJIaFlQb2hWYmE4Q2tkUmM2S1FvQkdHbTc5QVpSNTNYTURucFZ1Q2NaMklBbS16RVNKcm9UUDdXRUJkYWJxM2d3Z0Z6NzVhODV6TWZTZXFCQWdkYzRVOXNza0lrR3lCcEZPU0hl0gGaAUFVX3lxTE9Icm10cFJGUXNwSnkzR2pQYjQ3NXktd0RUWjBNNXVXUnAydHhWcXJGakxiOFZrcndlVnhDX3NWa3JObWFvSWllajAwbTJHZXZZNUdNc3NYWS02Qm1nU3hoVkhRUTJ0Qy1tYWZJdTdEZFlKbHNoLXVsLWt3MktnSXlEV0ZVYkQ0bGhKMFZidjdtX05lSGpBS2ZGV1E?oc=5" title="El aeropuerto incrementa más de un 100 % las rotaciones diarias con Madrid tras la interrupción de la alta velocidad - Málaga Hoy">Málaga Hoy</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>El aeropuerto de Málaga incrementa notablemente sus conexiones aéreas diarias con Madrid como consecuencia de la interrupción del servicio de alta velocidad. Esta situación refleja el impacto operativo y la pérdida temporal de capacidad ferroviaria en el corredor.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-9">
+        <div class="ficha-head ROJO">
+          <h4><span class="dot ROJO"></span> 9. El caos de Rodalies colapsa los autobuses: "Vamos como sardinas en lata" - Libertad Digital</h4>
+          <div class="ficha-meta">
+            Libertad Digital · 2026-11-28 10:13 ·
+            Prioridad <span class="prio">85/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxPeDNPejNKYW1veVN1Tmt5bm9ZZ3c1NURjU291X2FXbEZlRXEwSW1Db0xjaXN1TkEyaFd4ZkZJVFVocEVPMFh2Rjc5VDcwQXMyejY4WVlhQVpFYWNiOUZadnZ2SlhOMkZxUlJsbEZKLVJCNy1uMUp0Rmw4TVdPNG1oelZXOTZINGItdjc0cnFRMDJhTEFwcXZ5NnFaMlpMZG5NVDMtcTRLb3lITE9RMlFFMk1HeTM4cXVUOHRUd1E2N2poMlBlbWRLQ2dOTGk3SG5YS2c2Y1NMU2ZZSVN4UFV5MTJ2SjRGTlhVZzk5VlJrUzTSAfsBQVVfeXFMTVFscjFENlNlRXRLQ0lkZE5Qd0xvdXZiLWZlUWdscGItRWFQOGFGNzZYZllkcXdDTW0wUXl3dG8yNlRfZ1dySmxlVS00bUxHZU8wLUNnQXlOVWwwbjVrdFB0VEMzam1sYlNGWjZwazFjMTBmbi1DU2RfeGRtZHFKWWlfR2lsWERpaEQzMVFXWWpHQUtJYmVlMWloM2l3N2dSeDdZZm4wcjYxWGktdFBMb3JrNnl0bFQ4UVFjcktMcTQxOE0za19DVEJWSzJnYkptaXV5ZC1kbUFicjRSOVpwVjZfak0xemhIWGM2MXFlNE9jRjRncFJ6V1pNVFU?oc=5" title="El caos de Rodalies colapsa los autobuses: "Vamos como sardinas en lata" - Libertad Digital">Libertad Digital</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Las incidencias y el colapso en el servicio de Rodalies provocan una saturación severa en los autobuses alternativos, generando quejas de los usuarios por las condiciones de masificación. Esta situación repercute directamente en la reputación y calidad percibida del servicio operado por Renfe.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-10">
+        <div class="ficha-head AMARILLO">
+          <h4><span class="dot AMARILLO"></span> 10. La caja negra del Iryo descarta fallos previos en el tren que supongan "precursores del accidente" de Adamuz - Noticias de Gipuzkoa</h4>
+          <div class="ficha-meta">
+            Noticias de Gipuzkoa · 2026-11-28 13:48 ·
+            Prioridad <span class="prio">75/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxON2NPNmNHbEhHcFhMLTlqVUFtZ0tlR2dLZm5FX0toLVUtU08xVzNpSzY0d0N3cWNYdDRPSTNlZXMxcDBlZ1Q5SVVpeV9jQkFtRF9wWS1hZ1VEeWtkRDZfOUItZVRCb3VFd09NOVh4OTRqLWVmNC1ZUFpGSEk4WFp3eHJFRkZ0amZSR0xtVjcyaEZKMV91Y2w5LWFiWVFpRGlhSlFIVE5KbzNHQmt2aU1RblZNaUo5ZWJyLXFTRlloVVpUSmRqS1JRXzFtRW00Znc5WTB2WkYyN3cyRHpudldrcDN30gHnAUFVX3lxTFAxT0x4Z1NadzVuUjM1Z2k0R1pHMzB6Qk1OR085Qk92dHpyZF8yTWVna1ZsVHVmMml1OWx4QUtaRkZUVHZNS1hkRzlMaFBhREoyQnI2dWp0U2Zlbk1FaXFaOFRoWGF6R3hIOU1XanZkV2s0RF9qTDlfU0g2QTNXMm9tT2hwNm9wbEFCSVJ2Ql9mZm90Z1JUZjlHcU02SjVKRnhUNHRNRmtqd1BmZFhieWs2S0Z5TnZYX3VWZ1RFMDdDOWdCWkQ0dm9EUXdlTFJ2TzNYQU5sTnFFcG9Oa2VjLTRBTXg1T2pfSQ?oc=5" title="La caja negra del Iryo descarta fallos previos en el tren que supongan "precursores del accidente" de Adamuz - Noticias de Gipuzkoa">Noticias de Gipuzkoa</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>El análisis de la caja negra del operador competidor Iryo descarta fallos previos en el tren relacionados con el accidente de Adamuz, un asunto de relevancia para la seguridad ferroviaria general y el análisis de la competencia en Alta Velocidad.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-11">
+        <div class="ficha-head AMARILLO">
+          <h4><span class="dot AMARILLO"></span> 11. Abonos de transporte en 2027: Cercanías a 20 euros, descuentos en autobuses, Media Distancia y Abono Único - 20 Minutos</h4>
+          <div class="ficha-meta">
+            20 Minutos · 2026-11-28 07:00 ·
+            Prioridad <span class="prio">75/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbGFjZjJOem8wODhINGFpRXhaaEk4S29EYWllX1FFbWdGV1ZGNnlCWUdkSm1FY2hGRUQ4OXRpSDVwTkt5SVBhMmM5MVlSM1Bvai1HSlVjUnVZYm9LVkhCWGItbDFkb0VISHZEWjRmb1lQaDMxWmpEOVZNWXFEM242cDlMeXpRU0tLbTZtZXA2Ty0tT1JHMDBQdW1HdUJ0Q3RUekRoVHFuckxVdU5wdDBoLWF1Nm9EbXU5TUV3NEV0bUh1ZlNMSlNpR0k5ck1STXFEa2dYQ2xn0gHbAUFVX3lxTE14ZGZaNUk2QTVNN0JLU1RfRktiZ1ZhWk9TYlRTUlJsNGtRcUo3ZzZ2YlRZWkZhdTNYQW5JcDM1UlpoLXkxd2pUX3JhOFZSSlVHMFd4MDVsOGtJOVZGRWdaRjdVeElyc2VMZFVsLW12cFNsRWtrQkdMTEVtNi1tRDdjaFUydVUzNmp6XzFGV3FWQ0pFbnFRRVVDLW1JU0ZUbkxScU1wdDZQcnRNSC1LZ1o1SFRyZVZwNnkwQmppclAtb0p3UHJ5MjlLRzh6ZlF0OVMxLTV4Vzhub1pVVQ?oc=5" title="Abonos de transporte en 2027: Cercanías a 20 euros, descuentos en autobuses, Media Distancia y Abono Único - 20 Minutos">20 Minutos</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Anuncio sobre los futuros abonos de transporte previstos para 2027, que incluyen tarifas específicas para Cercanías a 20 euros, descuentos en autobuses, Media Distancia y la creación de un Abono Único. La medida afecta directamente a la política comercial y de servicio público que presta Renfe en los núcleos de Cercanías y Media Distancia.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-12">
+        <div class="ficha-head AMARILLO">
+          <h4><span class="dot AMARILLO"></span> 12. Galería de fotos | Concentración de la Plataforma en Defensa de de Feve - Heraldo de León</h4>
+          <div class="ficha-meta">
+            Heraldo de León · 2026-11-28 14:14 ·
+            Prioridad <span class="prio">60/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOTmgxMDRFWlBJTGlENGEtOHV3bGNNTHBUczFIdHJ5V2JqSXpiNUhCOUF6WEdVQ3FzTU9ZU1Z0OHRMbzl3Q2xZWVNzaWF1eHdUOUJPSVZpbGtlM29GYVNMNmhWRkVCYmkxblZLazk4V2JKZWVUWnhIYWJlM0tnR0hOUGh30gGHAUFVX3lxTE5Pb1NmekxMVmtfUldsMkJCLU5kczRwQVlkWUtwUExGWVJzdk9hOW5MRUROeUZmRlU3dDRMVXJxem1Ob1I5U1dnRmZ5MnNMU09LTEt3eDMxZEcwdnlKWmR1OGZjVjZydVZ1Qzhjb21SOWJNTHhhdlhRaTRwRm1VSy1iVUR4Rlp0QQ?oc=5" title="Galería de fotos | Concentración de la Plataforma en Defensa de de Feve - Heraldo de León">Heraldo de León</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Galería fotográfica de la concentración organizada por la Plataforma en Defensa de Feve en León, reflejando el descontento social y las reivindicaciones territoriales en torno a esta red ferroviaria de ancho métrico.</p>
+        </div>
+      </article>
+      <article class="ficha" id="noticia-13">
+        <div class="ficha-head AMARILLO">
+          <h4><span class="dot AMARILLO"></span> 13. Ayudas de 100.000 € para el transporte de mercancías en Castilla-La Mancha - Cadena de Suministro</h4>
+          <div class="ficha-meta">
+            Cadena de Suministro · 2026-11-28 11:00 ·
+            Prioridad <span class="prio">50/100</span>
+          </div>
+          <div class="versiones">
+            <b>Versiones:</b>
+<a href="https://news.google.com/rss/articles/CBMiqAJBVV95cUxNTWZuazhfRDJZbWZkRWIzZmJtbmtQTm9haEtXaVdmbTFPYkx1N05yNVNwdWZwa2FoanB4enMyOEZZTWVfRmFWaTFtSUVUbjJYbm95aE1VMThtLTFYTnBBMU5peE1JZXZoS1djS3lHcDdaWVM3ME9qbkxobDJmV3NRN2VxRWVNZXBqLTVvaTUycnVDTlZPYVNWRnJ4R2t5Nlp6NTBKcnQ5c21LWE1sY3c2NHVqeWFFcUttY3ZHaVNTLUdzOUI2WFZVOXZrZnFmcmZ1ZTQtUU8xbXA4aDdjMTNRV0xFdkVIZk5OMmZxejE2TU90cDZWQVRPd2c3RDRpTzJtNkNJMGk1MUlpWkpJRjNkOFBIVDJDZG9tYTVNcjlUNUVCMk5PZVVFTg?oc=5" title="Ayudas de 100.000 € para el transporte de mercancías en Castilla-La Mancha - Cadena de Suministro">Cadena de Suministro</a>          </div>
+        </div>
+        <div class="ficha-body">
+          <p>Castilla-La Mancha convoca ayudas por valor de 100.000 euros destinadas al transporte de mercancías. La medida incide en el sector logístico y de transporte, un ámbito de relevancia para la estrategia de mercancías de Renfe.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ===================== NOTICIAS INTERNACIONALES ===================== -->
+
+  <!-- ===================== RESUMEN EJECUTIVO DE LA JORNADA ===================== -->
+  <section class="seccion">
+    <h3>Resumen Ejecutivo de la Jornada</h3>
+    <div class="resumen-jornada">{
+  "resumen_ejecutivo": "La jornada informativa ha estado dominada por incidencias críticas que sitúan el riesgo reputacional en un nivel alto, destacando la evacuación de ochenta y cuatro pasajeros en Navarra tras detectarse humo y un corte de suministro eléctrico. Asimismo, la presión mediática se ha centrado en la persistencia de la suspensión de la Alta Velocidad Madrid-Andalucía un mes después del incidente de Urda, con previsiones pesimistas de Ouigo para el puente de diciembre y el consiguiente trasvase de pasajeros al avión en Málaga. En paralelo, se han registrado afecciones significativas en el servicio de Rodalies entre Lleida y Les Borges Blanques mediante transporte por carretera. Finalmente, la cobertura sobre el accidente de Adamuz apunta a que la caja negra del Iryo descarta fallos previos en el convoy. El tono predominante de la información es marcadamente crítico y negativo hacia la gestión del servicio ferroviario."
+}</div>
+  </section>
+
+  <!-- ===================== ANEXO I ===================== -->
+  <section class="seccion">
+    <h3>Anexo I · Fuentes Monitorizadas (49)</h3>
+    <div class="anexo-lista">
+      <div>El País <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Mundo <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>ABC <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Razón <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>La Vanguardia <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Confidencial <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>El Español <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>elDiario.es <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Público <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>20minutos <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Vozpópuli <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>HuffPost <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>OKDiario <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>infoLibre <span class="anexo-cat">· GENERALISTA</span></div>
+      <div>Expansión <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Cinco Días <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>El Economista <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Invertia <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Bolsamanía <span class="anexo-cat">· ECONOMICO</span></div>
+      <div>Agencia EFE <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Europa Press <span class="anexo-cat">· AGENCIA</span></div>
+      <div>Servimedia <span class="anexo-cat">· AGENCIA</span></div>
+      <div>La Voz de Galicia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Faro de Vigo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Correo <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario Vasco <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Levante-EMV <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Las Provincias <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Información <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Heraldo de Aragón <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Nueva España <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Canarias7 <span class="anexo-cat">· REGIONAL</span></div>
+      <div>La Provincia <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Diario de Mallorca <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Ara <span class="anexo-cat">· REGIONAL</span></div>
+      <div>El Periódico <span class="anexo-cat">· REGIONAL</span></div>
+      <div>Vía Libre <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Transporte XXI <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway Gazette <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>International Railway Journal <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Global Railway Review <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Railway-News <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>RailTech <span class="anexo-cat">· FERROVIARIO</span></div>
+      <div>Renfe (corporativo) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ADIF Alta Velocidad <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>Ministerio de Transportes <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>CNMC <span class="anexo-cat">· INSTITUCIONAL</span></div>
+      <div>ERA (Agencia Ferroviaria Europea) <span class="anexo-cat">· INSTITUCIONAL</span></div>
+    </div>
+    <p style="margin-top:14px; font-family:'Segoe UI',Arial,sans-serif; font-size:12px; color:var(--muted);">
+      Total fuentes monitorizadas: 49 (incluye búsquedas automatizadas por palabra clave).
+    </p>
+  </section>
+
+  <footer>
+    <span>Generado automáticamente mediante IA.</span>
+    <span>Uso interno Dirección Gabinete de Presidencia RENFE.</span>
+  </footer>
+</div>
+</body>
+</html>

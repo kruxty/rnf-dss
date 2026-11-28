@@ -1,0 +1,119 @@
+{
+  "tipo": "MANUAL",
+  "created": "2026-11-29 00:36",
+  "date_from": "2026-11-28 07:30",
+  "date_to": "2026-11-29 00:36",
+  "resumen_jornada": "{\n  \"resumen_ejecutivo\": \"La jornada informativa ha estado dominada por incidencias críticas que sitúan el riesgo reputacional en un nivel alto, destacando la evacuación de ochenta y cuatro pasajeros en Navarra tras detectarse humo y un corte de suministro eléctrico. Asimismo, la presión mediática se ha centrado en la persistencia de la suspensión de la Alta Velocidad Madrid-Andalucía un mes después del incidente de Urda, con previsiones pesimistas de Ouigo para el puente de diciembre y el consiguiente trasvase de pasajeros al avión en Málaga. En paralelo, se han registrado afecciones significativas en el servicio de Rodalies entre Lleida y Les Borges Blanques mediante transporte por carretera. Finalmente, la cobertura sobre el accidente de Adamuz apunta a que la caja negra del Iryo descarta fallos previos en el convoy. El tono predominante de la información es marcadamente crítico y negativo hacia la gestión del servicio ferroviario.\"\n}",
+  "counts": {
+    "ROJO": 9,
+    "AMARILLO": 4,
+    "VERDE": 0,
+    "TOTAL": 13
+  },
+  "noticias": [
+    {
+      "titulo": "Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - El Confidencial",
+      "medio": "El Confidencial",
+      "fecha": "2026-11-28 17:52",
+      "color": "ROJO",
+      "prioridad": 95,
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdm5NcEJocUJyZlZ6T3FiNlo3b3hLM1dPcnNFLXAzZWd1dXFtRjdRREhxNTN5NU9oWW9MQVhFeWRRaHA2d3VIU2xmalk2UlZuM09kRk1aZ3duUldfZlNLQzF6VkxnZ3pyR29jTmZRdloxOEtYUUROVi1BY01hRS1IYUtuZDVXa3A5U0pCd0t3blJzRG82bUNFLTF6WWVESlZEaHFV?oc=5"
+    },
+    {
+      "titulo": "La caja negra del Iryo descarta fallos previos como causa del accidente de Adamuz - Revista Capital",
+      "medio": "Revista Capital",
+      "fecha": "2026-11-28 11:03",
+      "color": "ROJO",
+      "prioridad": 95,
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVW1QeXJHTDFZeUxEeDI3YmhHNU5oVUJ6TnE1VmhpdGYzMzR1MERBbFNNU2w3NUxyYnNTQTJVLVY1ZUZHbDVZU2NkV014ZDFvdlJNM0hoLVFfVEo4SUI4a01YMFlfR1lWS2tNMllHVDhEZndIZEtHNVNiV001MHM2TEV0cmN0MmFTUzBDTW92T0dub25Zd1M4WjJ1bG1tdWx2cWtMZnJmd1o0VWhlLUd4UFZmcG5rX2EtdXQ0?oc=5"
+    },
+    {
+      "titulo": "Evacúan a 84 pasajeros de un tren detenido en Navarra tras detectar un fuerte olor a humo - The Objective",
+      "medio": "The Objective",
+      "fecha": "2026-11-28 15:06",
+      "color": "ROJO",
+      "prioridad": 95,
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaXRqWG15MVZhWmtEX0FhYjdvanlFenBjODVVVjJ5b0VaOWNiN3Rub0xVaGRhZnJXc2NBSFJJVEpzUkkwekpIT3ZpZWJFS0RUd3J1VEpEeThTQlZBVG9PTk9HODF2bnNxanU0YlpxWVlZbk5rd1pwRWNQQzIzejF4QVNxdWNLRE8wWnZpVC15UnJtVWpzNzZ30gGcAUFVX3lxTE52Ym9sY0ZYaFNPRlp2c1JDV3lYZUxrMVoxTUFIWmI2OEMtQ3dhRGViMVVXTFVrQU96VlBuT2txUzBMeHdDQUx0TUR1R0xfeEZsei1YR1o5eVJQTFgwQ3pYSVVNa0pjVnZGSV9WZW9XazVJU0pEUjgzaTRidGs4RXZuSHZURmxfRTBCUkxCNnBxQmRRWHA2ZkE4QklLRw?oc=5"
+    },
+    {
+      "titulo": "La caja negra del Iryo siniestrado en Adamuz descarta fallos previos en el tren - Las Provincias",
+      "medio": "Las Provincias",
+      "fecha": "2026-11-28 13:25",
+      "color": "ROJO",
+      "prioridad": 95,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT1RmUEE3RGxJU3BIWVM1bUlpQTA0Mk1LMmlwTGdMa1RjSEVucHh6Z2g3XzRWQlBPWTBSLWhsSWFLWkdaOVpxRm5rbWE2WnV3ZjZZYWtwaXVlMzludXhLQVcydnh3SzgxOTVMbmR1TEdRMk4xWUhad1d4QmVlem93US1keU0tV3BQelpCWVowZzcxNHVxRmYyd3AyUVMyRFM4Qy1SSHRlQi1Qd2Y1bFZj0gG0AUFVX3lxTE5ua1l2dC1Yd1haN1JjS0V3RHhsNEd3SWFNZ2JuUC1JakRJYnFvTzNqVlhYMm1IeFZ4Vnp3c1g5WmlEZmFkVUNqd2JfeExUTEQ3R080VTNWRFlBSUJvX0JhdDBTZDFQMjU5UHgzN0F6NTJyWk8yRGtDYlE3Sy13N3VSQzlUQnRiWHFMNlJxQnNpZ2I2czlIMGxEMUQ3dGQzQVk0bGU3ek5LRmxxbGZQclNha3pZcQ?oc=5"
+    },
+    {
+      "titulo": "La Alta Velocidad Madrid-Andalucía sigue suspendida un mes después de Urda y Ouigo aleja que reabra en el puente de diciembre",
+      "medio": "20minutos",
+      "fecha": "2026-11-28 07:59",
+      "color": "ROJO",
+      "prioridad": 92,
+      "url": "https://www.20minutos.es/nacional/alta-velocidad-madrid-andalucia-sigue-suspendida-un-mes-despues-urda-ouigo-aleja-que-reabra-puente-diciembre_7065793_0.html"
+    },
+    {
+      "titulo": "Rodalies R13 y el R14 entre Lleida-Pirineos y Les Borges Blanques da el servicio por carretera - La Vanguardia",
+      "medio": "La Vanguardia",
+      "fecha": "2026-11-28 11:12",
+      "color": "ROJO",
+      "prioridad": 90,
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZnpXU2U5N05wSUhVNEd4MGdoUVlVQkJzOUVMdjIyZHRFSGRIQ2tRd2dRRDNSSUw4Zjg5SVh4OHVFTXRmbnN2TF9LZ3JoSU1TRmhaQi1JX2FDUEY5VWVfR1ZNYnVOZnJzY240RHd4anhkQXA3b05ObzRBVUdBaDF4NDlZam9NRlY3amNZcExrdVk5YkVsYmhhczRHVW1MZTJpMHRNYjRHUVVvQ0J3QkV5SU1LUExzNXRNTVBaTE1MSmNiTl85MmpzYWUxVXNwTlE1aGFGX3p30gHbAUFVX3lxTE04X0hZZWl2Z0RxdWlTeEpJT3RHekt3Z3lwMjRhV0VRQ2o4SEt6eUNQRUp5UDRFRi1IYS1LOFdrWEd1ZEwzMl9DQ010c1pGX3JFN2JwRWNZTXNtakx2bG1iZFBVLWpwUHJSemdSU2Q3a1VqcnJ5S3NZazVzaFMyUDZyaVBvbjdtRzNkZUNKUnYxc0tPMmtzdVF3VlktMmhkdW5xbFhrSE5rWnNyN0xMOE81aWpLWURRa2xsdDhTM21EWkhpUnJWWjN0eWM4QW9uQTl6RC1TYnVxR3ZhMA?oc=5"
+    },
+    {
+      "titulo": "Evacuados 84 pasajeros de un tren detenido y sin suministro eléctrico en Navarra - Telecinco",
+      "medio": "Telecinco",
+      "fecha": "2026-11-28 18:46",
+      "color": "ROJO",
+      "prioridad": 85,
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTHZ5MUYwcWlVR2JYd3RxTzJxc3owZHFVWmxnTmpKT2t5S3NMVVA0bGN2clJtalBtZDgxS2RIdHQ2eTc4dHJMdU5EZ1p2cFpDdmFSNXhWOHBVQ24yZlpvby1ENlNqYWUteDNLYW8tc2dVeWNJV2p6M2JvSmJDN1JUVkxwNnFWOEhtbW1UbDQwT0dJZGxFYnNvdkJFa0U5UlJfNEtvQzhxYWlOY0RFa3dHaEl6bXRaVzBITkVaZjFYWnhNRmxVNjBsc0lFRQ?oc=5"
+    },
+    {
+      "titulo": "El aeropuerto incrementa más de un 100 % las rotaciones diarias con Madrid tras la interrupción de la alta velocidad - Málaga Hoy",
+      "medio": "Málaga Hoy",
+      "fecha": "2026-11-28 12:36",
+      "color": "ROJO",
+      "prioridad": 85,
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcnp5a2xxREktMkRnVUE4TV9UdEtZT3VSdkpIRjdoQWo1cFFYcnJUdnJIaFlQb2hWYmE4Q2tkUmM2S1FvQkdHbTc5QVpSNTNYTURucFZ1Q2NaMklBbS16RVNKcm9UUDdXRUJkYWJxM2d3Z0Z6NzVhODV6TWZTZXFCQWdkYzRVOXNza0lrR3lCcEZPU0hl0gGaAUFVX3lxTE9Icm10cFJGUXNwSnkzR2pQYjQ3NXktd0RUWjBNNXVXUnAydHhWcXJGakxiOFZrcndlVnhDX3NWa3JObWFvSWllajAwbTJHZXZZNUdNc3NYWS02Qm1nU3hoVkhRUTJ0Qy1tYWZJdTdEZFlKbHNoLXVsLWt3MktnSXlEV0ZVYkQ0bGhKMFZidjdtX05lSGpBS2ZGV1E?oc=5"
+    },
+    {
+      "titulo": "El caos de Rodalies colapsa los autobuses: \"Vamos como sardinas en lata\" - Libertad Digital",
+      "medio": "Libertad Digital",
+      "fecha": "2026-11-28 10:13",
+      "color": "ROJO",
+      "prioridad": 85,
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPeDNPejNKYW1veVN1Tmt5bm9ZZ3c1NURjU291X2FXbEZlRXEwSW1Db0xjaXN1TkEyaFd4ZkZJVFVocEVPMFh2Rjc5VDcwQXMyejY4WVlhQVpFYWNiOUZadnZ2SlhOMkZxUlJsbEZKLVJCNy1uMUp0Rmw4TVdPNG1oelZXOTZINGItdjc0cnFRMDJhTEFwcXZ5NnFaMlpMZG5NVDMtcTRLb3lITE9RMlFFMk1HeTM4cXVUOHRUd1E2N2poMlBlbWRLQ2dOTGk3SG5YS2c2Y1NMU2ZZSVN4UFV5MTJ2SjRGTlhVZzk5VlJrUzTSAfsBQVVfeXFMTVFscjFENlNlRXRLQ0lkZE5Qd0xvdXZiLWZlUWdscGItRWFQOGFGNzZYZllkcXdDTW0wUXl3dG8yNlRfZ1dySmxlVS00bUxHZU8wLUNnQXlOVWwwbjVrdFB0VEMzam1sYlNGWjZwazFjMTBmbi1DU2RfeGRtZHFKWWlfR2lsWERpaEQzMVFXWWpHQUtJYmVlMWloM2l3N2dSeDdZZm4wcjYxWGktdFBMb3JrNnl0bFQ4UVFjcktMcTQxOE0za19DVEJWSzJnYkptaXV5ZC1kbUFicjRSOVpwVjZfak0xemhIWGM2MXFlNE9jRjRncFJ6V1pNVFU?oc=5"
+    },
+    {
+      "titulo": "La caja negra del Iryo descarta fallos previos en el tren que supongan \"precursores del accidente\" de Adamuz - Noticias de Gipuzkoa",
+      "medio": "Noticias de Gipuzkoa",
+      "fecha": "2026-11-28 13:48",
+      "color": "AMARILLO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxON2NPNmNHbEhHcFhMLTlqVUFtZ0tlR2dLZm5FX0toLVUtU08xVzNpSzY0d0N3cWNYdDRPSTNlZXMxcDBlZ1Q5SVVpeV9jQkFtRF9wWS1hZ1VEeWtkRDZfOUItZVRCb3VFd09NOVh4OTRqLWVmNC1ZUFpGSEk4WFp3eHJFRkZ0amZSR0xtVjcyaEZKMV91Y2w5LWFiWVFpRGlhSlFIVE5KbzNHQmt2aU1RblZNaUo5ZWJyLXFTRlloVVpUSmRqS1JRXzFtRW00Znc5WTB2WkYyN3cyRHpudldrcDN30gHnAUFVX3lxTFAxT0x4Z1NadzVuUjM1Z2k0R1pHMzB6Qk1OR085Qk92dHpyZF8yTWVna1ZsVHVmMml1OWx4QUtaRkZUVHZNS1hkRzlMaFBhREoyQnI2dWp0U2Zlbk1FaXFaOFRoWGF6R3hIOU1XanZkV2s0RF9qTDlfU0g2QTNXMm9tT2hwNm9wbEFCSVJ2Ql9mZm90Z1JUZjlHcU02SjVKRnhUNHRNRmtqd1BmZFhieWs2S0Z5TnZYX3VWZ1RFMDdDOWdCWkQ0dm9EUXdlTFJ2TzNYQU5sTnFFcG9Oa2VjLTRBTXg1T2pfSQ?oc=5"
+    },
+    {
+      "titulo": "Abonos de transporte en 2027: Cercanías a 20 euros, descuentos en autobuses, Media Distancia y Abono Único - 20 Minutos",
+      "medio": "20 Minutos",
+      "fecha": "2026-11-28 07:00",
+      "color": "AMARILLO",
+      "prioridad": 75,
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQbGFjZjJOem8wODhINGFpRXhaaEk4S29EYWllX1FFbWdGV1ZGNnlCWUdkSm1FY2hGRUQ4OXRpSDVwTkt5SVBhMmM5MVlSM1Bvai1HSlVjUnVZYm9LVkhCWGItbDFkb0VISHZEWjRmb1lQaDMxWmpEOVZNWXFEM242cDlMeXpRU0tLbTZtZXA2Ty0tT1JHMDBQdW1HdUJ0Q3RUekRoVHFuckxVdU5wdDBoLWF1Nm9EbXU5TUV3NEV0bUh1ZlNMSlNpR0k5ck1STXFEa2dYQ2xn0gHbAUFVX3lxTE14ZGZaNUk2QTVNN0JLU1RfRktiZ1ZhWk9TYlRTUlJsNGtRcUo3ZzZ2YlRZWkZhdTNYQW5JcDM1UlpoLXkxd2pUX3JhOFZSSlVHMFd4MDVsOGtJOVZGRWdaRjdVeElyc2VMZFVsLW12cFNsRWtrQkdMTEVtNi1tRDdjaFUydVUzNmp6XzFGV3FWQ0pFbnFRRVVDLW1JU0ZUbkxScU1wdDZQcnRNSC1LZ1o1SFRyZVZwNnkwQmppclAtb0p3UHJ5MjlLRzh6ZlF0OVMxLTV4Vzhub1pVVQ?oc=5"
+    },
+    {
+      "titulo": "Galería de fotos | Concentración de la Plataforma en Defensa de de Feve - Heraldo de León",
+      "medio": "Heraldo de León",
+      "fecha": "2026-11-28 14:14",
+      "color": "AMARILLO",
+      "prioridad": 60,
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTmgxMDRFWlBJTGlENGEtOHV3bGNNTHBUczFIdHJ5V2JqSXpiNUhCOUF6WEdVQ3FzTU9ZU1Z0OHRMbzl3Q2xZWVNzaWF1eHdUOUJPSVZpbGtlM29GYVNMNmhWRkVCYmkxblZLazk4V2JKZWVUWnhIYWJlM0tnR0hOUGh30gGHAUFVX3lxTE5Pb1NmekxMVmtfUldsMkJCLU5kczRwQVlkWUtwUExGWVJzdk9hOW5MRUROeUZmRlU3dDRMVXJxem1Ob1I5U1dnRmZ5MnNMU09LTEt3eDMxZEcwdnlKWmR1OGZjVjZydVZ1Qzhjb21SOWJNTHhhdlhRaTRwRm1VSy1iVUR4Rlp0QQ?oc=5"
+    },
+    {
+      "titulo": "Ayudas de 100.000 € para el transporte de mercancías en Castilla-La Mancha - Cadena de Suministro",
+      "medio": "Cadena de Suministro",
+      "fecha": "2026-11-28 11:00",
+      "color": "AMARILLO",
+      "prioridad": 50,
+      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNTWZuazhfRDJZbWZkRWIzZmJtbmtQTm9haEtXaVdmbTFPYkx1N05yNVNwdWZwa2FoanB4enMyOEZZTWVfRmFWaTFtSUVUbjJYbm95aE1VMThtLTFYTnBBMU5peE1JZXZoS1djS3lHcDdaWVM3ME9qbkxobDJmV3NRN2VxRWVNZXBqLTVvaTUycnVDTlZPYVNWRnJ4R2t5Nlp6NTBKcnQ5c21LWE1sY3c2NHVqeWFFcUttY3ZHaVNTLUdzOUI2WFZVOXZrZnFmcmZ1ZTQtUU8xbXA4aDdjMTNRV0xFdkVIZk5OMmZxejE2TU90cDZWQVRPd2c3RDRpTzJtNkNJMGk1MUlpWkpJRjNkOFBIVDJDZG9tYTVNcjlUNUVCMk5PZVVFTg?oc=5"
+    }
+  ]
+}

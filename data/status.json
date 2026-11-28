@@ -2,16 +2,16 @@
   "scheduled_time": "07:30",
   "last_run": {
     "tipo": "MANUAL",
-    "created": "2026-11-28 23:45",
-    "total": 41,
-    "rojo": 29,
-    "amarillo": 10,
-    "verde": 2,
-    "url": "reports/2026/11/28/manual-2345/index.html"
+    "created": "2026-11-29 00:36",
+    "total": 13,
+    "rojo": 9,
+    "amarillo": 4,
+    "verde": 0,
+    "url": "reports/2026/11/29/manual-0036/index.html"
   },
   "next_run": "2026-11-29 07:30",
-  "total_reports": 8,
-  "repo_url": "https://github.com/kruxty/rnf-dss",
-  "pages_url": "https://kruxty.github.io/rnf-dss/",
-  "generated_at": "2026-11-28 23:50"
+  "total_reports": 9,
+  "repo_url": "https://github.com/renfePresidencia/rnf-dss",
+  "pages_url": "https://renfePresidencia.github.io/rnf-dss/",
+  "generated_at": "2026-11-29 00:47"
 }
